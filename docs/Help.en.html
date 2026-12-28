@@ -2,7 +2,31 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Books in File Explorer — EbookShellExtentions Help</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;max-width:860px;padding:3rem 5%;color:#18343b;background:#fcfbf7;font:17px/1.58 "Segoe UI",sans-serif}header{background:#083842;color:#fff;border-radius:16px;padding:1.7em 2em}header small{color:#ffdc95;letter-spacing:.08em}h1,h2,h3{line-height:1.21}h1{font-size:clamp(28px,5vw,44px);margin:.4em 0}h2{font-size:26px;margin:1.7em 0 .6em;border-top:1px solid #b5cbc9;padding-top:1em}nav{display:flex;flex-wrap:wrap;gap:.3em 1.2em;margin-top:1.2em}a{color:#006b72;text-underline-offset:4px}code,kbd,pre{font: .91em/1.6 Consolas,monospace;overflow-wrap:anywhere}code,kbd{background:#e3efeb;padding:.1em .28em;border-radius:4px}kbd{white-space:nowrap;border-bottom:2px solid #afc5bf}pre{white-space:pre-wrap;padding:1em 1.2em;background:#e3efeb;border-left:4px solid #167274}li{margin:.55em 0}aside{background:#fff0cd;padding:1em;border-radius:8px}dt{font-weight:650;margin-top:1em}dd{margin:0} @media print{nav{display:none}body{font-size:11pt;padding:0}header,header small{color:black}pre,aside{break-inside:avoid}h2,h3,dt{break-after:avoid}}
+*{box-sizing:border-box}
+:root{--paper:#fffaf0;--ink:#34251e;--heading:#54232a;--wine:#782d3b;--gold:#885520;--line:#d9c4a5}
+body{margin:auto;max-width:860px;padding:clamp(1.2rem,4vw,3rem) 5%;background:var(--paper);color:var(--ink);font:17px/1.55 "Segoe UI",system-ui,sans-serif;overflow-wrap:anywhere}
+header{text-wrap:balance;background:linear-gradient(110deg,#f8eedb,#f5e7cd);border-block:1px solid #bea372;padding:clamp(1.2rem,4vw,2rem);color:#513b2e;font:1.2rem/1.55 Georgia,serif}
+header small{display:block;text-wrap:balance;font:700 .82rem/1.55 Georgia,serif;letter-spacing:.11em;color:var(--gold)}
+h1,h2,h3{color:var(--heading);line-height:1.18;text-wrap:balance}
+h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.035em}
+h1{font-size:clamp(2rem,5vw,2.9rem);margin:.35em 0}
+h2{font-size:clamp(1.65rem,4vw,2rem);margin:1.15em 0 .6em;border-top:1px solid var(--line);padding-top:.95em}
+nav{display:flex;flex-wrap:wrap;gap:.42em 1.2em;margin-top:1.4em;font-size:.97rem}
+a{color:var(--wine);text-underline-offset:.24em}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:3px solid #dd8836;outline-offset:4px}
+code,kbd,pre{font:.91em/1.6 Consolas,monospace;overflow-wrap:anywhere}
+code{background:#f4e9d6;padding:.1em .28em;border-radius:4px}
+kbd{display:inline-block;font:600 .88em "Segoe UI",sans-serif;background:white;border:1px solid var(--line);border-bottom-width:3px;padding:1px 6px;border-radius:5px;white-space:nowrap}
+pre{white-space:pre-wrap;padding:1em 1.2em;background:#f4e9d6;border-left:4px solid var(--wine)}
+li{margin:.55em 0}
+li::marker{color:var(--wine);font-weight:600}
+aside{background:#f8eedb;border-left:4px solid var(--gold);padding:1em 1.2em}
+aside b,dt{color:var(--heading)}
+dt{font-weight:650;margin-top:1em}
+dd{margin:0}
+@media(max-width:480px){header{font-size:1.07rem}header small{font-size:.76rem;letter-spacing:.07em}ol{padding-left:1.6em}}
+@media print{nav{display:none}body{font-size:11pt;padding:0;background:white}header,header small,h1,h2,h3{color:black}pre,aside{break-inside:avoid}h2,h3,dt{break-after:avoid}}
 </style>
 <header><small>EBOOKSHELLEXTENTIONS · WINDOWS 10 / 11</small>
 <h1>Books in File Explorer</h1>Preview covers, edit book details and customize EbookShellExtentions.</header>
