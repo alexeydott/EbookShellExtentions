@@ -60,10 +60,13 @@ tr{break-inside:avoid}
 <p>For example, to correct the publisher for a whole series, edit only Publisher and click <b>Apply</b>. Titles, volume numbers and covers stay unchanged. Clearing a shared value removes it from all selected books. To change a cover, open the properties of one book.</p>
 <p>Saving requires write access and enough disk space for temporary copies. If saving fails, close other apps using the books and retry. If a rollback error appears, keep the indicated backup and check the files before retrying.</p>
 <h3>Quick edits in the folder</h3>
-<p>Press <kbd>Alt + Shift + P</kbd> to toggle the Details pane. Select a book, click a value, edit it and choose Save. Press <kbd>Tab</kbd> to confirm authors and tags.</p>
-<p>Series name identifies the series, release date represents the publication year, tags are keywords and comments hold the description. The available fields vary by Windows version. Use Book for genre, city and ISBN.</p>
+<p>Press <kbd>Alt + Shift + P</kbd> to open the Details pane. If a field is editable, click its value, change it and choose Save. If the pane only displays information, click Properties.</p>
+<p>To edit one or more FB2 and EPUB books, select them, press <kbd>Alt + Enter</kbd> and open the standard Details tab. Click the Value column, enter your changes and choose Apply. Leave rows marked “multiple values” untouched to keep each book’s own data.</p>
+<p>Series name identifies the series, release date represents the publication year, tags are keywords and comments hold the description. To rename a series while keeping different volume numbers, change only the series name. You can edit the city if Windows shows the City field. Use the Book tab to change the genre.</p>
+<p>For authors and tags, File Explorer shows shared entries. It may add new entries to each book’s own list. Enter authors surname first, for example <code>Smith Jane</code>. Separate entries with semicolons and press <kbd>Tab</kbd> to confirm.</p>
+<p>If Windows reports invalid data, check the ISBN check digit, publication year and volume number. If the Details pane still shows old values, select another file and then return to the book.</p>
 <h2 id="propstore">Book properties in Windows (IPropertyStore)</h2>
-<p>The plugin maps book details to standard Windows properties. Some names may look unusual. For example, the plugin uses the DVDID field for the ISBN.</p>
+<p>Most fields use standard Windows properties. Starting with version 1.0.0.160, Setup adds an ISBN column. In Details view, right-click a column heading, choose More… and select ISBN. If you already use DVD ID, you can keep your layout. Both columns show the same number.</p>
 <p>Windows shows only some fields in the Details pane (<kbd>Alt + Shift + P</kbd>) and on the Details tab. If a field is missing, press <kbd>Alt + Enter</kbd> and open the Book tab. Use this tab for <code>.fb2.zip</code> files because Explorer may show ZIP archive properties.</p>
 <h3 id="fields-0">Read and write</h3>
 <table aria-labelledby="fields-0"><thead><tr><th scope="col">Windows property</th><th scope="col">Book details</th></tr></thead><tbody>
@@ -77,12 +80,18 @@ tr{break-inside:avoid}
 <tr><th scope="row"><code>System.Media.Publisher</code></th><td>Publisher</td></tr>
 <tr><th scope="row"><code>System.Media.DateReleased</code></th><td>Release date — the publication year</td></tr>
 <tr><th scope="row"><code>System.Contact.PrimaryAddressCity</code></th><td>City of publication</td></tr>
-<tr><th scope="row"><code>System.Media.DVDID</code></th><td>Book ISBN</td></tr>
+<tr><th scope="row"><code>EbookShellExtentions.ISBN</code></th><td>Book ISBN. The column is named ISBN in File Explorer.</td></tr>
+<tr><th scope="row"><code>System.Media.DVDID</code></th><td>The same ISBN in the legacy DVD ID column, kept for existing layouts.</td></tr>
 </tbody></table>
-<h3 id="fields-11">Read only</h3>
+<h3 id="fields-12">Read only</h3>
 <p>The plugin derives these values from book metadata. To change the genre, use the Book tab. Missing information may leave a field blank.</p>
-<table aria-labelledby="fields-11"><thead><tr><th scope="col">Windows property</th><th scope="col">Book details</th></tr></thead><tbody>
+<table aria-labelledby="fields-12"><thead><tr><th scope="col">Windows property</th><th scope="col">Book details</th></tr></thead><tbody>
 <tr><th scope="row"><code>System.Media.Year</code></th><td>Year of the work, from the book date</td></tr>
+<tr><th scope="row"><code>System.Category</code></th><td>Categories — specific book genres. Genre shows broader groups.</td></tr>
+<tr><th scope="row"><code>System.Document.Contributor</code></th><td>Translators listed in the book, shown in the Contributors column.</td></tr>
+<tr><th scope="row"><code>System.Document.DocumentID</code></th><td>Document identifier from the electronic edition’s metadata. It may differ from the ISBN.</td></tr>
+<tr><th scope="row"><code>System.Document.Version</code></th><td>Version of the electronic document, when specified.</td></tr>
+<tr><th scope="row"><code>System.ApplicationName</code></th><td>Software used to create the electronic book.</td></tr>
 <tr><th scope="row"><code>System.Music.Genre</code></th><td>Broad genre categories, as a list</td></tr>
 <tr><th scope="row"><code>System.Media.ProviderStyle</code></th><td>Specific genre names</td></tr>
 <tr><th scope="row"><code>System.Music.ContentGroupDescription</code></th><td>Broad genre categories in a single line</td></tr>
@@ -146,7 +155,9 @@ Sort by Date modified. Each process writes its own log. For book properties look
 <p>Attach the reviewed copies to your <a href="#report">GitHub issue</a>.</p>
 <h2 id="faq">Troubleshooting</h2>
 <dl><dt>I see an app icon instead of a cover</dt><dd>Choose Large icons. In Folder Options → View, clear “Always show icons, never thumbnails”. Press F5 or try another folder.</dd>
-<dt>The Book tab is missing</dt><dd>Select one file and check its full extension. After an upgrade, close Properties, preview and folder windows so Windows can release the old extension. Reopen the folder and try again.</dd>
+<dt>File Explorer still shows old details after an update</dt><dd>Select another book, then select the original book again. Check the fields before editing. Pressing <kbd>F5</kbd> can refresh the file list while the Details pane still shows old values.</dd>
+<dt>How do I unload the previous version of the extension?</dt><dd>Save your changes, close book properties and wait for any file transfers to finish. Press <kbd>Ctrl + Shift + Esc</kbd> to open Task Manager. Under Processes, select Windows Explorer and choose Restart. If you still see the old fields, save your work in all applications, sign out of Windows and sign back in.</dd>
+<dt>The Book tab is missing</dt><dd>Select one file and check its full extension. Close Properties and press <kbd>Alt + Enter</kbd> to open it again.</dd>
 <dt>Changes do not save</dt><dd>Close the book in other applications, check that the folder is writable and try a local copy. If the problem persists, note the book format, field, value and Windows error code.</dd></dl>
 <h3 id="report">Report a bug on GitHub</h3>
 <ol><li>Sign in to GitHub and open <a href="https://github.com/alexeydott/EbookShellExtentions/issues">EbookShellExtentions issues</a>. Search for the error code or field name. If someone has already reported the same problem, add your details in a comment.</li>

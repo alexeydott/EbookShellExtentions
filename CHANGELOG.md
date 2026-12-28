@@ -1,5 +1,25 @@
 # Changelog
 
+## [1.0.0.163](https://github.com/alexeydott/EbookShellExtentions/releases/tag/v1.0.0.163)
+
+### Русский
+
+- В Проводнике появилась отдельная колонка ISBN. Если у вас уже включена колонка «Код DVD», она продолжит показывать тот же номер.
+- Исправлено сохранение свойств FB2 и EPUB при групповой правке в Проводнике. При добавлении автора к сборнику FB2 сохраняются идентификаторы и ссылки прежних авторов.
+- При записи плагин проверяет ISBN, год издания и номер книги в серии. В справке указано, каким полям книги соответствуют свойства Windows.
+- После обновления уже открытый Проводник может загрузить новую версию плагина без перезапуска. Установщик и справка объясняют, как обновить сведения о книге и полностью выгрузить прежнюю версию.
+
+### English
+
+- File Explorer now has a dedicated ISBN column. The existing DVD ID column still displays the same number.
+- Fixed issues saving properties when editing multiple FB2 and EPUB books in File Explorer. Adding an author to an FB2 anthology now preserves the existing authors’ IDs and links.
+- The extension checks the ISBN, publication year and volume number before saving. Help now shows how Windows properties map to book fields.
+- Open File Explorer windows can load the updated extension without restarting. Setup and Help explain how to refresh book details and fully unload the previous version.
+
+**SHA-256** · `EbookShellExtentions-1.0.0.163-Setup.exe`
+
+`e2d458c158cd0c6f7cd7b20449a85d194825e008b83723b42c866a11c15e69bd`
+
 ## [1.0.0.159](https://github.com/alexeydott/EbookShellExtentions/releases/tag/v1.0.0.159)
 
 ### Русский
