@@ -27,10 +27,18 @@ dt{font-weight:650;margin-top:1em}
 dd{margin:0}
 @media(max-width:480px){header{font-size:1.07rem}header small{font-size:.76rem;letter-spacing:.07em}ol{padding-left:1.6em}}
 @media print{nav{display:none}body{font-size:11pt;padding:0;background:white}header,header small,h1,h2,h3{color:black}pre,aside{break-inside:avoid}h2,h3,dt{break-after:avoid}}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.95em}
+th,td{padding:.54em .7em;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{background:#f4e9d6;color:var(--heading)}
+tbody th{font-weight:400}
+tbody tr:nth-child(even){background:#fbf3e5}
+th code{font-size:clamp(.77rem,2.2vw,.91em);background:none;padding:0;color:var(--wine)}
+tr{break-inside:avoid}
+@media(max-width:520px){table{font-size:.88em}th,td{padding:.45em .3em}}
 </style>
 <header><small>EBOOKSHELLEXTENTIONS · WINDOWS 10 / 11</small>
 <h1>Книги в Проводнике</h1>Как увидеть обложку, исправить сведения о книге и настроить плагин под себя.</header>
-<nav><a href="Help.en.html" lang="en" hreflang="en">English</a><a href="#view">Просмотр</a><a href="#edit">Правка</a><a href="#settings">Настройки</a><a href="#cover">Обложка</a><a href="#lang">Язык</a><a href="#genres">Жанры</a><a href="#diag">Диагностика</a><a href="#faq">Устранение проблем</a></nav>
+<nav><a href="Help.en.html" lang="en" hreflang="en">English</a><a href="#view">Просмотр</a><a href="#edit">Правка</a><a href="#propstore">Поля Windows</a><a href="#settings">Настройки</a><a href="#cover">Обложка</a><a href="#lang">Язык</a><a href="#genres">Жанры</a><a href="#diag">Диагностика</a><a href="#faq">Устранение проблем</a></nav>
 <h2 id="view">Посмотреть книгу</h2>
 <p>После установки откройте в Проводнике папку с книгами. Отдельно запускать плагин не нужно. Он поддерживает FB2, EPUB и книги в архивах с именем вида <code>Роман.fb2.zip</code>.</p>
 <ol><li>Чтобы видеть обложки в папке, выберите <b>Вид → Крупные значки</b>. В Windows 11 меню может называться «Просмотреть».</li>
@@ -55,6 +63,42 @@ dd{margin:0}
 <h3>Быстрая правка в папке</h3>
 <p>Нажмите <kbd>Alt + Shift + P</kbd> или выберите «Область сведений» в меню вида. Выделите книгу, щёлкните по значению, введите текст и нажмите «Сохранить». В списках авторов и тегов подтвердите ввод клавишей <kbd>Tab</kbd>.</p>
 <p>«Название ряда» означает серию, «Дата выпуска» — год издания, «Теги» — ключевые слова, «Комментарии» — аннотацию. Набор полей зависит от Windows. Для жанра, города и ISBN откройте вкладку «Книга».</p>
+<h2 id="propstore">Свойства книги в Windows (IPropertyStore)</h2>
+<p>Плагин передаёт сведения о книге в стандартные поля Windows. Поэтому у некоторых полей непривычные названия. Например, для ISBN плагин использует поле DVDID.</p>
+<p>В области сведений (<kbd>Alt + Shift + P</kbd>) и на вкладке «Подробно» Windows показывает только часть полей. Если нужного поля нет, откройте вкладку «Книга» через <kbd>Alt + Enter</kbd>. Для файлов <code>.fb2.zip</code> используйте эту вкладку, поскольку Проводник может показывать свойства ZIP-архива.</p>
+<h3 id="fields-0">Чтение и запись</h3>
+<table aria-labelledby="fields-0"><thead><tr><th scope="col">Свойство Windows</th><th scope="col">Сведения о книге</th></tr></thead><tbody>
+<tr><th scope="row"><code>System.Title</code></th><td>Название</td></tr>
+<tr><th scope="row"><code>System.Author</code></th><td>Авторы книги, список</td></tr>
+<tr><th scope="row"><code>System.Comment</code></th><td>Комментарии — аннотация книги</td></tr>
+<tr><th scope="row"><code>System.Keywords</code></th><td>Теги — список ключевых слов</td></tr>
+<tr><th scope="row"><code>System.Language</code></th><td>Язык книги, например ru или en</td></tr>
+<tr><th scope="row"><code>System.Media.SeriesName</code></th><td>Название ряда — серия книг</td></tr>
+<tr><th scope="row"><code>System.Media.EpisodeNumber</code></th><td>Номер книги в серии</td></tr>
+<tr><th scope="row"><code>System.Media.Publisher</code></th><td>Издатель</td></tr>
+<tr><th scope="row"><code>System.Media.DateReleased</code></th><td>Дата выпуска — год издания книги</td></tr>
+<tr><th scope="row"><code>System.Contact.PrimaryAddressCity</code></th><td>Город издания</td></tr>
+<tr><th scope="row"><code>System.Media.DVDID</code></th><td>ISBN книги</td></tr>
+</tbody></table>
+<h3 id="fields-11">Только чтение</h3>
+<p>Эти значения плагин формирует из метаданных книги. Чтобы изменить жанр, откройте вкладку «Книга». Если в книге нет сведений, соответствующее поле может быть пустым.</p>
+<table aria-labelledby="fields-11"><thead><tr><th scope="col">Свойство Windows</th><th scope="col">Сведения о книге</th></tr></thead><tbody>
+<tr><th scope="row"><code>System.Media.Year</code></th><td>Год создания произведения по дате в книге</td></tr>
+<tr><th scope="row"><code>System.Music.Genre</code></th><td>Основные группы жанров, списком</td></tr>
+<tr><th scope="row"><code>System.Media.ProviderStyle</code></th><td>Названия конкретных жанров</td></tr>
+<tr><th scope="row"><code>System.Music.ContentGroupDescription</code></th><td>Основные группы жанров одной строкой</td></tr>
+<tr><th scope="row"><code>System.Contact.FirstName</code></th><td>Имя первого автора</td></tr>
+<tr><th scope="row"><code>System.Contact.MiddleName</code></th><td>Отчество или второе имя первого автора</td></tr>
+<tr><th scope="row"><code>System.Contact.LastName</code></th><td>Фамилия первого автора</td></tr>
+<tr><th scope="row"><code>System.Contact.NickName</code></th><td>Псевдоним первого автора</td></tr>
+<tr><th scope="row"><code>System.Media.AuthorUrl</code></th><td>Сайт первого автора</td></tr>
+<tr><th scope="row"><code>System.Music.AlbumArtist</code></th><td>Первый автор, одной строкой</td></tr>
+<tr><th scope="row"><code>System.Media.EncodedBy</code></th><td>Создатели электронной версии книги</td></tr>
+<tr><th scope="row"><code>System.Document.LastAuthor</code></th><td>Те же создатели электронной версии</td></tr>
+<tr><th scope="row"><code>System.Media.DateEncoded</code></th><td>Дата создания электронной версии</td></tr>
+<tr><th scope="row"><code>System.Document.DateCreated</code></th><td>Та же дата создания электронной версии</td></tr>
+<tr><th scope="row"><code>System.InfoTipText</code></th><td>Сводка сведений о книге для всплывающей подсказки</td></tr>
+</tbody></table>
 <h2 id="settings">Где находятся настройки</h2>
 <ol><li>Скопируйте эту строку в адресную строку Проводника и нажмите <kbd>Enter</kbd>.</li></ol>
 <pre>%LOCALAPPDATA%\EbookShellExtentions</pre>
