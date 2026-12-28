@@ -10,7 +10,7 @@
 
 **Windows 10 / 11 · x64 · FB2 · FB2.ZIP · EPUB**
 
-[Скачать установщик](https://github.com/alexeydott/EbookShellExtentions/releases/download/v1.0.0.163/EbookShellExtentions-1.0.0.163-Setup.exe) · [Сайт](https://alexeydott.github.io/EbookShellExtentions/index.html) · [Справка](https://alexeydott.github.io/EbookShellExtentions/Help.ru.html) · [Сообщить об ошибке](https://github.com/alexeydott/EbookShellExtentions/issues)
+[Скачать установщик](https://github.com/alexeydott/EbookShellExtentions/releases/download/v1.0.0.164/EbookShellExtentions-1.0.0.164-Setup.exe) · [Сайт](https://alexeydott.github.io/EbookShellExtentions/index.html) · [Справка](https://alexeydott.github.io/EbookShellExtentions/Help.ru.html) · [Сообщить об ошибке](https://github.com/alexeydott/EbookShellExtentions/issues)
 
 <p><a href="docs/images/cover.jpg"><img width="31%" alt="Узнайте книгу по обложке" src="docs/images/cover.jpg"></a> <a href="docs/images/preview.jpg"><img width="31%" alt="Прочитайте аннотацию" src="docs/images/preview.jpg"></a> <a href="docs/images/book.jpg"><img width="31%" alt="Исправьте сведения" src="docs/images/book.jpg"></a> </p>
 
@@ -51,7 +51,7 @@ Browse covers, read descriptions and edit book details right in Windows File Exp
 
 **Windows 10 / 11 · x64 · FB2 · FB2.ZIP · EPUB**
 
-[Download installer](https://github.com/alexeydott/EbookShellExtentions/releases/download/v1.0.0.163/EbookShellExtentions-1.0.0.163-Setup.exe) · [Website](https://alexeydott.github.io/EbookShellExtentions/en.html) · [Help](https://alexeydott.github.io/EbookShellExtentions/Help.en.html) · [Report a bug](https://github.com/alexeydott/EbookShellExtentions/issues)
+[Download installer](https://github.com/alexeydott/EbookShellExtentions/releases/download/v1.0.0.164/EbookShellExtentions-1.0.0.164-Setup.exe) · [Website](https://alexeydott.github.io/EbookShellExtentions/en.html) · [Help](https://alexeydott.github.io/EbookShellExtentions/Help.en.html) · [Report a bug](https://github.com/alexeydott/EbookShellExtentions/issues)
 
 <p><a href="docs/images/cover.jpg"><img width="31%" alt="See the cover" src="docs/images/cover.jpg"></a> <a href="docs/images/preview.jpg"><img width="31%" alt="Read the description" src="docs/images/preview.jpg"></a> <a href="docs/images/book.jpg"><img width="31%" alt="Edit the details" src="docs/images/book.jpg"></a> </p>
 
