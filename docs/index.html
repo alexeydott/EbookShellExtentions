@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Книги в Проводнике · EbookShellExtentions</title><meta name="description" content="Просматривайте обложки, читайте аннотации, изменяйте сведения о книгах прямо в Проводнике.">
+<link rel="alternate" hreflang="en" href="en.html"><link rel="stylesheet" href="site.css">
+<body><header><div class="wrap"><nav><a class="brand" href="index.html"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span> EbookShellExtentions</a>
+<div class="links"><a href="Help.ru.html">Справка</a><a href="#changes">Что нового</a><a href="https://github.com/alexeydott/EbookShellExtentions">GitHub</a><a lang="en" href="en.html">English</a></div></nav>
+<div class="hero"><div><div class="tag">FB2 &nbsp; / &nbsp; FB2.ZIP &nbsp; / &nbsp; EPUB</div><h1>Набор расширений оболочки для работы с книгами в Проводнике.</h1><p>Просматривайте обложки, читайте аннотации, изменяйте сведения о книгах прямо в Проводнике.</p>
+<div class="actions"><a class="btn" href="https://github.com/alexeydott/EbookShellExtentions/releases/download/v1.0.0.158/EbookShellExtentions-1.0.0.158-Setup.exe">Скачать установщик</a><a href="Help.ru.html">Справка</a></div>
+<small>Windows 10 / 11 · x64 · Только для личного использования.</small></div>
+<div class="art"><a href="images/cover.jpg"><img src="images/cover.jpg" alt="Обложки"></a><a href="images/book.jpg"><img src="images/book.jpg" alt="Метаданные"></a></div></div></div></header>
+<main><section class="wrap"><h2>Возможности</h2>
+<div class="gallery"><figure><a href="images/cover.jpg"><img src="images/cover.jpg" alt="Обложки"></a><figcaption><h3>Обложки</h3><p>Отображайте обложки книг в Проводнике. Включите крупные значки для миниатюр FB2 и EPUB. Выберите книгу и нажмите <kbd>Alt + P</kbd>, чтобы рассмотреть обложку подробнее.</p></figcaption></figure><figure><a href="images/preview.jpg"><img src="images/preview.jpg" alt="Аннотации"></a><figcaption><h3>Аннотации</h3><p>Дважды щёлкните по обложке в области просмотра. Под ней появятся название, автор, серия, жанр и аннотация. Ещё один двойной щелчок скроет их.</p></figcaption></figure>
+<figure class="metadata" id="metadata">
+  <div class="examples">
+    <a href="images/book.jpg"><img src="images/book.jpg" alt="Вкладка «Книга» для одной книги"></a>
+    <a href="images/batch.jpg"><img src="images/batch.jpg" alt="Вкладка «Книга» для нескольких книг со звёздочками у разных значений"></a>
+  </div>
+  <figcaption>
+    <h3>Метаданные</h3><p>Нажмите <kbd>Alt + Enter</kbd> и откройте вкладку «Книга». Исправьте название, авторов или номер в серии. «Применить» записывает изменения в файл.</p>
+    <h4>Изменяйте несколько книг сразу:</h4>
+    <p>Выделите книги и откройте вкладку «Книга». Звёздочка отмечает разные значения. Оставьте эти поля пустыми, чтобы сохранить данные каждой книги. Введите общее название серии или издателя и нажмите «Применить». Обложки останутся прежними.</p>
+  </figcaption>
+</figure></div>
+<div class="tips"><div><h3>Быстрый просмотр</h3><p>Наведите указатель на файл книги для всплывающей подсказки. Нажмите <kbd>Alt + Shift + P</kbd>, чтобы увидеть область сведений — доступная информация о книге отобразится там.</p></div><div><h3>Ваши жанры и обложки</h3><p>В settings.ini можно выбрать язык и картинку для книг без обложки. Картинка не записывается в книгу. Названия жанров можно перевести в языковом файле.</p></div></div></section>
+<section class="history" id="changes"><div class="wrap"><h2>Что нового</h2>
+<!-- releases -->
+<article id="v1.0.0.158"><h3><a href="https://github.com/alexeydott/EbookShellExtentions/releases/tag/v1.0.0.158">1.0.0.158</a></h3><ul><li>Расширения для работы с книгами FB2, FB2.ZIP и EPUB в Проводнике Windows 10 и 11 (x64). Установите файл `EbookShellExtentions-1.0.0.158-Setup.exe`. Только для личного использования.</li><li>Для просмотра обложки и аннотации нажмите Alt + P. Для редактирования выберите одну или несколько книг, нажмите Alt + Enter и откройте вкладку «Книга». Справка открывается по F1.</li><li>Групповая правка работает и для смешанных подборок FB2 и EPUB. Изменяются только отредактированные поля. Если запись прервётся, плагин попытается восстановить исходные файлы.</li><li>Исправлены чтение FB2 в Windows-1251, запись неразрывных пробелов в EPUB и сохранение метки происхождения файла Windows при замене книги.</li></ul></article>
+<article id="v1.0.0.156"><h3>1.0.0.156</h3><ul><li>На вкладке «Книга» можно изменить сведения сразу у нескольких книг. Звёздочка отмечает поля с разными значениями. При ошибке записи плагин пытается вернуть исходные файлы.</li><li>При групповой правке фамилия и имя теперь сохраняются в одинаковом порядке в FB2 и EPUB.</li><li>Исправлено открытие FB2 в Windows-1251 и сохранение неразрывных пробелов в метаданных EPUB.</li><li>Для EPUB без обложки на вкладке «Книга» показывается запасное изображение. Оно не записывается в книгу.</li><li>Кнопка «О плагине» перенесена в ряд кнопок окна свойств, если хватает места. Диалог открывается над этим окном.</li></ul></article>
+<article id="v1.0.0.149"><h3>1.0.0.149</h3><ul><li>Просмотр обложек и аннотаций FB2, FB2.ZIP и EPUB в Проводнике. Миниатюры обложек для FB2 и EPUB.</li><li>Вкладка «Книга» для правки сведений о книге. На вкладке нажмите F1, чтобы открыть локальную справку.</li><li>Русский и английский интерфейс, настраиваемые жанры и картинка для книг без обложки. Диагностика по умолчанию выключена.</li><li>Установщик показывает возможности расширения и предлагает открыть справку после установки.</li></ul></article>
+<!-- /releases -->
+<a href="https://github.com/alexeydott/EbookShellExtentions/releases">Все версии →</a></div></section></main>
+<footer><div class="wrap"><a href="https://github.com/alexeydott/EbookShellExtentions/issues">Сообщить об ошибке</a><a href="Help.ru.html#diag">Как собрать логи</a><a href="https://github.com/alexeydott">alexeydott</a></div></footer></body></html>

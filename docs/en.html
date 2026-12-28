@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Books in File Explorer · EbookShellExtentions</title><meta name="description" content="Browse covers, read descriptions and edit book details right in Windows File Explorer.">
+<link rel="alternate" hreflang="ru" href="index.html"><link rel="stylesheet" href="site.css">
+<body><header><div class="wrap"><nav><a class="brand" href="en.html"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span> EbookShellExtentions</a>
+<div class="links"><a href="Help.en.html">Help</a><a href="#changes">Changelog</a><a href="https://github.com/alexeydott/EbookShellExtentions">GitHub</a><a lang="ru" href="index.html">Русский</a></div></nav>
+<div class="hero"><div><div class="tag">FB2 &nbsp; / &nbsp; FB2.ZIP &nbsp; / &nbsp; EPUB</div><h1>Shell extensions for managing books in File Explorer</h1><p>Browse covers, read descriptions and edit book details right in Windows File Explorer.</p>
+<div class="actions"><a class="btn" href="https://github.com/alexeydott/EbookShellExtentions/releases/download/v1.0.0.158/EbookShellExtentions-1.0.0.158-Setup.exe">Download installer</a><a href="Help.en.html">Help</a></div>
+<small>Windows 10 / 11 · x64 · For personal use only.</small></div>
+<div class="art"><a href="images/cover.jpg"><img src="images/cover.jpg" alt="Covers"></a><a href="images/book.jpg"><img src="images/book.jpg" alt="Metadata"></a></div></div></div></header>
+<main><section class="wrap"><h2>Features</h2>
+<div class="gallery"><figure><a href="images/cover.jpg"><img src="images/cover.jpg" alt="Covers"></a><figcaption><h3>Covers</h3><p>See book covers in File Explorer. Choose Large icons for FB2 and EPUB thumbnails. Select a book and press <kbd>Alt + P</kbd> for a closer look.</p></figcaption></figure><figure><a href="images/preview.jpg"><img src="images/preview.jpg" alt="Descriptions"></a><figcaption><h3>Descriptions</h3><p>Double-click the cover in the preview pane to reveal the title, author, series, genre and description. Double-click again to hide them.</p></figcaption></figure>
+<figure class="metadata" id="metadata">
+  <div class="examples">
+    <a href="images/book.jpg"><img src="images/book.jpg" alt="Book tab for a single book"></a>
+    <a href="images/batch.jpg"><img src="images/batch.jpg" alt="Book tab for several books with asterisks next to differing values"></a>
+  </div>
+  <figcaption>
+    <h3>Metadata</h3><p>Press <kbd>Alt + Enter</kbd> and open the Book tab. Correct the title, authors or series number. Apply saves changes to the book file.</p>
+    <h4>Edit several books at once:</h4>
+    <p>Select the books and open the Book tab. An asterisk marks fields with different values. Leave those fields blank to keep each book’s own details. Enter a shared series name or publisher and click Apply. Covers stay unchanged.</p>
+  </figcaption>
+</figure></div>
+<div class="tips"><div><h3>Quick preview</h3><p>Hover over a book file for a tooltip. Press <kbd>Alt + Shift + P</kbd> to see the available book information in the Details pane.</p></div><div><h3>Your genres and covers</h3><p>Choose a language and a fallback cover in settings.ini. This image is never written to the book. Translate genre names in the language file.</p></div></div></section>
+<section class="history" id="changes"><div class="wrap"><h2>Changelog</h2>
+<!-- releases -->
+<article id="v1.0.0.158"><h3><a href="https://github.com/alexeydott/EbookShellExtentions/releases/tag/v1.0.0.158">1.0.0.158</a></h3><ul><li>File Explorer extensions for FB2, FB2.ZIP and EPUB books on Windows 10 and 11 (x64). Run `EbookShellExtentions-1.0.0.158-Setup.exe` to install. For personal use only.</li><li>Press Alt + P to preview a cover and description. To edit one or more books, press Alt + Enter and open the Book tab. Press F1 there for help.</li><li>Batch editing supports mixed FB2 and EPUB selections. Only edited fields change. If saving fails, the extension attempts to restore the original files.</li><li>Fixed Windows-1251 FB2 reading, nonbreaking spaces in EPUB metadata and preservation of Windows file origin information when replacing a book.</li></ul></article>
+<article id="v1.0.0.156"><h3>1.0.0.156</h3><ul><li>Edit multiple books on the Book tab. An asterisk marks differing values. If saving fails, the plugin attempts to restore the original files.</li><li>Group edits now keep author names in the same order across FB2 and EPUB files.</li><li>Fixed Windows-1251 FB2 support and the handling of nonbreaking spaces in EPUB metadata.</li><li>The Book tab shows a fallback image for EPUBs without a cover. The image is never saved to the book.</li><li>The About button moves to the Properties button row when space allows. The dialog opens over the Properties window.</li></ul></article>
+<article id="v1.0.0.149"><h3>1.0.0.149</h3><ul><li>Preview covers and descriptions for FB2, FB2.ZIP and EPUB books in File Explorer. Cover thumbnails for FB2 and EPUB.</li><li>Edit book details on the Book tab. Press F1 there to open the offline guide.</li><li>English and Russian interfaces, customizable genres and a fallback image for books without covers. Logging is off by default.</li><li>The installer introduces the extension and offers to open the guide after setup.</li></ul></article>
+<!-- /releases -->
+<a href="https://github.com/alexeydott/EbookShellExtentions/releases">All releases →</a></div></section></main>
+<footer><div class="wrap"><a href="https://github.com/alexeydott/EbookShellExtentions/issues">Report a bug</a><a href="Help.en.html#diag">Collect diagnostic logs</a><a href="https://github.com/alexeydott">alexeydott</a></div></footer></body></html>

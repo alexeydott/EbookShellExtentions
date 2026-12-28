@@ -1,0 +1,64 @@
+# Changelog
+
+## [1.0.0.158](https://github.com/alexeydott/EbookShellExtentions/releases/tag/v1.0.0.158)
+
+### Русский
+
+- Расширения для работы с книгами FB2, FB2.ZIP и EPUB в Проводнике Windows 10 и 11 (x64). Установите файл `EbookShellExtentions-1.0.0.158-Setup.exe`. Только для личного использования.
+- Для просмотра обложки и аннотации нажмите Alt + P. Для редактирования выберите одну или несколько книг, нажмите Alt + Enter и откройте вкладку «Книга». Справка открывается по F1.
+- Групповая правка работает и для смешанных подборок FB2 и EPUB. Изменяются только отредактированные поля. Если запись прервётся, плагин попытается восстановить исходные файлы.
+- Исправлены чтение FB2 в Windows-1251, запись неразрывных пробелов в EPUB и сохранение метки происхождения файла Windows при замене книги.
+
+### English
+
+- File Explorer extensions for FB2, FB2.ZIP and EPUB books on Windows 10 and 11 (x64). Run `EbookShellExtentions-1.0.0.158-Setup.exe` to install. For personal use only.
+- Press Alt + P to preview a cover and description. To edit one or more books, press Alt + Enter and open the Book tab. Press F1 there for help.
+- Batch editing supports mixed FB2 and EPUB selections. Only edited fields change. If saving fails, the extension attempts to restore the original files.
+- Fixed Windows-1251 FB2 reading, nonbreaking spaces in EPUB metadata and preservation of Windows file origin information when replacing a book.
+
+**SHA-256** · `EbookShellExtentions-1.0.0.158-Setup.exe`
+
+`5b079a7df8a0f3668e7612a56bdc2aa310042541abb1294289fa2de18bcfc456`
+
+## 1.0.0.156
+
+### Русский
+
+- На вкладке «Книга» можно изменить сведения сразу у нескольких книг. Звёздочка отмечает поля с разными значениями. При ошибке записи плагин пытается вернуть исходные файлы.
+- При групповой правке фамилия и имя теперь сохраняются в одинаковом порядке в FB2 и EPUB.
+- Исправлено открытие FB2 в Windows-1251 и сохранение неразрывных пробелов в метаданных EPUB.
+- Для EPUB без обложки на вкладке «Книга» показывается запасное изображение. Оно не записывается в книгу.
+- Кнопка «О плагине» перенесена в ряд кнопок окна свойств, если хватает места. Диалог открывается над этим окном.
+
+### English
+
+- Edit multiple books on the Book tab. An asterisk marks differing values. If saving fails, the plugin attempts to restore the original files.
+- Group edits now keep author names in the same order across FB2 and EPUB files.
+- Fixed Windows-1251 FB2 support and the handling of nonbreaking spaces in EPUB metadata.
+- The Book tab shows a fallback image for EPUBs without a cover. The image is never saved to the book.
+- The About button moves to the Properties button row when space allows. The dialog opens over the Properties window.
+
+**SHA-256** · `EbookShellExtentions-1.0.0.156-Setup.exe`
+
+`c69e801de2dc23bac2ce1eb59b17f27742cc8a77d02180961d4d1e74b6ac8dfb`
+
+## 1.0.0.149
+
+### Русский
+
+- Просмотр обложек и аннотаций FB2, FB2.ZIP и EPUB в Проводнике. Миниатюры обложек для FB2 и EPUB.
+- Вкладка «Книга» для правки сведений о книге. На вкладке нажмите F1, чтобы открыть локальную справку.
+- Русский и английский интерфейс, настраиваемые жанры и картинка для книг без обложки. Диагностика по умолчанию выключена.
+- Установщик показывает возможности расширения и предлагает открыть справку после установки.
+
+### English
+
+- Preview covers and descriptions for FB2, FB2.ZIP and EPUB books in File Explorer. Cover thumbnails for FB2 and EPUB.
+- Edit book details on the Book tab. Press F1 there to open the offline guide.
+- English and Russian interfaces, customizable genres and a fallback image for books without covers. Logging is off by default.
+- The installer introduces the extension and offers to open the guide after setup.
+
+**SHA-256** · `EbookShellExtentions-1.0.0.149-Setup.exe`
+
+`b1643552c52d913c270e00fdd51e7a2b18c86340fe0a90e42e66ae60b2ee3905`
+

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Books in File Explorer — EbookShellExtentions Help</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:860px;padding:3rem 5%;color:#18343b;background:#fcfbf7;font:17px/1.58 "Segoe UI",sans-serif}header{background:#083842;color:#fff;border-radius:16px;padding:1.7em 2em}header small{color:#ffdc95;letter-spacing:.08em}h1,h2,h3{line-height:1.21}h1{font-size:clamp(28px,5vw,44px);margin:.4em 0}h2{font-size:26px;margin:1.7em 0 .6em;border-top:1px solid #b5cbc9;padding-top:1em}nav{display:flex;flex-wrap:wrap;gap:.3em 1.2em;margin-top:1.2em}a{color:#006b72;text-underline-offset:4px}code,kbd,pre{font: .91em/1.6 Consolas,monospace;overflow-wrap:anywhere}code,kbd{background:#e3efeb;padding:.1em .28em;border-radius:4px}kbd{white-space:nowrap;border-bottom:2px solid #afc5bf}pre{white-space:pre-wrap;padding:1em 1.2em;background:#e3efeb;border-left:4px solid #167274}li{margin:.55em 0}aside{background:#fff0cd;padding:1em;border-radius:8px}dt{font-weight:650;margin-top:1em}dd{margin:0} @media print{nav{display:none}body{font-size:11pt;padding:0}header,header small{color:black}pre,aside{break-inside:avoid}h2,h3,dt{break-after:avoid}}
+</style>
+<header><small>EBOOKSHELLEXTENTIONS · WINDOWS 10 / 11</small>
+<h1>Books in File Explorer</h1>Preview covers, edit book details and customize EbookShellExtentions.</header>
+<nav><a href="Help.ru.html" lang="ru" hreflang="ru">Русский</a><a href="#view">Preview</a><a href="#edit">Edit</a><a href="#settings">Settings</a><a href="#cover">Covers</a><a href="#lang">Language</a><a href="#genres">Genres</a><a href="#diag">Diagnostics</a><a href="#faq">Troubleshooting</a></nav>
+<h2 id="view">Preview a book</h2>
+<p>Open a folder of books in File Explorer. The extension runs automatically for FB2, EPUB and zipped books named like <code>Novel.fb2.zip</code>.</p>
+<ol><li>Choose <b>View → Large icons</b> to see cover thumbnails.</li>
+<li>Press <kbd>Alt + P</kbd> to toggle the preview pane. Select a book to see a larger cover.</li>
+<li>Double-click the preview image to show book details and the description. Double-click again to hide them. Open the book in your reader to read the full text.</li></ol>
+<p>For <code>.fb2.zip</code> files use the Book tab. Windows may display an archive icon. Regular ZIP files keep their usual behavior.</p>
+<h2 id="edit">Edit book details</h2>
+<aside><b>Saving changes updates the book file.</b> Try a copy first. Choose Cancel before applying changes to discard them.</aside>
+<h3>Use the Book tab</h3>
+<ol><li>Select one file, press <kbd>Alt + Enter</kbd> and open <b>Book</b>. Press <kbd>F1</kbd> there to open this guide.</li>
+<li>Enter one author per line. Enter the series name and a positive whole number in the box to its right. Check the year box and use the arrows to set the publication year. Uncheck it to clear the year.</li>
+<li>Enter a language code such as <code>en</code> or <code>ru</code> and a valid ISBN-10 or ISBN-13. Gray hints in empty fields are never saved.</li>
+<li>Double-click the cover on the right to replace it. Right-click to replace, paste or remove it. For EPUB, replacement requires an existing cover.</li>
+<li>Choose <b>Apply</b> to save and review your changes, or <b>OK</b> to save and close.</li></ol>
+<p>The 🧾 button near the bottom of the Properties window on the Book tab opens About. Check the loaded DLL version, visit the GitHub profile of <a href="https://github.com/alexeydott">alexeydott</a> or report an issue on GitHub.</p>
+<h3>Edit several books at once</h3>
+<p>Select files with <kbd>Ctrl</kbd> or <kbd>Shift</kbd>, press <kbd>Alt + Enter</kbd> and open <b>Book</b>. The number of selected books appears in place of the cover. If the tab is missing, select only books or try one format at a time.</p>
+<p>Shared values appear in the fields. An asterisk (*) marks differing values. Leave that field blank to keep each book’s own value. The series name and volume number can be edited independently. For group edits, enter one author per line, surname first. For example, <code>Smith Jane</code>. Separate a multiword surname from the given name with a comma.</p>
+<p>For example, to correct the publisher for a whole series, edit only Publisher and click <b>Apply</b>. Titles, volume numbers and covers stay unchanged. Clearing a shared value removes it from all selected books. To change a cover, open the properties of one book.</p>
+<p>Saving requires write access and enough disk space for temporary copies. If saving fails, close other apps using the books and retry. If a rollback error appears, keep the indicated backup and check the files before retrying.</p>
+<h3>Quick edits in the folder</h3>
+<p>Press <kbd>Alt + Shift + P</kbd> to toggle the Details pane. Select a book, click a value, edit it and choose Save. Press <kbd>Tab</kbd> to confirm authors and tags.</p>
+<p>Series name identifies the series, release date represents the publication year, tags are keywords and comments hold the description. The available fields vary by Windows version. Use Book for genre, city and ISBN.</p>
+<h2 id="settings">Find your settings</h2>
+<p>Paste this path into File Explorer and press <kbd>Enter</kbd>.</p>
+<pre>%LOCALAPPDATA%\EbookShellExtentions</pre>
+<p>If necessary, create the EbookShellExtentions folder under <code>%LOCALAPPDATA%</code>. Open or create <code>settings.ini</code> in Notepad. Save it as UTF-8 using “All files” so the name does not end in .txt.</p>
+<p>This example selects English and a picture stored beside the settings file. If a section already exists, edit the value there.</p>
+<pre>[Localization]
+Language=en
+
+[Preview]
+FallbackCover=My cover.jpg</pre>
+<p>Save the file, close Properties, select another book and return to the first one. Personal settings override shared settings in <code>%ProgramData%\EbookShellExtentions</code>. Remove an individual setting to use the shared value again.</p>
+<h2 id="cover">Choose a picture for books without a cover</h2>
+<p>A book’s own cover takes priority. Otherwise the Book tab, the preview pane and FB2 and EPUB thumbnails use the “no cover” picture. Editing details never embeds this substitute in the book.</p>
+<p>Choose a local JPG, PNG or BMP. Enter an absolute path without quotes or a path relative to settings.ini.</p>
+<pre>[Preview]
+FallbackCover=C:\Books\default.png</pre>
+<p>Leave <code>FallbackCover=</code> empty to disable the substitute. Remove the line to restore the shared picture. Windows may cache older thumbnails for a while.</p>
+<h2 id="lang">Change the interface language</h2>
+<p>On first installation, Russian regional settings select Russian. Other regions use English. Both languages are installed and upgrades preserve customized settings. About stays in English.</p>
+<p>Under <code>[Localization]</code>, use <code>Language=en</code> or <code>Language=ru</code> for labels, hints, genres and F1 help. Windows controls system labels. Book titles and author names stay unchanged.</p>
+<p>To customize English labels, create <code>Languages\en.ini</code> inside your personal settings folder and save it as UTF-8. For example, change the title hint like this.</p>
+<pre>[Strings]
+Meta.TitleTextHint=Enter a title</pre>
+<p>For another language, copy <code>%ProgramData%\EbookShellExtentions\Languages\en.ini</code> to your personal Languages folder as <code>my.ini</code>. Translate the values after the equals signs and set <code>Language=my</code>. Missing translations and help default to English.</p>
+<h2 id="genres">Customize genres</h2>
+<p><b>For one book</b>, enter a genre name or FB2 code on the Book tab. Separate genres with commas, for example <code>sf_fantasy, sf_action</code>. Known genres are saved as codes. Editing other fields preserves the original genres.</p>
+<p><b>For all books displayed in English</b>, add or edit these entries in your personal <code>Languages\en.ini</code>.</p>
+<pre>[Genres]
+0.1=Science Fiction and Fantasy
+sf_fantasy=Fantasy
+sf_action=Combat SF</pre>
+<p>The first entry renames a group in the Details pane. The others rename individual genres. Keep the codes on the left unchanged. See the shared <code>Languages\en.ini</code> for the full list. Renaming display labels leaves book files intact.</p>
+<h2 id="diag">Collect diagnostic logs</h2>
+<p>Logging is off by default. Turn it on temporarily to investigate preview or saving problems.</p>
+<ol><li>Open your personal <a href="#settings">settings.ini</a> in Notepad.</li>
+<li>Add the following section or update its existing value.
+<pre>[Diagnostics]
+Enabled=1</pre></li>
+<li>Save, close Properties and the preview pane, restart the file manager and reproduce the problem. The extension checks the switch on its first logging attempt after loading. If Windows keeps the DLL loaded, sign out and back in.</li>
+<li>Check the most recent files in this folder.
+<pre>%LOCALAPPDATA%\EbookShellExtentions\Diag</pre>
+Sort by Date modified. Each process writes its own log. For book properties look for a file like <code>explorer.1234.log</code>. For previews look for <code>prevhost.5678.log</code>. The numbers will vary.</li>
+<li>Note the time of the error. Copy all logs updated around that time to a separate folder. Open the copies in Notepad and remove personal information, full paths and private book details. If needed, put the reviewed copies in a ZIP archive.</li>
+<li>Set <code>Enabled=0</code>, save and restart the file manager to stop logging. Existing logs remain until you remove them. Close the application before deleting them.</li></ol>
+<p><b>No log files?</b> Check that the file is named <code>settings.ini</code> without a trailing <code>.txt</code>. Reopen book properties or preview after restarting. If <code>LOCALAPPDATA</code> is unavailable, the extension uses <code>%TEMP%\EbookShellExtentions\Diag</code>.</p>
+<p>Attach the reviewed copies to your <a href="#report">GitHub issue</a>.</p>
+<h2 id="faq">Troubleshooting</h2>
+<dl><dt>I see an app icon instead of a cover</dt><dd>Choose Large icons. In Folder Options → View, clear “Always show icons, never thumbnails”. Press F5 or try another folder.</dd>
+<dt>The Book tab is missing</dt><dd>Select one file and check its full extension. After an upgrade, close Properties, preview and folder windows so Windows can release the old extension. Reopen the folder and try again.</dd>
+<dt>Changes do not save</dt><dd>Close the book in other applications, check that the folder is writable and try a local copy. If the problem persists, note the book format, field, value and Windows error code.</dd></dl>
+<h3 id="report">Report a bug on GitHub</h3>
+<ol><li>Sign in to GitHub and open <a href="https://github.com/alexeydott/EbookShellExtentions/issues">EbookShellExtentions issues</a>. Search for the error code or field name. If someone has already reported the same problem, add your details in a comment.</li>
+<li>For a new problem, choose <a href="https://github.com/alexeydott/EbookShellExtentions/issues/new">New issue</a>. Include the file format and symptom in the title.</li>
+<li>Copy the example below into the description and replace the details with your own. Use the 🧾 button on the Book tab to check the extension version. Press <kbd>Win + R</kbd> and run <code>winver</code> to check your Windows version.</li></ol>
+<pre>Title — EPUB series name is not saved
+Extension — 1.0.0.149
+Windows and file manager — Windows 11 24H2, File Explorer
+File — EPUB without a cover, preview pane enabled
+Steps — Alt + Enter → Book → edit Series → Apply
+Expected — the new series name is saved
+Actual — the old name appears when I reopen Properties
+Frequency — every time with one book
+Time and time zone — 14:35, UTC+3</pre>
+<p>Include any exact error message and code. Drag a screenshot and <a href="#diag">reviewed logs</a> into the description. You can still report the problem if logs are unavailable.</p>
+<aside>Reports and attachments may be public. Check them for private information before posting. You do not need to upload the book.</aside>
+<p>Choose <b>Create issue</b> and save the link to your report.</p>
+</html>
