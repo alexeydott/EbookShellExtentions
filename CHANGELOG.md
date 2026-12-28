@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.0.0.159](https://github.com/alexeydott/EbookShellExtentions/releases/tag/v1.0.0.159)
+
+### Русский
+
+- Русская и английская справка теперь оформлены в цветах сайта. Нажмите F1 на вкладке «Книга», чтобы открыть справку без подключения к интернету.
+- Установщик и обе библиотеки плагина (x86 и x64) теперь показывают одинаковую версию — 1.0.0.159.
+
+### English
+
+- The Russian and English help pages now match the website’s color scheme. Press F1 on the Book tab to open the help offline.
+- The installer and both plugin libraries (x86 and x64) now show the same version, 1.0.0.159.
+
+**SHA-256** · `EbookShellExtentions-1.0.0.159-Setup.exe`
+
+`b16a8869c189fbf4136b10b786d74c86911cd187b1611ccd47669f0e4668d79a`
+
 ## [1.0.0.158](https://github.com/alexeydott/EbookShellExtentions/releases/tag/v1.0.0.158)
 
 ### Русский
