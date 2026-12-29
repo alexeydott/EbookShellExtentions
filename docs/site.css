@@ -16,6 +16,9 @@ h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.035em}
 h1{font-size:clamp(2rem,3.65vw,3.65rem);margin:.9rem 0 1.4rem}
 .hero p{font-size:1.13rem;color:#513b2e;max-width:32em}
 .actions{margin:2rem 0 1rem}
+.release-info{display:grid;gap:.15rem;font-size:.9rem;line-height:1.35;color:#654b37;font-variant-numeric:tabular-nums}
+.release-info strong{color:var(--green)}
+@media(max-width:480px){.actions .release-info{order:1;flex-basis:100%;display:flex;flex-wrap:wrap;gap:.25rem .8rem}}
 .btn{display:inline-block;border-radius:9px;text-decoration:none;font-weight:700;background:var(--aqua);color:#fff6df;padding:.85rem 1.2rem}.btn:hover{background:var(--sand)}
 small{color:#664f3e;font-size:.88rem}
 .art{position:relative;aspect-ratio:1/.99;background:radial-gradient(ellipse,#d2ae74 0,transparent 70%)}
