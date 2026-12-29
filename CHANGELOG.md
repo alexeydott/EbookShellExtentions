@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.0.0.168](https://github.com/alexeydott/EbookShellExtentions/releases/tag/v1.0.0.168)
+
+### Русский
+
+- Исправлена ошибка в Directory Opus, из-за которой при первом открытии вкладки «Книга» могли отсутствовать обложка и сведения о книге.
+
+### English
+
+- Fixed an issue in Directory Opus where the cover and metadata could be missing the first time you opened the Book tab.
+
+**SHA-256** · `ebookshellextentions-setup.exe`
+
+`3dc2fff79796cb5b5f4a173aef22914c0bffae2eec6e06064c51ba8a650e7c20`
+
 ## [1.0.0.167](https://github.com/alexeydott/EbookShellExtentions/releases/tag/v1.0.0.167)
 
 ### Русский
