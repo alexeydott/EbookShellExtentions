@@ -55,3 +55,14 @@ h1,h2{color:#54232a}h1{line-height:1.12;text-wrap:pretty}.hero{border-bottom:1px
   .examples{gap:.8rem}
   figure img{height:auto;max-height:380px}
 }
+
+.brand-group{display:flex;flex-direction:column;align-items:flex-end;width:fit-content;max-width:100%;gap:.3rem}
+.brand-group .brand{flex-wrap:nowrap;line-height:1.2;font-size:clamp(1.12rem,6.15vw,1.625rem);gap:.55em;max-width:100%}
+.brand .logo{flex:none;font-size:inherit;gap:.14em;padding:0 .1em .14em}
+.brand .logo i{width:.36em;height:.85em}
+.brand .logo i+i{height:1.25em}
+.brand .logo i:last-child{height:1em}
+.brand sup{margin-left:.1em;font-size:.85em;color:var(--sand)}
+/* Only the logo determines the group's intrinsic width. */
+.brand-note{width:0;min-width:100%;font-size:clamp(.8125rem,3.7vw,.9rem);font-style:italic;line-height:1.4;color:#784518;text-align:right;text-wrap:balance}
+.brand-note strong{color:var(--aqua);font-weight:700}

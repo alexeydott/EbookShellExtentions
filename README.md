@@ -1,16 +1,18 @@
-# EbookShellExtentions
+# EbookShellExtentions<sup>*</sup>
 [Русский](#русский) · [English](#english) · [GitHub Releases](https://github.com/alexeydott/EbookShellExtentions/releases/latest) · [Changelog](CHANGELOG.md)
 
 
 ## Русский
 
+<strong>*</strong> Да, я знаю, что правильно — EbookShellExten<strong>s</strong>ions. Но пусть опечатка будет фишкой.
+
 Набор расширений оболочки для работы с книгами в Проводнике.
 
 Просматривайте обложки, читайте аннотации, изменяйте сведения о книгах прямо в Проводнике.
 
-**Windows 10 / 11 · x64 · FB2 · FB2.ZIP · EPUB**
+**Windows 10 / 11 · x64 · FB2 · FBZ · FB2.ZIP · EPUB**
 
-[Скачать установщик](https://github.com/alexeydott/EbookShellExtentions/releases/latest/download/ebookshellextentions-setup.exe) · **Версия 1.0.0.172** · [Сайт](https://alexeydott.github.io/EbookShellExtentions/index.html) · [Справка](https://alexeydott.github.io/EbookShellExtentions/Help.ru.html) · [Сообщить об ошибке](https://github.com/alexeydott/EbookShellExtentions/issues)
+[Скачать установщик](https://github.com/alexeydott/EbookShellExtentions/releases/latest/download/ebookshellextentions-setup.exe) · **Версия 1.0.0.182** · [Сайт](https://alexeydott.github.io/EbookShellExtentions/index.html) · [Справка](https://alexeydott.github.io/EbookShellExtentions/Help.ru.html) · [Сообщить об ошибке](https://github.com/alexeydott/EbookShellExtentions/issues)
 
 <p><a href="docs/images/cover.jpg"><img width="31%" alt="Узнайте книгу по обложке" src="docs/images/cover.jpg"></a> <a href="docs/images/preview.jpg"><img width="31%" alt="Прочитайте аннотацию" src="docs/images/preview.jpg"></a> <a href="docs/images/book.jpg"><img width="31%" alt="Исправьте сведения" src="docs/images/book.jpg"></a> </p>
 
@@ -26,6 +28,16 @@
 | [Исправить сразу несколько книг](docs/images/batch.jpg) | Выделите книги и откройте вкладку «Книга» через <kbd>Alt + Enter</kbd>. Звёздочка отмечает разные значения. Измените только нужные поля и нажмите «Применить». Обложки сохранятся. |
 | Проверить обновления | На вкладке «Книга» нажмите 🧾, затем **Check for updates**. Если доступна новая версия, подтвердите скачивание и установку. |
 | Настроить язык, названия жанров и картинку для книг без обложки | Нажмите <kbd>F1</kbd> на вкладке «Книга», чтобы открыть инструкции. Запасная картинка в книгу не записывается. |
+
+### Поиск, переименование и преобразование
+
+В индексируемой папке введите в поиск Проводника фразу из книги. [Windows Search](https://alexeydott.github.io/EbookShellExtentions/Help.ru.html#search) ищет по тексту FB2, FBZ и EPUB.
+
+Выделите книги, нажмите <kbd>Shift + F10</kbd> и откройте **EbookShellExtentions**.
+
+- **Переименовать по тегам** — составьте имена из автора, серии и названия. Перед массовой правкой сравните старые и новые имена. [Примеры шаблонов](https://alexeydott.github.io/EbookShellExtentions/Help.ru.html#rename-examples)
+- **Преобразовать** — создайте EPUB из FB2 или FB2 из EPUB, сохраните книги в PDF или HTML. Оригиналы останутся на месте. [Поддерживаемые форматы](https://alexeydott.github.io/EbookShellExtentions/Help.ru.html#export)
+- **Шаблоны конвертации** — выберите профиль, чтобы сразу создать копии. Для PDF и HTML плагин запомнит выбор отдельно. [Как настроить профили](https://alexeydott.github.io/EbookShellExtentions/Help.ru.html#convert-profiles)
 
 ### Правка через Проводник
 
@@ -46,13 +58,15 @@
 
 ## English
 
+<sup>*</sup> <em>Yeah, I know—you’re right. It’s EbookShellExtensions. Let’s just call the typo a feature.</em>
+
 Shell extensions for managing books in File Explorer.
 
 Browse covers, read descriptions and edit book details right in Windows File Explorer.
 
-**Windows 10 / 11 · x64 · FB2 · FB2.ZIP · EPUB**
+**Windows 10 / 11 · x64 · FB2 · FBZ · FB2.ZIP · EPUB**
 
-[Download installer](https://github.com/alexeydott/EbookShellExtentions/releases/latest/download/ebookshellextentions-setup.exe) · **Version 1.0.0.172** · [Website](https://alexeydott.github.io/EbookShellExtentions/en.html) · [Help](https://alexeydott.github.io/EbookShellExtentions/Help.en.html) · [Report a bug](https://github.com/alexeydott/EbookShellExtentions/issues)
+[Download installer](https://github.com/alexeydott/EbookShellExtentions/releases/latest/download/ebookshellextentions-setup.exe) · **Version 1.0.0.182** · [Website](https://alexeydott.github.io/EbookShellExtentions/en.html) · [Help](https://alexeydott.github.io/EbookShellExtentions/Help.en.html) · [Report a bug](https://github.com/alexeydott/EbookShellExtentions/issues)
 
 <p><a href="docs/images/cover.jpg"><img width="31%" alt="See the cover" src="docs/images/cover.jpg"></a> <a href="docs/images/preview.jpg"><img width="31%" alt="Read the description" src="docs/images/preview.jpg"></a> <a href="docs/images/book.jpg"><img width="31%" alt="Edit the details" src="docs/images/book.jpg"></a> </p>
 
@@ -68,6 +82,16 @@ Browse covers, read descriptions and edit book details right in Windows File Exp
 | [Edit several books at once](docs/images/batch.jpg) | Select the books and press <kbd>Alt + Enter</kbd> to open **Book**. An asterisk marks differing values. Edit only the fields you want to change, then click **Apply**. Covers stay unchanged. |
 | Check for updates | On the **Book** tab, click 🧾, then **Check for updates**. If a newer version is available, confirm the download and installation. |
 | Customize the language, genre names and default cover | Press <kbd>F1</kbd> on the **Book** tab for instructions. The fallback image is never embedded in the book. |
+
+### Search, rename and convert
+
+In an indexed folder, type a phrase from a book into File Explorer’s search box. [Windows Search](https://alexeydott.github.io/EbookShellExtentions/Help.en.html#search) searches the text of FB2, FBZ and EPUB books.
+
+Select your books, press <kbd>Shift + F10</kbd> and open **EbookShellExtentions**.
+
+- **Rename** books by author, series and title. Compare old and new names before applying a batch rename. [Template examples](https://alexeydott.github.io/EbookShellExtentions/Help.en.html#rename-examples)
+- **Convert** FB2 to EPUB and back, or export books to PDF or HTML. The originals stay in place. [Supported formats](https://alexeydott.github.io/EbookShellExtentions/Help.en.html#export)
+- **Conversion templates** let you pick a profile and create copies immediately. The plugin remembers separate choices for PDF and HTML. [Customize profiles](https://alexeydott.github.io/EbookShellExtentions/Help.en.html#convert-profiles)
 
 ### Editing in File Explorer
 

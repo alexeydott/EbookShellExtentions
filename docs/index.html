@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Книги в Проводнике · EbookShellExtentions</title><meta name="description" content="Просматривайте обложки, читайте аннотации, изменяйте сведения о книгах прямо в Проводнике.">
-<link rel="alternate" hreflang="en" href="en.html"><link rel="stylesheet" href="site.css?v=2">
-<body><header><div class="wrap"><nav><a class="brand" href="index.html"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span> EbookShellExtentions</a>
+<link rel="alternate" hreflang="en" href="en.html"><link rel="stylesheet" href="site.css?v=6">
+<body><header><div class="wrap"><nav><div class="brand-group"><a class="brand" href="index.html"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span><span>EbookShellExtentions<sup>*</sup></span></a>
+<small class="brand-note"><strong>*</strong> Да, я знаю, что правильно — EbookShellExten<strong>s</strong>ions.<br>Но пусть опечатка будет фишкой.</small></div>
 <div class="links"><a href="Help.ru.html">Справка</a><a href="#changes">Что нового</a><a href="https://github.com/alexeydott/EbookShellExtentions">GitHub</a><a lang="en" href="en.html">English</a></div></nav>
-<div class="hero"><div><div class="tag">FB2 &nbsp; / &nbsp; FB2.ZIP &nbsp; / &nbsp; EPUB</div><h1>Набор расширений оболочки для работы с книгами в Проводнике.</h1><p>Просматривайте обложки, читайте аннотации, изменяйте сведения о книгах прямо в Проводнике.</p>
-<div class="actions"><a class="btn" href="https://github.com/alexeydott/EbookShellExtentions/releases/latest/download/ebookshellextentions-setup.exe">Скачать установщик</a><span class="release-info"><strong>Версия 1.0.0.172</strong></span><a href="Help.ru.html">Справка</a></div>
+<div class="hero"><div><div class="tag">FB2 &nbsp; / &nbsp; FBZ &nbsp; / &nbsp; FB2.ZIP &nbsp; / &nbsp; EPUB</div><h1>Набор расширений оболочки для работы с книгами в Проводнике.</h1><p>Просматривайте обложки, читайте аннотации, изменяйте сведения о книгах прямо в Проводнике.</p>
+<div class="actions"><a class="btn" href="https://github.com/alexeydott/EbookShellExtentions/releases/latest/download/ebookshellextentions-setup.exe">Скачать установщик</a><span class="release-info"><strong>Версия 1.0.0.182</strong></span><a href="Help.ru.html">Справка</a></div>
 <small>Windows 10 / 11 · x64 · Только для личного использования.</small></div>
 <div class="art"><a href="images/cover.jpg"><img src="images/cover.jpg" alt="Обложки"></a><a href="images/book.jpg"><img src="images/book.jpg" alt="Метаданные"></a></div></div></div></header>
 <main><section class="wrap"><h2>Возможности</h2>
@@ -21,9 +22,20 @@
     <p>Выделите книги и откройте вкладку «Книга». Звёздочка отмечает разные значения. Оставьте эти поля пустыми, чтобы сохранить данные каждой книги. Введите общее название серии или издателя и нажмите «Применить». Обложки останутся прежними.</p>
   </figcaption>
 </figure></div>
-<div class="tips"><div><h3>Быстрый просмотр</h3><p>Наведите указатель на файл книги для всплывающей подсказки. Нажмите <kbd>Alt + Shift + P</kbd>, чтобы увидеть область сведений — доступная информация о книге отобразится там.</p></div><div><h3>Ваши жанры и обложки</h3><p>В settings.ini можно выбрать язык и картинку для книг без обложки. Картинка не записывается в книгу. Названия жанров можно перевести в языковом файле.</p></div></div><p>На вкладке «Книга» нажмите 🧾, затем Check for updates. Если доступна новая версия, подтвердите скачивание и установку.</p></section>
+<div class="tips"><div><h3>Быстрый просмотр</h3><p>Наведите указатель на файл книги для всплывающей подсказки. Нажмите <kbd>Alt + Shift + P</kbd>, чтобы увидеть область сведений — доступная информация о книге отобразится там.</p></div><div><h3>Ваши жанры и обложки</h3><p>В settings.ini можно выбрать язык и картинку для книг без обложки. Картинка не записывается в книгу. Названия жанров можно перевести в языковом файле.</p></div></div>
+<div class="tips" id="book-tools">
+<div>
+<h3>Поиск по тексту</h3><p>Помните фразу, но забыли название? Введите её в строку поиска Проводника. Windows найдёт совпадения в проиндексированных книгах FB2, FBZ и EPUB.</p><a href="Help.ru.html#search">Настроить поиск →</a>
+<h3>Переименование по шаблону</h3><p>Выделите книги и выберите шаблон в меню EbookShellExtentions. Соберите имя файла из автора, серии и названия. Перед переименованием сравните старые и новые имена.</p><a href="Help.ru.html#rename-examples">Посмотреть примеры →</a>
+</div>
+<div>
+<h3>Преобразование книг</h3><p>Переведите FB2 в EPUB или наоборот. Чтобы читать в браузере или распечатать книгу, сохраните её в HTML или PDF. Копии появятся рядом с оригиналами.</p><a href="Help.ru.html#export">Как создать копии →</a>
+<h4>Шаблоны конвертации</h4><p>В меню EbookShellExtentions выберите «Шаблоны конвертации». Сохраните PDF для печати на B5, переведите текст в кривые или увеличьте шрифт в HTML.</p><a href="Help.ru.html#convert-profiles">Создать свой шаблон →</a>
+</div>
+</div><p>На вкладке «Книга» нажмите 🧾, затем Check for updates. Если доступна новая версия, подтвердите скачивание и установку.</p></section>
 <section class="history" id="changes"><div class="wrap"><h2>Что нового</h2>
 <!-- releases -->
+<article id="v1.0.0.182"><h3><a href="https://github.com/alexeydott/EbookShellExtentions/releases/tag/v1.0.0.182">1.0.0.182</a></h3><ul><li>В индексируемых папках Windows Search ищет книги FB2, FBZ и EPUB по словам из текста.</li><li>В меню EbookShellExtentions можно переименовать книги по автору, серии и названию, а также разложить их по папкам. Перед массовым переименованием можно сравнить исходные и новые имена.</li><li>Преобразуйте FB2 в EPUB и обратно или сохраните несколько книг в PDF и HTML. Копии появятся рядом с оригиналами.</li><li>В подменю «Шаблоны конвертации» можно выбрать формат страницы B5, PDF со шрифтами в кривых или HTML с крупным текстом. Плагин запоминает выбор отдельно для PDF и HTML.</li><li>Установщик по умолчанию предлагает перезапустить Windows Search, чтобы освободить старые версии плагина. В справку добавлены примеры шаблонов переименования и конвертации.</li></ul></article>
 <article id="v1.0.0.172"><h3><a href="https://github.com/alexeydott/EbookShellExtentions/releases/tag/v1.0.0.172">1.0.0.172</a></h3><ul><li>Сообщение об отсутствии обновлений, предложение установить новую версию и окно скачивания теперь открываются по центру окна «О плагине».</li></ul></article>
 <article id="v1.0.0.171"><h3><a href="https://github.com/alexeydott/EbookShellExtentions/releases/tag/v1.0.0.171">1.0.0.171</a></h3><ul><li>При скачивании обновления виден прогресс в процентах. Загрузку можно отменить.</li><li>Установщик пропускает приветственную страницу при обновлении.</li><li>При переходе с версий 1.0.0.169 и 1.0.0.170 индикатор появится при следующем обновлении.</li></ul></article>
 <article id="v1.0.0.170"><h3><a href="https://github.com/alexeydott/EbookShellExtentions/releases/tag/v1.0.0.170">1.0.0.170</a></h3><ul><li>Проверяйте обновления вручную из окна «О плагине». Если доступна новая версия, можно скачать и запустить установщик прямо из этого окна.</li><li>Обновлена справка.</li></ul></article>

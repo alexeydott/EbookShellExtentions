@@ -51,16 +51,154 @@ td code{font-size:.86em}
 tbody th{font-size:1.08em;color:var(--heading)}
 tbody tr{padding-block:.8em}
 }
+details{margin:1em 0}
+summary{cursor:pointer;background:#f4e9d6;color:var(--wine);font-weight:650;padding:.7em .9em;border-radius:5px}
+summary:hover{background:#edddc4}
+summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+details[open]>summary{margin-bottom:.8em}
+details pre{margin:.6em 0;padding:.75em 1em}
+@media print{details::details-content{content-visibility:visible}summary{break-after:avoid}}
 </style>
 <header><small>EBOOKSHELLEXTENTIONS · WINDOWS 10 / 11</small>
 <h1>Books in File Explorer</h1>Preview covers, edit book details and customize EbookShellExtentions.</header>
-<nav><a href="Help.ru.html" lang="ru" hreflang="ru">Русский</a><a href="#view">Preview</a><a href="#edit">Edit</a><a href="#propstore">Windows fields</a><a href="#settings">Settings</a><a href="#cover">Covers</a><a href="#lang">Language</a><a href="#genres">Genres</a><a href="#diag">Diagnostics</a><a href="#faq">Troubleshooting</a></nav>
+<nav><a href="Help.ru.html" lang="ru" hreflang="ru">Русский</a><a href="#view">Preview</a><a href="#actions">Actions</a><a href="#export">PDF and HTML</a><a href="#search">Search</a><a href="#edit">Edit</a><a href="#propstore">Windows fields</a><a href="#settings">Settings</a><a href="#cover">Covers</a><a href="#lang">Language</a><a href="#genres">Genres</a><a href="#diag">Diagnostics</a><a href="#faq">Troubleshooting</a></nav>
 <h2 id="view">Preview a book</h2>
-<p>Open a folder of books in File Explorer. The extension runs automatically for FB2, EPUB and zipped books named like <code>Novel.fb2.zip</code>.</p>
+<p>Open a folder of books in File Explorer. The extension runs automatically for FB2, FBZ, EPUB and zipped books named like <code>Novel.fb2.zip</code>.</p>
 <ol><li>Choose <b>View → Large icons</b> to see cover thumbnails.</li>
 <li>Press <kbd>Alt + P</kbd> to toggle the preview pane. Select a book to see a larger cover.</li>
 <li>Double-click the preview image to show book details and the description. Double-click again to hide them. Open the book in your reader to read the full text.</li></ol>
 <p>For <code>.fb2.zip</code> files use the Book tab. Windows may display an archive icon. Regular ZIP files keep their usual behavior.</p>
+<p>Press <kbd>Alt + P</kbd>, click “Contents and excerpts” and choose a section. You can read up to 1,500 characters from each of the first 100 sections. Click “Back to book details” to see the cover again.</p>
+<h2 id="actions">Rename or convert books</h2>
+<p>Select one or more books and right-click. In Windows 11, choose “Show more options” or press <kbd>Shift + F10</kbd>. Then open the <b>EbookShellExtentions</b> submenu.</p>
+<p><b>Rename by tags</b> builds file names from the details stored in each book. Use “Rename templates” to change the field order or organize books into folders. Extensions are preserved. When you select multiple books, review the names and folders in the Before / After preview. Click Rename to confirm or Cancel to leave all files unchanged. If a name is taken, a number in parentheses is added.</p>
+<p>Setup creates your personal <code>%LOCALAPPDATA%\EbookShellExtentions\rename.ini</code> from the templates in <code>%ProgramData%\EbookShellExtentions</code>. It uses <code>rename.ru.ini</code> for Russian Windows locales and <code>rename.en.ini</code> for all others. Setup keeps an existing personal file.</p>
+<p>Open <code>rename.ini</code> in Notepad. The comments explain the options and include examples. Save as UTF-16 LE with BOM and reopen the book's context menu. If another user installed the extension, copy the template you prefer to your own folder as <code>rename.ini</code>.</p>
+<p>The extension checks the template and all new names before renaming any files. If the template is invalid or a name cannot be built, the entire selection stays unchanged. If Windows interrupts the operation, the extension tries to restore the original names and folders. If any files could not be restored, check the paths in the message. The list shows the new path on the left and the original path on the right. Close any apps using these files and check whether the original names are available.</p>
+<details id="rename-syntax">
+<summary>Rename template syntax</summary>
+<p>In the <code>[Presets]</code> section of <code>rename.ini</code>, use one line per template.</p>
+<pre>number=Menu label|File name pattern</pre>
+<p>Choose an unused positive integer and a menu label. Write the pattern after <code>|</code>. For example, <code>5=Title with year|{Title}[ ({Year})]</code>. To use this pattern for “Rename by tags”, set <code>DefaultPreset=5</code> in <code>[General]</code>.</p>
+<dl>
+<dt>Book fields in braces</dt>
+<dd><code>{Title}</code> gives the title, <code>{Author}</code> lists authors and <code>{AuthorShort}</code> uses surnames and initials. <code>MaxAuthors</code> limits the list. <code>MoreAuthorsText</code> adds a suffix when the list is cut short. Set <code>MaxAuthors=0</code> to remove the limit. <code>{AuthorsAll}</code> always lists every author.</dd>
+<dt>Series and volume number</dt>
+<dd><code>{Series}</code> gives the series name and <code>{Num}</code> gives the volume number. Zeros after the colon set the minimum number of digits. For volume two, <code>{Num:00}</code> gives <code>02</code> and <code>{Num:000}</code> gives <code>002</code>.</dd>
+<dt>Other book details</dt>
+<dd><code>{Year}</code> gives the publication year or the year from the book date, <code>{Genre}</code> gives the first genre and <code>{ISBN}</code> removes spaces from the ISBN. For an English book, <code>{Lang}</code> gives <code>en</code> and <code>{LANG}</code> gives <code>EN</code>.</dd>
+<dt>Optional parts of a name</dt>
+<dd>Wrap a field and its spaces and punctuation in <code>[…]</code>. A missing field removes the whole group. You can nest groups. In <code>[{Series}[ #{Num:00}] - ]</code>, a missing number removes just the number and # sign. A missing series removes the entire group. Use <code>[[</code> and <code>]]</code> to print literal square brackets.</dd>
+<dt>Folders and extensions</dt>
+<dd>Use a backslash <code>\</code> to separate folders and the file name. New folders start in the book’s current folder. The extension is preserved automatically. Use <code>[CharReplace]</code> to replace characters from book fields that Windows does not allow in file names.</dd>
+</dl>
+<p>In <code>[General]</code>, <code>FallbackAuthor</code> and <code>FallbackTitle</code> supply missing author names and titles. <code>MaxFileNameLength</code> limits the name length excluding the extension. For duplicate names, <code>OnConflict=0</code> adds a number in parentheses, <code>1</code> skips the file and <code>2</code> asks you to confirm a numbered name in the preview.</p>
+</details>
+<details id="rename-examples">
+<summary>Example templates and resulting file names</summary>
+<p>Copy any of these lines into <code>[Presets]</code>. Change the numbers if they are already in use. In these examples, Lighthouse was published in 2024 as the second book in the Shores series.</p>
+<pre>5=Title with year|{Title}[ ({Year})]</pre>
+<p>The result is <code>Lighthouse (2024).fb2</code>. Without a year, it becomes <code>Lighthouse.fb2</code>.</p>
+<pre>6=Series and volume|[{Series}[ #{Num:00}] - ]{Title}</pre>
+<p>The result is <code>Shores #02 - Lighthouse.fb2</code>. Without a volume number, it becomes <code>Shores - Lighthouse.fb2</code>. Without a series, it becomes <code>Lighthouse.fb2</code>.</p>
+<pre>7=Folders by author and series|{AuthorShort}\[{Series}\][{Num:00}. ]{Title}</pre>
+<p>For author Jane Smith, the result is <code>Smith J.\Shores\02. Lighthouse.fb2</code>. A standalone book becomes <code>Smith J.\Lighthouse.fb2</code>.</p>
+<pre>8=Language in brackets|[[{LANG}]] {Title}</pre>
+<p>For an English EPUB, the result is <code>[EN] Lighthouse.epub</code>.</p>
+</details>
+<p><b>Convert to EPUB</b> creates a copy of an FB2, FBZ or FB2.ZIP book. To go the other way, select an EPUB and choose “Convert to FB2”. Look for the result next to the original. Complex layouts may change.</p>
+<h2 id="export">Export books to PDF or HTML</h2>
+<ol><li>Select one or more FB2, FBZ, FB2.ZIP or EPUB books. You can mix formats. Each FBZ or FB2.ZIP archive must contain a single FB2 book. Leave ordinary ZIP files out of the selection.</li>
+<li>Right-click and open <b>EbookShellExtentions</b>. In Windows 11, press <kbd>Shift + F10</kbd> to see the full menu. Choose <b>Convert to PDF</b> or <b>Convert to HTML</b>.</li>
+<li>Look next to each original for the new file. For example, <code>Novel.fb2.zip</code> becomes <code>Novel.pdf</code>. If that name is taken, the next copy is <code>Novel (2).pdf</code>. The converter keeps the originals and leaves the copies closed.</li></ol>
+<p>HTML saves text in UTF-8 with embedded images. You can select the text in your browser. For PDF, the default <code>FontMode=Embed</code> keeps text searchable and copyable wherever possible.</p>
+<h3>Change the export settings</h3>
+<p>For the Default settings profile, open this file in Notepad, edit the existing lines and save as UTF-8. Your changes apply the next time you export to PDF or HTML. Conversion between FB2 and EPUB ignores these settings.</p>
+<pre>%LOCALAPPDATA%\EbookShellExtentions\convert.ini</pre>
+<p>Setup copies a commented example here and preserves any existing personal file. If you need a new copy, open <code>%ProgramData%\EbookShellExtentions</code> and copy <code>convert.en.ini</code> or <code>convert.ru.ini</code> to your <a href="#settings">personal folder</a> as <code>convert.ini</code>.</p>
+<p>Without a personal file, the converter reads the same example Setup would choose. A Russian Windows user locale selects <code>convert.ru.ini</code>. All others select <code>convert.en.ini</code>, regardless of the menu language. If that example is missing, built-in defaults apply. The converter reads just one file and uses built-in defaults for omitted keys. Export leaves <code>convert.ini</code> untouched. Template choices are saved separately in <code>selected-pdf.txt</code> or <code>selected-html.txt</code> in the same folder.</p>
+<h3 id="convert-profiles">Profiles in the Conversion templates menu</h3>
+<p>Select your books and open EbookShellExtentions → Conversion templates. Choosing a template immediately creates copies of all selected books. After a successful conversion, a dot marks the template. Convert to PDF and Convert to HTML remember your choices separately. Choose PDF — Default settings or HTML — Default settings to use <code>convert.ini</code> again.</p>
+<p>The built-in profiles are in <code>%ProgramData%\EbookShellExtentions\convert</code>.</p>
+<details id="profile-pdf-b5">
+<summary>pdf-b5 — B5 pages for printing</summary>
+<p>Choose this profile for ISO B5 paper (176 × 250 mm). It leaves 18 mm on each side and 15 mm at the top and bottom. Embedded fonts let you search and copy text.</p>
+<pre>[PDF]
+FontMode=Embed
+PageWidth=176
+PageHeight=250
+MarginLeft=18
+MarginRight=18
+MarginTop=15
+MarginBottom=15</pre>
+</details>
+<details id="profile-pdf-vector">
+<summary>pdf-vector — Text as outlines</summary>
+<p>Use this profile if a print shop requests outlines. Each letter becomes a shape. The PDF can be much larger, and you cannot search or copy its text.</p>
+<pre>[PDF]
+FontMode=Curves</pre>
+</details>
+<details id="profile-html-large">
+<summary>html-large — Large print in the browser</summary>
+<p>Choose this profile for reading on screen. Body text is 20 pixels, headings are 32 pixels and subheadings are 26 pixels.</p>
+<pre>[Text]
+FontSize=20
+TitleFontSize=32
+SubtitleFontSize=26</pre>
+</details>
+<details id="profile-custom">
+<summary>Create your own PDF and HTML profiles</summary>
+<p>Create the folder <code>%LOCALAPPDATA%\EbookShellExtentions\convert</code>. Copy a built-in profile there or save either example below in Notepad using UTF-8. Make sure the file name ends in <code>.ini</code>. Reopen the Conversion templates menu.</p>
+<p><code>pdf-a5.ini</code> — A5 pages with 15 mm margins.</p>
+<pre>[PDF]
+PageWidth=148
+PageHeight=210
+MarginLeft=15
+MarginRight=15
+MarginTop=15
+MarginBottom=15
+FontMode=Embed</pre>
+<p><code>html-reading.ini</code> — 18-pixel text and a custom heading for a newly generated table of contents.</p>
+<pre>[Text]
+FontSize=18
+
+[Book]
+IncludeTOC=true
+TOCTitle=Contents</pre>
+<p>Start the name with <code>pdf-</code> or <code>html-</code>. Use letters A–Z, digits, hyphens and underscores, up to 80 characters excluding <code>.ini</code>. The names <code>pdf-default</code> and <code>html-default</code> are reserved. A personal template overrides a shared template of the same name. Templates use the same syntax as <code>convert.ini</code> and built-in defaults for omitted values.</p>
+</details>
+<details id="export-fonts">
+<summary>Keep searchable PDF text or turn letters into outlines</summary>
+<p>For searchable text, use the following settings.</p>
+<pre>[PDF]
+FontMode=Embed
+Strict=false</pre>
+<p><code>Embed</code> embeds fonts in the PDF. With <code>Strict=false</code>, the converter can draw outlines for parts it cannot keep as text. Set <code>Strict=true</code> to report an error and save no PDF for that book if this happens.</p>
+<p>Both settings allow another font to supply a missing character. If the replacement keeps the character as text, export continues even with <code>Strict=true</code>. With <a href="#diag">diagnostics</a> on, reported substitutions appear as warnings. The log may omit substitutions. The converter checks the main font’s embedding flags, but a check for every substitute font is not guaranteed.</p>
+<aside>To draw all letters as outlines, replace the <code>FontMode</code> line with <code>FontMode=Curves</code>. <b>You lose text search and copying in the PDF.</b> This mode ignores <code>Strict</code>. Neither option changes the text in HTML.</aside>
+</details>
+<details id="export-layout">
+<summary>Adjust the page, text and table of contents</summary>
+<dl>
+<dt>Page size and margins</dt>
+<dd>In <code>[PDF]</code>, set <code>PageWidth</code> and <code>PageHeight</code> to 50–1000 mm. Set <code>MarginLeft</code>, <code>MarginRight</code>, <code>MarginTop</code> and <code>MarginBottom</code> to 0–500 mm. Leave at least 20 mm of usable width and height. These values also set the HTML print style.</dd>
+<dt>Fonts</dt>
+<dd>In <code>[Text]</code>, set <code>FontFamily</code> to a comma-separated list such as <code>Georgia, 'Times New Roman', serif</code>. Use letters, digits, spaces and hyphens. Each name may have matching single or double quotes. Empty names are invalid. Set <code>FontSize</code>, <code>TitleFontSize</code> and <code>SubtitleFontSize</code> to 6–96 pixels. The book’s own EPUB styles can override these settings in HTML and PDF. For example, a paragraph styled at 24 px can keep that size with <code>FontSize=14</code>.</dd>
+<dt>Pages and chapters</dt>
+<dd>In <code>[Book]</code>, use <code>IncludeCover</code> and <code>IncludeTitlePage</code> to add the cover and title page. <code>ChapterPageBreak</code> requests a new page between chapters. In <code>[FB2]</code>, <code>IncludeAnnotation</code> and <code>IncludeNotes</code> control the description and separate notes section for FB2, FBZ and FB2.ZIP. They leave EPUB notes intact.</dd>
+<dt>Table of contents</dt>
+<dd>With <code>IncludeTOC=true</code> in <code>[Book]</code>, both formats keep an existing contents page. Otherwise, the converter uses titled FB2 sections, including nested ones, or a single EPUB navigation source (nav or NCX). If EPUB navigation is missing, it tries chapter headings in reading order. With no entries it omits the entire list. <code>TOCTitle</code> names only a newly generated list.</dd>
+<dd>Missing FB2 section titles or missing EPUB navigation without a contents page can produce a warning in the diagnostic log. Export continues without a dialog. Set <code>IncludeTOC=false</code> to skip generation and these warnings while keeping the book’s own pages.</dd>
+</dl>
+</details>
+<p><b>If export fails,</b> check that the settings file is readable and no larger than 1 MiB. Use one key per line, whole decimal numbers without units, and <code>true</code> or <code>false</code> (also <code>1</code> or <code>0</code>) for switches. Begin comment lines with <code>;</code>. Fix empty, repeated or invalid values in the section named in the error and retry. Unknown keys are ignored. A failed export leaves existing files intact.</p>
+<h2 id="search">Find a book by its text</h2>
+<p>Type words from a book into the File Explorer search box. To search inside FB2, FBZ and EPUB books, include their folder in Windows Indexing Options. Under Advanced → File Types, select “Index Properties and File Contents” for these extensions. Allow time for indexing. Windows handles FB2.ZIP searches using its regular ZIP support.</p>
+<p>When the service can be restarted, “Restart Windows Search” is checked by default on the final setup page. Restarting helps release the previous DLL before cleanup. You can clear this option. Search and Windows Media Player library sharing may be briefly interrupted. Your index and folder settings are preserved. Existing books become searchable by content when Windows indexes them again. FBZ does not require searching inside ZIP files.</p>
+<p>If an archive contains a single FB2 book, you can rename <code>Novel.fb2.zip</code> to <code>Novel.fbz</code> without extracting it. Show file name extensions first and check that your reader supports FBZ. Leave ordinary ZIP archives unchanged.</p>
+<p>To search by author or title, specify the field in File Explorer, for example <code>author:Chekhov</code>. Put a phrase in quotes to search for it in the text. After editing book details, allow time for Windows to update the results.</p>
+<p>The plugin sends the book text to Windows Search without markup. It supplies the language, title, authors, series and description as separate fields. The plugin cannot extract text from scanned pages without a text layer.</p>
+<p>Windows handles indexing and search. Whether you can search by meaning depends on your Windows version and settings, hardware and the language of the book.</p>
 <h2 id="edit">Edit book details</h2>
 <aside><b>Saving changes updates the book file.</b> Try a copy first. Choose Cancel before applying changes to discard them.</aside>
 <h3>Use the Book tab</h3>
@@ -78,7 +216,7 @@ tbody tr{padding-block:.8em}
 <p>Saving requires write access and enough disk space for temporary copies. If saving fails, close other apps using the books and retry. If a rollback error appears, keep the indicated backup and check the files before retrying.</p>
 <h3>Quick edits in the folder</h3>
 <p>Press <kbd>Alt + Shift + P</kbd> to open the Details pane. If a field is editable, click its value, change it and choose Save. If the pane only displays information, click Properties.</p>
-<p>To edit one or more FB2 and EPUB books, select them, press <kbd>Alt + Enter</kbd> and open the standard Details tab. Click the Value column, enter your changes and choose Apply. Leave rows marked “multiple values” untouched to keep each book’s own data.</p>
+<p>To edit one or more FB2, FBZ and EPUB books, select them, press <kbd>Alt + Enter</kbd> and open the standard Details tab. Click the Value column, enter your changes and choose Apply. Leave rows marked “multiple values” untouched to keep each book’s own data.</p>
 <p>Series name identifies the series, release date represents the publication year, tags are keywords and comments hold the description. To rename a series while keeping different volume numbers, change only the series name. You can edit the city if Windows shows the City field. Use the Book tab to change the genre.</p>
 <p>For authors and tags, File Explorer shows shared entries. It may add new entries to each book’s own list. Enter authors surname first, for example <code>Smith Jane</code>. Separate entries with semicolons and press <kbd>Tab</kbd> to confirm.</p>
 <p>If Windows reports invalid data, check the ISBN check digit, publication year and volume number. If the Details pane still shows old values, select another file and then return to the book.</p>
@@ -86,9 +224,10 @@ tbody tr{padding-block:.8em}
 <p>Most fields use standard Windows properties. Starting with version 1.0.0.160, Setup adds an ISBN column. In Details view, right-click a column heading, choose More… and select ISBN. If you already use DVD ID, you can keep your layout. Both columns show the same number.</p>
 <p>Windows shows only some fields in the Details pane (<kbd>Alt + Shift + P</kbd>) and on the Details tab. If a field is missing, press <kbd>Alt + Enter</kbd> and open the Book tab. Use this tab for <code>.fb2.zip</code> files because Explorer may show ZIP archive properties.</p>
 <p>The first column shows the labels used in English versions of Windows. These labels follow the Windows display language even if you change the plugin language. The last column lists the property names used by applications and scripts.</p>
-<p>Paths in the <b>FB2</b> column start inside <code>FictionBook/description</code>. The <code>@</code> sign marks an attribute and <code>[1]</code> selects the first element. The same paths apply to the book inside an FB2.ZIP archive.</p>
+<p>Paths in the <b>FB2</b> column start inside <code>FictionBook/description</code>. The <code>@</code> sign marks an attribute and <code>[1]</code> selects the first element. The same paths apply to the book inside an FBZ or FB2.ZIP archive.</p>
 <p>The <b>EPUB</b> column lists fields in the OPF file’s <code>metadata</code> section. Optional <code>meta</code> entries are shown with shortened names. An arrow → shows the order in which the plugin looks for a value.</p>
-<h3 id="fields-0">Read and write</h3>
+<details>
+<summary id="fields-0">Read and write fields</summary>
 <table aria-labelledby="fields-0"><thead><tr><th scope="col">Windows label</th><th scope="col">Book details</th><th scope="col">FB2</th><th scope="col">EPUB</th><th scope="col">API property name</th></tr></thead><tbody>
 <tr><th scope="row">Title</th><td>Title</td><td data-field="FB2"><code>title-info/book-title</code></td><td data-field="EPUB"><code>dc:title</code> → <code>publish-info.book-name</code></td><td data-field="API"><code>System.Title</code></td></tr>
 <tr><th scope="row">Authors</th><td>Book authors, as a list</td><td data-field="FB2"><code>title-info/author</code></td><td data-field="EPUB"><code>dc:creator</code> without a role or with role <code>aut</code></td><td data-field="API"><code>System.Author</code></td></tr>
@@ -103,6 +242,7 @@ tbody tr{padding-block:.8em}
 <tr><th scope="row">ISBN</th><td>International Standard Book Number (ISBN)</td><td data-field="FB2"><code>publish-info/isbn</code></td><td data-field="EPUB"><code>dc:identifier</code> containing an ISBN → <code>publish-info.isbn</code></td><td data-field="API"><code>EbookShellExtentions.ISBN</code></td></tr>
 <tr><th scope="row">DVD ID</th><td>The same ISBN for compatibility with existing column layouts</td><td data-field="FB2"><code>publish-info/isbn</code></td><td data-field="EPUB"><code>dc:identifier</code> containing an ISBN → <code>publish-info.isbn</code></td><td data-field="API"><code>System.Media.DVDID</code></td></tr>
 </tbody></table>
+</details>
 <h3>How changes are saved</h3>
 <ul>
 <li><b>Series.</b> In FB2 the plugin edits the first <code>sequence</code> in <code>title-info</code> and updates its copy in <code>publish-info</code> if present. In EPUB the series and number share <code>book-info.sequence</code>, for example <code>Series name; number=3</code>. If that field is absent and calibre series fields exist, the plugin updates those instead. EPUB 3 collection fields are used only for reading.</li>
@@ -110,7 +250,8 @@ tbody tr{padding-block:.8em}
 <li><b>ISBN.</b> Both columns edit the same number. In EPUB the plugin checks identifiers marked as ISBN first and validates the check digit. It writes the ISBN to <code>dc:identifier</code> and updates <code>publish-info.isbn</code> if present.</li>
 <li><b>Title and tags.</b> In EPUB the plugin writes the title to <code>dc:title</code>. Clearing it explicitly suppresses the fallback title. Tags are stored separately from genres in <code>dc:subject</code>.</li>
 </ul>
-<h3 id="fields-12">Read only</h3>
+<details>
+<summary id="fields-12">Read-only fields</summary>
 <p>The plugin derives these values from book metadata. To change the genre, use the Book tab. Missing information may leave a field blank.</p>
 <p>For EPUB, if no <code>dc:creator</code> has an empty role or the role <code>aut</code>, the plugin uses the remaining creators except translators. It splits the first author’s name using <code>file-as</code> in “Last, First” format or the full name. It identifies software by its name in a <code>dc:contributor</code> without a role and by tool-specific metadata.</p>
 <table aria-labelledby="fields-12"><thead><tr><th scope="col">Windows label</th><th scope="col">Book details</th><th scope="col">FB2</th><th scope="col">EPUB</th><th scope="col">API property name</th></tr></thead><tbody>
@@ -135,6 +276,7 @@ tbody tr{padding-block:.8em}
 <tr><th scope="row">Content created</th><td>Creation date of the electronic edition</td><td data-field="FB2"><code>document-info/date</code></td><td data-field="EPUB"><code>document-info.date</code> → <code>FB2EPUB.conversionDate</code> → <code>dcterms:modified</code> → <code>dc:date</code> with event <code>modification</code> or, if absent, <code>creation</code></td><td data-field="API"><code>System.Document.DateCreated</code></td></tr>
 <tr><th scope="row"><em>No label</em></th><td>Book summary for the file tooltip</td><td data-field="FB2"><code>title-info</code> — <code>book-title, author, date, sequence, annotation</code></td><td data-field="EPUB"><code>dc:title, dc:creator, dc:date, dc:description</code> and series metadata</td><td data-field="API"><code>System.InfoTipText</code></td></tr>
 </tbody></table>
+</details>
 <h2 id="settings">Find your settings</h2>
 <p>Paste this path into File Explorer and press <kbd>Enter</kbd>.</p>
 <pre>%LOCALAPPDATA%\EbookShellExtentions</pre>
@@ -147,7 +289,7 @@ Language=en
 FallbackCover=My cover.jpg</pre>
 <p>Save the file, close Properties, select another book and return to the first one. Personal settings override shared settings in <code>%ProgramData%\EbookShellExtentions</code>. Remove an individual setting to use the shared value again.</p>
 <h2 id="cover">Choose a picture for books without a cover</h2>
-<p>A book’s own cover takes priority. Otherwise the Book tab, the preview pane and FB2 and EPUB thumbnails use the “no cover” picture. Editing details never embeds this substitute in the book.</p>
+<p>A book’s own cover takes priority. Otherwise the Book tab, the preview pane and FB2, FBZ and EPUB thumbnails use the “no cover” picture. Editing details never embeds this substitute in the book.</p>
 <p>Choose a local JPG, PNG or BMP. Enter an absolute path without quotes or a path relative to settings.ini.</p>
 <pre>[Preview]
 FallbackCover=C:\Books\default.png</pre>

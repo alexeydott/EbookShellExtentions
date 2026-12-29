@@ -1,5 +1,27 @@
 # Changelog
 
+## [1.0.0.182](https://github.com/alexeydott/EbookShellExtentions/releases/tag/v1.0.0.182)
+
+### Русский
+
+- В индексируемых папках Windows Search ищет книги FB2, FBZ и EPUB по словам из текста.
+- В меню EbookShellExtentions можно переименовать книги по автору, серии и названию, а также разложить их по папкам. Перед массовым переименованием можно сравнить исходные и новые имена.
+- Преобразуйте FB2 в EPUB и обратно или сохраните несколько книг в PDF и HTML. Копии появятся рядом с оригиналами.
+- В подменю «Шаблоны конвертации» можно выбрать формат страницы B5, PDF со шрифтами в кривых или HTML с крупным текстом. Плагин запоминает выбор отдельно для PDF и HTML.
+- Установщик по умолчанию предлагает перезапустить Windows Search, чтобы освободить старые версии плагина. В справку добавлены примеры шаблонов переименования и конвертации.
+
+### English
+
+- Windows Search can now find FB2, FBZ and EPUB books by words in their text in indexed folders.
+- Use the EbookShellExtentions menu to rename books by author, series and title or sort them into folders. Compare the original and proposed names before renaming a batch.
+- Convert FB2 to EPUB and back, or export multiple books to PDF or HTML. Copies appear alongside the originals.
+- Choose B5 pages, outlined text for PDF or large text for HTML from the conversion templates menu. The plugin remembers your choice separately for PDF and HTML.
+- Setup now offers to restart Windows Search by default to release older plugin files. Help includes examples of renaming and conversion templates.
+
+**SHA-256** · `ebookshellextentions-setup.exe`
+
+`5034b9a4051db312a0ea29d71fb9bca9f3068036f8b71c57c4d3f7f474a0a848`
+
 ## [1.0.0.172](https://github.com/alexeydott/EbookShellExtentions/releases/tag/v1.0.0.172)
 
 ### Русский
