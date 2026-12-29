@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.0.0.167](https://github.com/alexeydott/EbookShellExtentions/releases/tag/v1.0.0.167)
+
+### Русский
+
+- Исправлено падение Проводника при работе с несколькими окнами свойств книг.
+- Исправлено зависание Directory Opus при щелчке по аннотации в области предпросмотра.
+- Если у книги нет аннотации, под обложкой показывается таблица сведений о книге.
+
+### English
+
+- Fixed a File Explorer crash when multiple book properties windows were open.
+- Fixed a Directory Opus freeze when clicking the book description in the preview pane.
+- Books without a description now show a metadata table below the cover.
+
+**SHA-256** · `ebookshellextentions-setup.exe`
+
+`cb834c61f0257434a4a700b1314c9029ec4329388a06e50f22e3b4caa4b6cca2`
+
 ## [1.0.0.164](https://github.com/alexeydott/EbookShellExtentions/releases/tag/v1.0.0.164)
 
 ### Русский
