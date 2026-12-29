@@ -30,11 +30,19 @@ dd{margin:0}
 table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.95em}
 th,td{padding:.54em .7em;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
 thead th{background:#f4e9d6;color:var(--heading)}
-tbody th{font-weight:400}
+thead th:first-child{width:23%}
+thead th:last-child{width:36%}
+tbody th{font-weight:600}
 tbody tr:nth-child(even){background:#fbf3e5}
-th code{font-size:clamp(.77rem,2.2vw,.91em);background:none;padding:0;color:var(--wine)}
+td code{font-size:clamp(.77rem,2.2vw,.91em);background:none;padding:0;color:var(--wine)}
 tr{break-inside:avoid}
-@media(max-width:520px){table{font-size:.88em}th,td{padding:.45em .3em}}
+@media screen and (max-width:680px){
+table,tbody{display:block}
+thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+tbody tr{display:grid;grid-template-columns:1fr;min-width:0;padding:.5em;border-bottom:1px solid var(--line)}
+tbody th,tbody td{padding:.12em .3em;border:0;min-width:0}
+td code{font-size:.86em}
+}
 </style>
 <header><small>EBOOKSHELLEXTENTIONS · WINDOWS 10 / 11</small>
 <h1>Книги в Проводнике</h1>Как увидеть обложку, исправить сведения о книге и настроить плагин под себя.</header>
@@ -70,44 +78,45 @@ tr{break-inside:avoid}
 <h2 id="propstore">Свойства книги в Windows (IPropertyStore)</h2>
 <p>Большинство полей используют стандартные свойства Windows. С версии 1.0.0.160 установщик добавляет отдельную колонку ISBN. В режиме «Таблица» щёлкните правой кнопкой мыши по заголовку любой колонки, выберите «Подробнее…» и отметьте ISBN. Если вы уже используете «Код DVD», менять настройки не нужно. Обе колонки показывают один и тот же номер.</p>
 <p>В области сведений (<kbd>Alt + Shift + P</kbd>) и на вкладке «Подробно» Windows показывает только часть полей. Если нужного поля нет, откройте вкладку «Книга» через <kbd>Alt + Enter</kbd>. Для файлов <code>.fb2.zip</code> используйте эту вкладку, поскольку Проводник может показывать свойства ZIP-архива.</p>
+<p>В первом столбце указаны названия из русской версии Windows. Они зависят от языка Windows, даже если в настройках плагина выбран другой язык. В последнем столбце указаны системные имена для поиска свойств в других программах и скриптах.</p>
 <h3 id="fields-0">Чтение и запись</h3>
-<table aria-labelledby="fields-0"><thead><tr><th scope="col">Свойство Windows</th><th scope="col">Сведения о книге</th></tr></thead><tbody>
-<tr><th scope="row"><code>System.Title</code></th><td>Название</td></tr>
-<tr><th scope="row"><code>System.Author</code></th><td>Авторы книги, список</td></tr>
-<tr><th scope="row"><code>System.Comment</code></th><td>Комментарии — аннотация книги</td></tr>
-<tr><th scope="row"><code>System.Keywords</code></th><td>Теги — список ключевых слов</td></tr>
-<tr><th scope="row"><code>System.Language</code></th><td>Язык книги, например ru или en</td></tr>
-<tr><th scope="row"><code>System.Media.SeriesName</code></th><td>Название ряда — серия книг</td></tr>
-<tr><th scope="row"><code>System.Media.EpisodeNumber</code></th><td>Номер книги в серии</td></tr>
-<tr><th scope="row"><code>System.Media.Publisher</code></th><td>Издатель</td></tr>
-<tr><th scope="row"><code>System.Media.DateReleased</code></th><td>Дата выпуска — год издания книги</td></tr>
-<tr><th scope="row"><code>System.Contact.PrimaryAddressCity</code></th><td>Город издания</td></tr>
-<tr><th scope="row"><code>EbookShellExtentions.ISBN</code></th><td>ISBN книги. В Проводнике колонка называется «ISBN».</td></tr>
-<tr><th scope="row"><code>System.Media.DVDID</code></th><td>Тот же ISBN в старой колонке «Код DVD». Оставлена для совместимости.</td></tr>
+<table aria-labelledby="fields-0"><thead><tr><th scope="col">Название в Windows</th><th scope="col">Сведения о книге</th><th scope="col">Имя свойства в API</th></tr></thead><tbody>
+<tr><th scope="row">Название</th><td>Название</td><td><code>System.Title</code></td></tr>
+<tr><th scope="row">Авторы</th><td>Авторы книги, список</td><td><code>System.Author</code></td></tr>
+<tr><th scope="row">Комментарии</th><td>Аннотация книги</td><td><code>System.Comment</code></td></tr>
+<tr><th scope="row">Теги</th><td>Ключевые слова, списком</td><td><code>System.Keywords</code></td></tr>
+<tr><th scope="row">Язык</th><td>Язык книги, например ru или en</td><td><code>System.Language</code></td></tr>
+<tr><th scope="row">Название ряда</th><td>Название книжной серии</td><td><code>System.Media.SeriesName</code></td></tr>
+<tr><th scope="row">Номер серии</th><td>Номер книги в серии</td><td><code>System.Media.EpisodeNumber</code></td></tr>
+<tr><th scope="row">Издатель</th><td>Издатель</td><td><code>System.Media.Publisher</code></td></tr>
+<tr><th scope="row">Дата выпуска</th><td>Год издания книги. При записи сохраняется только год.</td><td><code>System.Media.DateReleased</code></td></tr>
+<tr><th scope="row">Город</th><td>Город издания</td><td><code>System.Contact.PrimaryAddressCity</code></td></tr>
+<tr><th scope="row">ISBN</th><td>Международный стандартный книжный номер (ISBN)</td><td><code>EbookShellExtentions.ISBN</code></td></tr>
+<tr><th scope="row">Код DVD</th><td>Тот же ISBN для совместимости со старыми настройками колонок</td><td><code>System.Media.DVDID</code></td></tr>
 </tbody></table>
 <h3 id="fields-12">Только чтение</h3>
 <p>Эти значения плагин формирует из метаданных книги. Чтобы изменить жанр, откройте вкладку «Книга». Если в книге нет сведений, соответствующее поле может быть пустым.</p>
-<table aria-labelledby="fields-12"><thead><tr><th scope="col">Свойство Windows</th><th scope="col">Сведения о книге</th></tr></thead><tbody>
-<tr><th scope="row"><code>System.Media.Year</code></th><td>Год создания произведения по дате в книге</td></tr>
-<tr><th scope="row"><code>System.Category</code></th><td>Категории — конкретные жанры книги. Поле «Жанр» показывает более общие группы.</td></tr>
-<tr><th scope="row"><code>System.Document.Contributor</code></th><td>Переводчики, указанные в книге. Windows называет эту колонку «Соавторы».</td></tr>
-<tr><th scope="row"><code>System.Document.DocumentID</code></th><td>Идентификатор электронной версии из метаданных. Может отличаться от ISBN.</td></tr>
-<tr><th scope="row"><code>System.Document.Version</code></th><td>Номер версии электронного документа, если он указан.</td></tr>
-<tr><th scope="row"><code>System.ApplicationName</code></th><td>Программа, в которой создали электронную книгу.</td></tr>
-<tr><th scope="row"><code>System.Music.Genre</code></th><td>Основные группы жанров, списком</td></tr>
-<tr><th scope="row"><code>System.Media.ProviderStyle</code></th><td>Названия конкретных жанров</td></tr>
-<tr><th scope="row"><code>System.Music.ContentGroupDescription</code></th><td>Основные группы жанров одной строкой</td></tr>
-<tr><th scope="row"><code>System.Contact.FirstName</code></th><td>Имя первого автора</td></tr>
-<tr><th scope="row"><code>System.Contact.MiddleName</code></th><td>Отчество или второе имя первого автора</td></tr>
-<tr><th scope="row"><code>System.Contact.LastName</code></th><td>Фамилия первого автора</td></tr>
-<tr><th scope="row"><code>System.Contact.NickName</code></th><td>Псевдоним первого автора</td></tr>
-<tr><th scope="row"><code>System.Media.AuthorUrl</code></th><td>Сайт первого автора</td></tr>
-<tr><th scope="row"><code>System.Music.AlbumArtist</code></th><td>Первый автор, одной строкой</td></tr>
-<tr><th scope="row"><code>System.Media.EncodedBy</code></th><td>Создатели электронной версии книги</td></tr>
-<tr><th scope="row"><code>System.Document.LastAuthor</code></th><td>Те же создатели электронной версии</td></tr>
-<tr><th scope="row"><code>System.Media.DateEncoded</code></th><td>Дата создания электронной версии</td></tr>
-<tr><th scope="row"><code>System.Document.DateCreated</code></th><td>Та же дата создания электронной версии</td></tr>
-<tr><th scope="row"><code>System.InfoTipText</code></th><td>Сводка сведений о книге для всплывающей подсказки</td></tr>
+<table aria-labelledby="fields-12"><thead><tr><th scope="col">Название в Windows</th><th scope="col">Сведения о книге</th><th scope="col">Имя свойства в API</th></tr></thead><tbody>
+<tr><th scope="row">Год</th><td>Год создания произведения по дате в книге</td><td><code>System.Media.Year</code></td></tr>
+<tr><th scope="row">Категории</th><td>Конкретные жанры книги. В поле «Жанр» указаны более общие группы.</td><td><code>System.Category</code></td></tr>
+<tr><th scope="row">Соавторы</th><td>Переводчики книги</td><td><code>System.Document.Contributor</code></td></tr>
+<tr><th scope="row">Код документа</th><td>Идентификатор электронной версии из метаданных. Может отличаться от ISBN.</td><td><code>System.Document.DocumentID</code></td></tr>
+<tr><th scope="row">Номер версии</th><td>Номер версии электронного документа, если он указан.</td><td><code>System.Document.Version</code></td></tr>
+<tr><th scope="row">Имя программы</th><td>Программа, в которой создали электронную книгу.</td><td><code>System.ApplicationName</code></td></tr>
+<tr><th scope="row">Жанр</th><td>Основные группы жанров, списком</td><td><code>System.Music.Genre</code></td></tr>
+<tr><th scope="row">Стиль поставщика</th><td>Названия конкретных жанров</td><td><code>System.Media.ProviderStyle</code></td></tr>
+<tr><th scope="row">Описание группы</th><td>Основные группы жанров одной строкой</td><td><code>System.Music.ContentGroupDescription</code></td></tr>
+<tr><th scope="row">Личное имя</th><td>Имя первого автора</td><td><code>System.Contact.FirstName</code></td></tr>
+<tr><th scope="row">Отчество, второе имя</th><td>Отчество или второе имя первого автора</td><td><code>System.Contact.MiddleName</code></td></tr>
+<tr><th scope="row">Фамилия</th><td>Фамилия первого автора</td><td><code>System.Contact.LastName</code></td></tr>
+<tr><th scope="row">Псевдоним</th><td>Псевдоним первого автора</td><td><code>System.Contact.NickName</code></td></tr>
+<tr><th scope="row">URL-адрес автора</th><td>Сайт первого автора</td><td><code>System.Media.AuthorUrl</code></td></tr>
+<tr><th scope="row">Исполнитель альбома</th><td>Первый автор, одной строкой</td><td><code>System.Music.AlbumArtist</code></td></tr>
+<tr><th scope="row">Зашифровано</th><td>Создатели электронной версии книги. Поле не указывает на наличие шифрования.</td><td><code>System.Media.EncodedBy</code></td></tr>
+<tr><th scope="row">Кем сохранен</th><td>Создатели электронной версии книги</td><td><code>System.Document.LastAuthor</code></td></tr>
+<tr><th scope="row">Дата создания мультимедиа</th><td>Дата создания электронной версии</td><td><code>System.Media.DateEncoded</code></td></tr>
+<tr><th scope="row">Дата создания содержимого</th><td>Дата создания электронной версии</td><td><code>System.Document.DateCreated</code></td></tr>
+<tr><th scope="row"><em>Без подписи</em></th><td>Сводка о книге для всплывающей подсказки</td><td><code>System.InfoTipText</code></td></tr>
 </tbody></table>
 <h2 id="settings">Где находятся настройки</h2>
 <ol><li>Скопируйте эту строку в адресную строку Проводника и нажмите <kbd>Enter</kbd>.</li></ol>

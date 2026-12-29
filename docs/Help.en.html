@@ -30,11 +30,19 @@ dd{margin:0}
 table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.95em}
 th,td{padding:.54em .7em;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
 thead th{background:#f4e9d6;color:var(--heading)}
-tbody th{font-weight:400}
+thead th:first-child{width:23%}
+thead th:last-child{width:36%}
+tbody th{font-weight:600}
 tbody tr:nth-child(even){background:#fbf3e5}
-th code{font-size:clamp(.77rem,2.2vw,.91em);background:none;padding:0;color:var(--wine)}
+td code{font-size:clamp(.77rem,2.2vw,.91em);background:none;padding:0;color:var(--wine)}
 tr{break-inside:avoid}
-@media(max-width:520px){table{font-size:.88em}th,td{padding:.45em .3em}}
+@media screen and (max-width:680px){
+table,tbody{display:block}
+thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+tbody tr{display:grid;grid-template-columns:1fr;min-width:0;padding:.5em;border-bottom:1px solid var(--line)}
+tbody th,tbody td{padding:.12em .3em;border:0;min-width:0}
+td code{font-size:.86em}
+}
 </style>
 <header><small>EBOOKSHELLEXTENTIONS · WINDOWS 10 / 11</small>
 <h1>Books in File Explorer</h1>Preview covers, edit book details and customize EbookShellExtentions.</header>
@@ -69,44 +77,45 @@ tr{break-inside:avoid}
 <h2 id="propstore">Book properties in Windows (IPropertyStore)</h2>
 <p>Most fields use standard Windows properties. Starting with version 1.0.0.160, Setup adds an ISBN column. In Details view, right-click a column heading, choose More… and select ISBN. If you already use DVD ID, you can keep your layout. Both columns show the same number.</p>
 <p>Windows shows only some fields in the Details pane (<kbd>Alt + Shift + P</kbd>) and on the Details tab. If a field is missing, press <kbd>Alt + Enter</kbd> and open the Book tab. Use this tab for <code>.fb2.zip</code> files because Explorer may show ZIP archive properties.</p>
+<p>The first column shows the labels used in English versions of Windows. These labels follow the Windows display language even if you change the plugin language. The last column lists the property names used by applications and scripts.</p>
 <h3 id="fields-0">Read and write</h3>
-<table aria-labelledby="fields-0"><thead><tr><th scope="col">Windows property</th><th scope="col">Book details</th></tr></thead><tbody>
-<tr><th scope="row"><code>System.Title</code></th><td>Title</td></tr>
-<tr><th scope="row"><code>System.Author</code></th><td>Book authors, as a list</td></tr>
-<tr><th scope="row"><code>System.Comment</code></th><td>Comments — the book description</td></tr>
-<tr><th scope="row"><code>System.Keywords</code></th><td>Tags — the list of keywords</td></tr>
-<tr><th scope="row"><code>System.Language</code></th><td>Book language, such as ru or en</td></tr>
-<tr><th scope="row"><code>System.Media.SeriesName</code></th><td>Series name</td></tr>
-<tr><th scope="row"><code>System.Media.EpisodeNumber</code></th><td>Book number within the series</td></tr>
-<tr><th scope="row"><code>System.Media.Publisher</code></th><td>Publisher</td></tr>
-<tr><th scope="row"><code>System.Media.DateReleased</code></th><td>Release date — the publication year</td></tr>
-<tr><th scope="row"><code>System.Contact.PrimaryAddressCity</code></th><td>City of publication</td></tr>
-<tr><th scope="row"><code>EbookShellExtentions.ISBN</code></th><td>Book ISBN. The column is named ISBN in File Explorer.</td></tr>
-<tr><th scope="row"><code>System.Media.DVDID</code></th><td>The same ISBN in the legacy DVD ID column, kept for existing layouts.</td></tr>
+<table aria-labelledby="fields-0"><thead><tr><th scope="col">Windows label</th><th scope="col">Book details</th><th scope="col">API property name</th></tr></thead><tbody>
+<tr><th scope="row">Title</th><td>Title</td><td><code>System.Title</code></td></tr>
+<tr><th scope="row">Authors</th><td>Book authors, as a list</td><td><code>System.Author</code></td></tr>
+<tr><th scope="row">Comments</th><td>Book description</td><td><code>System.Comment</code></td></tr>
+<tr><th scope="row">Tags</th><td>List of keywords</td><td><code>System.Keywords</code></td></tr>
+<tr><th scope="row">Language</th><td>Book language, such as ru or en</td><td><code>System.Language</code></td></tr>
+<tr><th scope="row">Series name</th><td>Book series name</td><td><code>System.Media.SeriesName</code></td></tr>
+<tr><th scope="row">Episode number</th><td>Book number within the series</td><td><code>System.Media.EpisodeNumber</code></td></tr>
+<tr><th scope="row">Publisher</th><td>Publisher</td><td><code>System.Media.Publisher</code></td></tr>
+<tr><th scope="row">Date released</th><td>Publication year. Only the year is saved.</td><td><code>System.Media.DateReleased</code></td></tr>
+<tr><th scope="row">City</th><td>City of publication</td><td><code>System.Contact.PrimaryAddressCity</code></td></tr>
+<tr><th scope="row">ISBN</th><td>International Standard Book Number (ISBN)</td><td><code>EbookShellExtentions.ISBN</code></td></tr>
+<tr><th scope="row">DVD ID</th><td>The same ISBN for compatibility with existing column layouts</td><td><code>System.Media.DVDID</code></td></tr>
 </tbody></table>
 <h3 id="fields-12">Read only</h3>
 <p>The plugin derives these values from book metadata. To change the genre, use the Book tab. Missing information may leave a field blank.</p>
-<table aria-labelledby="fields-12"><thead><tr><th scope="col">Windows property</th><th scope="col">Book details</th></tr></thead><tbody>
-<tr><th scope="row"><code>System.Media.Year</code></th><td>Year of the work, from the book date</td></tr>
-<tr><th scope="row"><code>System.Category</code></th><td>Categories — specific book genres. Genre shows broader groups.</td></tr>
-<tr><th scope="row"><code>System.Document.Contributor</code></th><td>Translators listed in the book, shown in the Contributors column.</td></tr>
-<tr><th scope="row"><code>System.Document.DocumentID</code></th><td>Document identifier from the electronic edition’s metadata. It may differ from the ISBN.</td></tr>
-<tr><th scope="row"><code>System.Document.Version</code></th><td>Version of the electronic document, when specified.</td></tr>
-<tr><th scope="row"><code>System.ApplicationName</code></th><td>Software used to create the electronic book.</td></tr>
-<tr><th scope="row"><code>System.Music.Genre</code></th><td>Broad genre categories, as a list</td></tr>
-<tr><th scope="row"><code>System.Media.ProviderStyle</code></th><td>Specific genre names</td></tr>
-<tr><th scope="row"><code>System.Music.ContentGroupDescription</code></th><td>Broad genre categories in a single line</td></tr>
-<tr><th scope="row"><code>System.Contact.FirstName</code></th><td>First author’s given name</td></tr>
-<tr><th scope="row"><code>System.Contact.MiddleName</code></th><td>First author’s middle name</td></tr>
-<tr><th scope="row"><code>System.Contact.LastName</code></th><td>First author’s family name</td></tr>
-<tr><th scope="row"><code>System.Contact.NickName</code></th><td>First author’s pseudonym</td></tr>
-<tr><th scope="row"><code>System.Media.AuthorUrl</code></th><td>First author’s website</td></tr>
-<tr><th scope="row"><code>System.Music.AlbumArtist</code></th><td>First author’s display name</td></tr>
-<tr><th scope="row"><code>System.Media.EncodedBy</code></th><td>Creators of the electronic edition</td></tr>
-<tr><th scope="row"><code>System.Document.LastAuthor</code></th><td>Same creators of the electronic edition</td></tr>
-<tr><th scope="row"><code>System.Media.DateEncoded</code></th><td>Creation date of the electronic edition</td></tr>
-<tr><th scope="row"><code>System.Document.DateCreated</code></th><td>Same creation date of the electronic edition</td></tr>
-<tr><th scope="row"><code>System.InfoTipText</code></th><td>Book summary for the file tooltip</td></tr>
+<table aria-labelledby="fields-12"><thead><tr><th scope="col">Windows label</th><th scope="col">Book details</th><th scope="col">API property name</th></tr></thead><tbody>
+<tr><th scope="row">Year</th><td>Year of the work, from the book date</td><td><code>System.Media.Year</code></td></tr>
+<tr><th scope="row">Categories</th><td>Specific genres. The Genre field lists broader groups.</td><td><code>System.Category</code></td></tr>
+<tr><th scope="row">Contributors</th><td>Book translators</td><td><code>System.Document.Contributor</code></td></tr>
+<tr><th scope="row">Document ID</th><td>Document identifier from the electronic edition’s metadata. It may differ from the ISBN.</td><td><code>System.Document.DocumentID</code></td></tr>
+<tr><th scope="row">Version number</th><td>Version of the electronic document, when specified.</td><td><code>System.Document.Version</code></td></tr>
+<tr><th scope="row">Program name</th><td>Software used to create the electronic book.</td><td><code>System.ApplicationName</code></td></tr>
+<tr><th scope="row">Genre</th><td>Broad genre categories, as a list</td><td><code>System.Music.Genre</code></td></tr>
+<tr><th scope="row">Provider style</th><td>Specific genre names</td><td><code>System.Media.ProviderStyle</code></td></tr>
+<tr><th scope="row">Group description</th><td>Broad genre categories in a single line</td><td><code>System.Music.ContentGroupDescription</code></td></tr>
+<tr><th scope="row">First name</th><td>First author’s given name</td><td><code>System.Contact.FirstName</code></td></tr>
+<tr><th scope="row">Middle name</th><td>First author’s middle name</td><td><code>System.Contact.MiddleName</code></td></tr>
+<tr><th scope="row">Last name</th><td>First author’s family name</td><td><code>System.Contact.LastName</code></td></tr>
+<tr><th scope="row">Nickname</th><td>First author’s pseudonym</td><td><code>System.Contact.NickName</code></td></tr>
+<tr><th scope="row">Author URL</th><td>First author’s website</td><td><code>System.Media.AuthorUrl</code></td></tr>
+<tr><th scope="row">Album artist</th><td>First author’s display name</td><td><code>System.Music.AlbumArtist</code></td></tr>
+<tr><th scope="row">Encoded by</th><td>Creators of the electronic edition</td><td><code>System.Media.EncodedBy</code></td></tr>
+<tr><th scope="row">Last saved by</th><td>Creators of the electronic edition</td><td><code>System.Document.LastAuthor</code></td></tr>
+<tr><th scope="row">Media created</th><td>Creation date of the electronic edition</td><td><code>System.Media.DateEncoded</code></td></tr>
+<tr><th scope="row">Content created</th><td>Creation date of the electronic edition</td><td><code>System.Document.DateCreated</code></td></tr>
+<tr><th scope="row"><em>No label</em></th><td>Book summary for the file tooltip</td><td><code>System.InfoTipText</code></td></tr>
 </tbody></table>
 <h2 id="settings">Find your settings</h2>
 <p>Paste this path into File Explorer and press <kbd>Enter</kbd>.</p>
