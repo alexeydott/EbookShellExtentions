@@ -30,18 +30,26 @@ dd{margin:0}
 table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.95em}
 th,td{padding:.54em .7em;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
 thead th{background:#f4e9d6;color:var(--heading)}
-thead th:first-child{width:23%}
-thead th:last-child{width:36%}
+thead th:first-child{width:15%}
+thead th:nth-child(2){width:19%}
+thead th:nth-child(3){width:18%}
+thead th:nth-child(4){width:26%}
+@media screen and (min-width:1051px){
+table{width:min(94vw,1220px);margin-inline:calc((100% - min(94vw,1220px))/2)}
+}
 tbody th{font-weight:600}
 tbody tr:nth-child(even){background:#fbf3e5}
 td code{font-size:clamp(.77rem,2.2vw,.91em);background:none;padding:0;color:var(--wine)}
 tr{break-inside:avoid}
-@media screen and (max-width:680px){
+@media screen and (max-width:1050px){
 table,tbody{display:block}
 thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 tbody tr{display:grid;grid-template-columns:1fr;min-width:0;padding:.5em;border-bottom:1px solid var(--line)}
 tbody th,tbody td{padding:.12em .3em;border:0;min-width:0}
+td[data-field]::before{content:attr(data-field);display:inline-block;min-width:3.6em;color:var(--heading);font-weight:600}
 td code{font-size:.86em}
+tbody th{font-size:1.08em;color:var(--heading)}
+tbody tr{padding-block:.8em}
 }
 </style>
 <header><small>EBOOKSHELLEXTENTIONS · WINDOWS 10 / 11</small>
@@ -78,44 +86,54 @@ td code{font-size:.86em}
 <p>Most fields use standard Windows properties. Starting with version 1.0.0.160, Setup adds an ISBN column. In Details view, right-click a column heading, choose More… and select ISBN. If you already use DVD ID, you can keep your layout. Both columns show the same number.</p>
 <p>Windows shows only some fields in the Details pane (<kbd>Alt + Shift + P</kbd>) and on the Details tab. If a field is missing, press <kbd>Alt + Enter</kbd> and open the Book tab. Use this tab for <code>.fb2.zip</code> files because Explorer may show ZIP archive properties.</p>
 <p>The first column shows the labels used in English versions of Windows. These labels follow the Windows display language even if you change the plugin language. The last column lists the property names used by applications and scripts.</p>
+<p>Paths in the <b>FB2</b> column start inside <code>FictionBook/description</code>. The <code>@</code> sign marks an attribute and <code>[1]</code> selects the first element. The same paths apply to the book inside an FB2.ZIP archive.</p>
+<p>The <b>EPUB</b> column lists fields in the OPF file’s <code>metadata</code> section. Names such as <code>FB2.publish-info.city</code> refer to optional <code>meta</code> entries inside the EPUB. An arrow → shows the order in which the plugin looks for a value.</p>
 <h3 id="fields-0">Read and write</h3>
-<table aria-labelledby="fields-0"><thead><tr><th scope="col">Windows label</th><th scope="col">Book details</th><th scope="col">API property name</th></tr></thead><tbody>
-<tr><th scope="row">Title</th><td>Title</td><td><code>System.Title</code></td></tr>
-<tr><th scope="row">Authors</th><td>Book authors, as a list</td><td><code>System.Author</code></td></tr>
-<tr><th scope="row">Comments</th><td>Book description</td><td><code>System.Comment</code></td></tr>
-<tr><th scope="row">Tags</th><td>List of keywords</td><td><code>System.Keywords</code></td></tr>
-<tr><th scope="row">Language</th><td>Book language, such as ru or en</td><td><code>System.Language</code></td></tr>
-<tr><th scope="row">Series name</th><td>Book series name</td><td><code>System.Media.SeriesName</code></td></tr>
-<tr><th scope="row">Episode number</th><td>Book number within the series</td><td><code>System.Media.EpisodeNumber</code></td></tr>
-<tr><th scope="row">Publisher</th><td>Publisher</td><td><code>System.Media.Publisher</code></td></tr>
-<tr><th scope="row">Date released</th><td>Publication year. Only the year is saved.</td><td><code>System.Media.DateReleased</code></td></tr>
-<tr><th scope="row">City</th><td>City of publication</td><td><code>System.Contact.PrimaryAddressCity</code></td></tr>
-<tr><th scope="row">ISBN</th><td>International Standard Book Number (ISBN)</td><td><code>EbookShellExtentions.ISBN</code></td></tr>
-<tr><th scope="row">DVD ID</th><td>The same ISBN for compatibility with existing column layouts</td><td><code>System.Media.DVDID</code></td></tr>
+<table aria-labelledby="fields-0"><thead><tr><th scope="col">Windows label</th><th scope="col">Book details</th><th scope="col">FB2</th><th scope="col">EPUB</th><th scope="col">API property name</th></tr></thead><tbody>
+<tr><th scope="row">Title</th><td>Title</td><td data-field="FB2"><code>title-info/book-title</code></td><td data-field="EPUB"><code>dc:title</code> → <code>FB2.publish-info.book-name</code></td><td data-field="API"><code>System.Title</code></td></tr>
+<tr><th scope="row">Authors</th><td>Book authors, as a list</td><td data-field="FB2"><code>title-info/author</code></td><td data-field="EPUB"><code>dc:creator</code> without a role or with role <code>aut</code></td><td data-field="API"><code>System.Author</code></td></tr>
+<tr><th scope="row">Comments</th><td>Book description</td><td data-field="FB2"><code>title-info/annotation</code></td><td data-field="EPUB"><code>dc:description</code></td><td data-field="API"><code>System.Comment</code></td></tr>
+<tr><th scope="row">Tags</th><td>List of keywords</td><td data-field="FB2"><code>title-info/keywords</code></td><td data-field="EPUB"><code>FB2.title-info.keywords</code></td><td data-field="API"><code>System.Keywords</code></td></tr>
+<tr><th scope="row">Language</th><td>Book language, such as ru or en</td><td data-field="FB2"><code>title-info/lang</code></td><td data-field="EPUB"><code>dc:language</code></td><td data-field="API"><code>System.Language</code></td></tr>
+<tr><th scope="row">Series name</th><td>Book series name</td><td data-field="FB2"><code>title-info/sequence/@name</code></td><td data-field="EPUB"><code>FB2.book-info.sequence</code> → <code>calibre:series</code> → <code>belongs-to-collection</code></td><td data-field="API"><code>System.Media.SeriesName</code></td></tr>
+<tr><th scope="row">Episode number</th><td>Book number within the series</td><td data-field="FB2"><code>title-info/sequence/@number</code></td><td data-field="EPUB"><code>FB2.book-info.sequence</code> → <code>calibre:series_index</code> → <code>group-position</code></td><td data-field="API"><code>System.Media.EpisodeNumber</code></td></tr>
+<tr><th scope="row">Publisher</th><td>Publisher</td><td data-field="FB2"><code>publish-info/publisher</code></td><td data-field="EPUB"><code>dc:publisher</code></td><td data-field="API"><code>System.Media.Publisher</code></td></tr>
+<tr><th scope="row">Date released</th><td>Publication year. Only the year is saved.</td><td data-field="FB2"><code>publish-info/year</code></td><td data-field="EPUB"><code>FB2.publish-info.year</code> → <code>dc:date</code> with event <code>publication</code> → work date</td><td data-field="API"><code>System.Media.DateReleased</code></td></tr>
+<tr><th scope="row">City</th><td>City of publication</td><td data-field="FB2"><code>publish-info/city</code></td><td data-field="EPUB"><code>FB2.publish-info.city</code></td><td data-field="API"><code>System.Contact.PrimaryAddressCity</code></td></tr>
+<tr><th scope="row">ISBN</th><td>International Standard Book Number (ISBN)</td><td data-field="FB2"><code>publish-info/isbn</code></td><td data-field="EPUB"><code>dc:identifier</code> containing an ISBN → <code>FB2.publish-info.isbn</code></td><td data-field="API"><code>EbookShellExtentions.ISBN</code></td></tr>
+<tr><th scope="row">DVD ID</th><td>The same ISBN for compatibility with existing column layouts</td><td data-field="FB2"><code>publish-info/isbn</code></td><td data-field="EPUB"><code>dc:identifier</code> containing an ISBN → <code>FB2.publish-info.isbn</code></td><td data-field="API"><code>System.Media.DVDID</code></td></tr>
 </tbody></table>
+<h3>How changes are saved</h3>
+<ul>
+<li><b>Series.</b> In FB2 the plugin edits the first <code>sequence</code> in <code>title-info</code> and updates its copy in <code>publish-info</code> if present. In EPUB the series and number share <code>FB2.book-info.sequence</code>, for example <code>Series name; number=3</code>. If that field is absent and calibre series fields exist, the plugin updates those instead. EPUB 3 collection fields are used only for reading.</li>
+<li><b>Date released.</b> In EPUB the plugin writes the year to <code>FB2.publish-info.year</code> and leaves <code>dc:date</code> unchanged. Clearing the year prevents the fallback date from appearing. The Year field below refers to the work itself.</li>
+<li><b>ISBN.</b> Both columns edit the same number. In EPUB the plugin checks identifiers marked as ISBN first and validates the check digit. It writes the ISBN to <code>dc:identifier</code> and updates <code>FB2.publish-info.isbn</code> if present.</li>
+<li><b>Title and tags.</b> In EPUB the plugin writes the title to <code>dc:title</code>. Clearing it explicitly suppresses the fallback title. Tags are stored separately from genres in <code>dc:subject</code>.</li>
+</ul>
 <h3 id="fields-12">Read only</h3>
 <p>The plugin derives these values from book metadata. To change the genre, use the Book tab. Missing information may leave a field blank.</p>
-<table aria-labelledby="fields-12"><thead><tr><th scope="col">Windows label</th><th scope="col">Book details</th><th scope="col">API property name</th></tr></thead><tbody>
-<tr><th scope="row">Year</th><td>Year of the work, from the book date</td><td><code>System.Media.Year</code></td></tr>
-<tr><th scope="row">Categories</th><td>Specific genres. The Genre field lists broader groups.</td><td><code>System.Category</code></td></tr>
-<tr><th scope="row">Contributors</th><td>Book translators</td><td><code>System.Document.Contributor</code></td></tr>
-<tr><th scope="row">Document ID</th><td>Document identifier from the electronic edition’s metadata. It may differ from the ISBN.</td><td><code>System.Document.DocumentID</code></td></tr>
-<tr><th scope="row">Version number</th><td>Version of the electronic document, when specified.</td><td><code>System.Document.Version</code></td></tr>
-<tr><th scope="row">Program name</th><td>Software used to create the electronic book.</td><td><code>System.ApplicationName</code></td></tr>
-<tr><th scope="row">Genre</th><td>Broad genre categories, as a list</td><td><code>System.Music.Genre</code></td></tr>
-<tr><th scope="row">Provider style</th><td>Specific genre names</td><td><code>System.Media.ProviderStyle</code></td></tr>
-<tr><th scope="row">Group description</th><td>Broad genre categories in a single line</td><td><code>System.Music.ContentGroupDescription</code></td></tr>
-<tr><th scope="row">First name</th><td>First author’s given name</td><td><code>System.Contact.FirstName</code></td></tr>
-<tr><th scope="row">Middle name</th><td>First author’s middle name</td><td><code>System.Contact.MiddleName</code></td></tr>
-<tr><th scope="row">Last name</th><td>First author’s family name</td><td><code>System.Contact.LastName</code></td></tr>
-<tr><th scope="row">Nickname</th><td>First author’s pseudonym</td><td><code>System.Contact.NickName</code></td></tr>
-<tr><th scope="row">Author URL</th><td>First author’s website</td><td><code>System.Media.AuthorUrl</code></td></tr>
-<tr><th scope="row">Album artist</th><td>First author’s display name</td><td><code>System.Music.AlbumArtist</code></td></tr>
-<tr><th scope="row">Encoded by</th><td>Creators of the electronic edition</td><td><code>System.Media.EncodedBy</code></td></tr>
-<tr><th scope="row">Last saved by</th><td>Creators of the electronic edition</td><td><code>System.Document.LastAuthor</code></td></tr>
-<tr><th scope="row">Media created</th><td>Creation date of the electronic edition</td><td><code>System.Media.DateEncoded</code></td></tr>
-<tr><th scope="row">Content created</th><td>Creation date of the electronic edition</td><td><code>System.Document.DateCreated</code></td></tr>
-<tr><th scope="row"><em>No label</em></th><td>Book summary for the file tooltip</td><td><code>System.InfoTipText</code></td></tr>
+<p>For EPUB, if no <code>dc:creator</code> has an empty role or the role <code>aut</code>, the plugin uses the remaining creators except translators. It splits the first author’s name using <code>file-as</code> in “Last, First” format or the full name. It identifies software by its name in a <code>dc:contributor</code> without a role and by tool-specific metadata.</p>
+<table aria-labelledby="fields-12"><thead><tr><th scope="col">Windows label</th><th scope="col">Book details</th><th scope="col">FB2</th><th scope="col">EPUB</th><th scope="col">API property name</th></tr></thead><tbody>
+<tr><th scope="row">Year</th><td>Year of the work, from the book date</td><td data-field="FB2"><code>title-info/date</code></td><td data-field="EPUB"><code>FB2.book-info.date</code> → <code>dc:date</code> without an event → last <code>dc:date</code></td><td data-field="API"><code>System.Media.Year</code></td></tr>
+<tr><th scope="row">Categories</th><td>Specific genres. The Genre field lists broader groups.</td><td data-field="FB2"><code>title-info/genre</code></td><td data-field="EPUB"><code>dc:subject</code></td><td data-field="API"><code>System.Category</code></td></tr>
+<tr><th scope="row">Contributors</th><td>Book translators</td><td data-field="FB2"><code>title-info/translator</code></td><td data-field="EPUB"><code>dc:creator</code> or <code>dc:contributor</code> with role <code>trl</code></td><td data-field="API"><code>System.Document.Contributor</code></td></tr>
+<tr><th scope="row">Document ID</th><td>Document identifier from the electronic edition’s metadata. It may differ from the ISBN.</td><td data-field="FB2"><code>document-info/id</code></td><td data-field="EPUB"><code>FB2.document-info.id</code> → first <code>dc:identifier</code></td><td data-field="API"><code>System.Document.DocumentID</code></td></tr>
+<tr><th scope="row">Version number</th><td>Version of the electronic document, when specified.</td><td data-field="FB2"><code>document-info/version</code></td><td data-field="EPUB"><code>FB2.document-info.version</code></td><td data-field="API"><code>System.Document.Version</code></td></tr>
+<tr><th scope="row">Program name</th><td>Software used to create the electronic book.</td><td data-field="FB2"><code>document-info/program-used</code></td><td data-field="EPUB"><code>FB2.document-info.program-used</code><br><code>dc:contributor</code><br><code>generator</code><br><code>Sigil version</code><br><code>calibre:*</code><br><code>FB2EPUB.version</code></td><td data-field="API"><code>System.ApplicationName</code></td></tr>
+<tr><th scope="row">Genre</th><td>Broad genre categories, as a list</td><td data-field="FB2"><code>title-info/genre</code></td><td data-field="EPUB"><code>dc:subject</code></td><td data-field="API"><code>System.Music.Genre</code></td></tr>
+<tr><th scope="row">Provider style</th><td>Specific genre names</td><td data-field="FB2"><code>title-info/genre</code></td><td data-field="EPUB"><code>dc:subject</code></td><td data-field="API"><code>System.Media.ProviderStyle</code></td></tr>
+<tr><th scope="row">Group description</th><td>Broad genre categories in a single line</td><td data-field="FB2"><code>title-info/genre</code></td><td data-field="EPUB"><code>dc:subject</code></td><td data-field="API"><code>System.Music.ContentGroupDescription</code></td></tr>
+<tr><th scope="row">First name</th><td>First author’s given name</td><td data-field="FB2"><code>title-info/author[1]/first-name</code></td><td data-field="EPUB"><code>file-as</code> or the name in <code>dc:creator</code></td><td data-field="API"><code>System.Contact.FirstName</code></td></tr>
+<tr><th scope="row">Middle name</th><td>First author’s middle name</td><td data-field="FB2"><code>title-info/author[1]/middle-name</code></td><td data-field="EPUB"><code>file-as</code> or the name in <code>dc:creator</code></td><td data-field="API"><code>System.Contact.MiddleName</code></td></tr>
+<tr><th scope="row">Last name</th><td>First author’s family name</td><td data-field="FB2"><code>title-info/author[1]/last-name</code></td><td data-field="EPUB"><code>file-as</code> or the name in <code>dc:creator</code></td><td data-field="API"><code>System.Contact.LastName</code></td></tr>
+<tr><th scope="row">Nickname</th><td>First author’s pseudonym</td><td data-field="FB2"><code>title-info/author[1]/nickname</code></td><td data-field="EPUB">The plugin does not extract this field from EPUB.</td><td data-field="API"><code>System.Contact.NickName</code></td></tr>
+<tr><th scope="row">Author URL</th><td>First author’s website</td><td data-field="FB2"><code>title-info/author[1]/home-page</code></td><td data-field="EPUB">The plugin does not extract this field from EPUB.</td><td data-field="API"><code>System.Media.AuthorUrl</code></td></tr>
+<tr><th scope="row">Album artist</th><td>First author’s display name</td><td data-field="FB2"><code>title-info/author[1]</code></td><td data-field="EPUB"><code>dc:creator</code> for the first author</td><td data-field="API"><code>System.Music.AlbumArtist</code></td></tr>
+<tr><th scope="row">Encoded by</th><td>Creators of the electronic edition</td><td data-field="FB2"><code>document-info/author</code></td><td data-field="EPUB"><code>FB2.document-info.author</code> + <code>dc:contributor</code> without a role, for people only</td><td data-field="API"><code>System.Media.EncodedBy</code></td></tr>
+<tr><th scope="row">Last saved by</th><td>Creators of the electronic edition</td><td data-field="FB2"><code>document-info/author</code></td><td data-field="EPUB"><code>FB2.document-info.author</code> + <code>dc:contributor</code> without a role, for people only</td><td data-field="API"><code>System.Document.LastAuthor</code></td></tr>
+<tr><th scope="row">Media created</th><td>Creation date of the electronic edition</td><td data-field="FB2"><code>document-info/date</code></td><td data-field="EPUB"><code>FB2.document-info.date</code> → <code>FB2EPUB.conversionDate</code> → <code>dcterms:modified</code> → <code>dc:date</code> with event <code>modification</code> or, if absent, <code>creation</code></td><td data-field="API"><code>System.Media.DateEncoded</code></td></tr>
+<tr><th scope="row">Content created</th><td>Creation date of the electronic edition</td><td data-field="FB2"><code>document-info/date</code></td><td data-field="EPUB"><code>FB2.document-info.date</code> → <code>FB2EPUB.conversionDate</code> → <code>dcterms:modified</code> → <code>dc:date</code> with event <code>modification</code> or, if absent, <code>creation</code></td><td data-field="API"><code>System.Document.DateCreated</code></td></tr>
+<tr><th scope="row"><em>No label</em></th><td>Book summary for the file tooltip</td><td data-field="FB2"><code>title-info</code> — <code>book-title, author, date, sequence, annotation</code></td><td data-field="EPUB"><code>dc:title, dc:creator, dc:date, dc:description</code> and series metadata</td><td data-field="API"><code>System.InfoTipText</code></td></tr>
 </tbody></table>
 <h2 id="settings">Find your settings</h2>
 <p>Paste this path into File Explorer and press <kbd>Enter</kbd>.</p>
