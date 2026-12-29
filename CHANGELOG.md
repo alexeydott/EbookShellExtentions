@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.0.0.172](https://github.com/alexeydott/EbookShellExtentions/releases/tag/v1.0.0.172)
+
+### Русский
+
+- Сообщение об отсутствии обновлений, предложение установить новую версию и окно скачивания теперь открываются по центру окна «О плагине».
+
+### English
+
+- The update status, installation prompt and download progress dialogs now open centered over the About window.
+
+**SHA-256** · `ebookshellextentions-setup.exe`
+
+`721836ee95c842cfbc9b6c3c6705b39135af0809de8aae41a413acbdc677a7a7`
+
 ## [1.0.0.171](https://github.com/alexeydott/EbookShellExtentions/releases/tag/v1.0.0.171)
 
 ### Русский
