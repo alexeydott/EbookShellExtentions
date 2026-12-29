@@ -10,7 +10,7 @@
 
 **Windows 10 / 11 · x64 · FB2 · FB2.ZIP · EPUB**
 
-[Скачать установщик](https://github.com/alexeydott/EbookShellExtentions/releases/download/v1.0.0.164/EbookShellExtentions-1.0.0.164-Setup.exe) · [Сайт](https://alexeydott.github.io/EbookShellExtentions/index.html) · [Справка](https://alexeydott.github.io/EbookShellExtentions/Help.ru.html) · [Сообщить об ошибке](https://github.com/alexeydott/EbookShellExtentions/issues)
+[Скачать установщик](https://github.com/alexeydott/EbookShellExtentions/releases/latest/download/ebookshellextentions-setup.exe) · [Сайт](https://alexeydott.github.io/EbookShellExtentions/index.html) · [Справка](https://alexeydott.github.io/EbookShellExtentions/Help.ru.html) · [Сообщить об ошибке](https://github.com/alexeydott/EbookShellExtentions/issues)
 
 <p><a href="docs/images/cover.jpg"><img width="31%" alt="Узнайте книгу по обложке" src="docs/images/cover.jpg"></a> <a href="docs/images/preview.jpg"><img width="31%" alt="Прочитайте аннотацию" src="docs/images/preview.jpg"></a> <a href="docs/images/book.jpg"><img width="31%" alt="Исправьте сведения" src="docs/images/book.jpg"></a> </p>
 
@@ -34,7 +34,7 @@
 
 ### Установка и обновление
 
-1. Откройте [последний релиз](https://github.com/alexeydott/EbookShellExtentions/releases/latest) и скачайте файл, имя которого заканчивается на `-Setup.exe`.
+1. Скачайте файл `ebookshellextentions-setup.exe` по ссылке «Скачать установщик» выше.
 2. Запустите установщик и следуйте подсказкам. После установки откройте папку с книгами в Проводнике.
 
 Если после обновления в области сведений остались старые данные, выберите другую книгу и вернитесь к нужной. Чтобы полностью выгрузить прежнюю версию плагина, сохраните работу и перезапустите Проводник через Диспетчер задач или выйдите из Windows и войдите снова.
@@ -51,7 +51,7 @@ Browse covers, read descriptions and edit book details right in Windows File Exp
 
 **Windows 10 / 11 · x64 · FB2 · FB2.ZIP · EPUB**
 
-[Download installer](https://github.com/alexeydott/EbookShellExtentions/releases/download/v1.0.0.164/EbookShellExtentions-1.0.0.164-Setup.exe) · [Website](https://alexeydott.github.io/EbookShellExtentions/en.html) · [Help](https://alexeydott.github.io/EbookShellExtentions/Help.en.html) · [Report a bug](https://github.com/alexeydott/EbookShellExtentions/issues)
+[Download installer](https://github.com/alexeydott/EbookShellExtentions/releases/latest/download/ebookshellextentions-setup.exe) · [Website](https://alexeydott.github.io/EbookShellExtentions/en.html) · [Help](https://alexeydott.github.io/EbookShellExtentions/Help.en.html) · [Report a bug](https://github.com/alexeydott/EbookShellExtentions/issues)
 
 <p><a href="docs/images/cover.jpg"><img width="31%" alt="See the cover" src="docs/images/cover.jpg"></a> <a href="docs/images/preview.jpg"><img width="31%" alt="Read the description" src="docs/images/preview.jpg"></a> <a href="docs/images/book.jpg"><img width="31%" alt="Edit the details" src="docs/images/book.jpg"></a> </p>
 
@@ -75,7 +75,7 @@ Select one or more FB2 and EPUB books, press <kbd>Alt + Enter</kbd> and open the
 
 ### Installation and updates
 
-1. Open the [latest release](https://github.com/alexeydott/EbookShellExtentions/releases/latest) and download the file ending in `-Setup.exe`.
+1. Use the **Download installer** link above to get `ebookshellextentions-setup.exe`.
 2. Run the installer and follow the prompts. Open your books folder in File Explorer.
 
 If the Details pane still shows old information after an update, select another book and then return to the original one. To fully unload the previous version, save your work and restart Windows Explorer in Task Manager, or sign out of Windows and sign back in.

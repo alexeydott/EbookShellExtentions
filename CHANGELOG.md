@@ -12,7 +12,7 @@
 - Updated the help.
 - Improved the installer.
 
-**SHA-256** · `EbookShellExtentions-1.0.0.164-Setup.exe`
+**SHA-256** · `ebookshellextentions-setup.exe`
 
 `6af882b36ca1c99f9531a2ec76d03651044534cebf48956466e5ac7d2266a70d`
 
