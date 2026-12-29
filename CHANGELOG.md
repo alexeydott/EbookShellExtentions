@@ -56,14 +56,12 @@
 
 ### Русский
 
-- Расширения для работы с книгами FB2, FB2.ZIP и EPUB в Проводнике Windows 10 и 11 (x64). Установите файл `EbookShellExtentions-1.0.0.158-Setup.exe`. Только для личного использования.
 - Для просмотра обложки и аннотации нажмите Alt + P. Для редактирования выберите одну или несколько книг, нажмите Alt + Enter и откройте вкладку «Книга». Справка открывается по F1.
 - Групповая правка работает и для смешанных подборок FB2 и EPUB. Изменяются только отредактированные поля. Если запись прервётся, плагин попытается восстановить исходные файлы.
 - Исправлены чтение FB2 в Windows-1251, запись неразрывных пробелов в EPUB и сохранение метки происхождения файла Windows при замене книги.
 
 ### English
 
-- File Explorer extensions for FB2, FB2.ZIP and EPUB books on Windows 10 and 11 (x64). Run `EbookShellExtentions-1.0.0.158-Setup.exe` to install. For personal use only.
 - Press Alt + P to preview a cover and description. To edit one or more books, press Alt + Enter and open the Book tab. Press F1 there for help.
 - Batch editing supports mixed FB2 and EPUB selections. Only edited fields change. If saving fails, the extension attempts to restore the original files.
 - Fixed Windows-1251 FB2 reading, nonbreaking spaces in EPUB metadata and preservation of Windows file origin information when replacing a book.
