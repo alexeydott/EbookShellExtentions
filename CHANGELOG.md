@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.0.0.170](https://github.com/alexeydott/EbookShellExtentions/releases/tag/v1.0.0.170)
+
+### Русский
+
+- Проверяйте обновления вручную из окна «О плагине». Если доступна новая версия, можно скачать и запустить установщик прямо из этого окна.
+- Обновлена справка.
+
+### English
+
+- Check for updates manually from the About dialog. When a new version is available, you can download and run the installer from there.
+- Updated the help pages.
+
+**SHA-256** · `ebookshellextentions-setup.exe`
+
+`1e53741257b4b37f898e73e789a17d9c5df404a878b9c7420ddd459b2416370f`
+
 ## [1.0.0.168](https://github.com/alexeydott/EbookShellExtentions/releases/tag/v1.0.0.168)
 
 ### Русский

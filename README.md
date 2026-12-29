@@ -24,6 +24,7 @@
 | Прочитать аннотацию | Нажмите <kbd>Alt + P</kbd>, выберите книгу и дважды щёлкните по обложке в области просмотра. |
 | Исправить название, авторов, серию или обложку | Нажмите <kbd>Alt + Enter</kbd> и откройте вкладку «Книга». Кнопка «Применить» сохраняет изменения в файле. |
 | [Исправить сразу несколько книг](docs/images/batch.jpg) | Выделите книги и откройте вкладку «Книга» через <kbd>Alt + Enter</kbd>. Звёздочка отмечает разные значения. Измените только нужные поля и нажмите «Применить». Обложки сохранятся. |
+| Проверить обновления | На вкладке «Книга» нажмите 🧾, затем **Check for updates**. Если доступна новая версия, подтвердите скачивание и установку. |
 | Настроить язык, названия жанров и картинку для книг без обложки | Нажмите <kbd>F1</kbd> на вкладке «Книга», чтобы открыть инструкции. Запасная картинка в книгу не записывается. |
 
 ### Правка через Проводник
@@ -65,6 +66,7 @@ Browse covers, read descriptions and edit book details right in Windows File Exp
 | Read the description | Press <kbd>Alt + P</kbd>, select a book and double-click its cover in the preview pane. |
 | Edit the title, authors, series or cover | Press <kbd>Alt + Enter</kbd> and open the **Book** tab. **Apply** saves changes to the file. |
 | [Edit several books at once](docs/images/batch.jpg) | Select the books and press <kbd>Alt + Enter</kbd> to open **Book**. An asterisk marks differing values. Edit only the fields you want to change, then click **Apply**. Covers stay unchanged. |
+| Check for updates | On the **Book** tab, click 🧾, then **Check for updates**. If a newer version is available, confirm the download and installation. |
 | Customize the language, genre names and default cover | Press <kbd>F1</kbd> on the **Book** tab for instructions. The fallback image is never embedded in the book. |
 
 ### Editing in File Explorer
