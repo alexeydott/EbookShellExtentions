@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.0.0.171](https://github.com/alexeydott/EbookShellExtentions/releases/tag/v1.0.0.171)
+
+### Русский
+
+- При скачивании обновления виден прогресс в процентах. Загрузку можно отменить.
+- Установщик пропускает приветственную страницу при обновлении.
+- При переходе с версий 1.0.0.169 и 1.0.0.170 индикатор появится при следующем обновлении.
+
+### English
+
+- The update dialog now shows download progress as a percentage and lets you cancel the download.
+- The installer skips the welcome page during upgrades.
+- If you are upgrading from 1.0.0.169 or 1.0.0.170, you will see the progress bar on your next update.
+
+**SHA-256** · `ebookshellextentions-setup.exe`
+
+`daf155716960bc62912adf37a4d947574ca3898bac2068cbc1b74c48cce02ad7`
+
 ## [1.0.0.170](https://github.com/alexeydott/EbookShellExtentions/releases/tag/v1.0.0.170)
 
 ### Русский
