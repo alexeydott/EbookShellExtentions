@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.0.0.184](https://github.com/alexeydott/EbookShellExtentions/releases/tag/v1.0.0.184)
+
+### Русский
+
+- Исправления и улучшения.
+
+### English
+
+- Fixes and improvements.
+
+**SHA-256** · `ebookshellextentions-setup.exe`
+
+`c6f92a783be544514aa4750c4eea5d9a4c1809f8daa7a7e288117a66100bd0fc`
+
 ## [1.0.0.183](https://github.com/alexeydott/EbookShellExtentions/releases/tag/v1.0.0.183)
 
 ### Русский
