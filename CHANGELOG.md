@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.0.0.183](https://github.com/alexeydott/EbookShellExtentions/releases/tag/v1.0.0.183)
+
+### Русский
+
+- После запуска установщика обновлятор сразу закрывается и больше не мешает удалить предыдущую версию плагина. Исправление действует при обновлении с версии 1.0.0.183 или новее.
+- Скачанный установщик удаляется при следующей проверке обновлений.
+
+### English
+
+- The updater now exits as soon as Setup starts, so it no longer blocks removal of the previous plugin version. This fix applies when updating from version 1.0.0.183 or later.
+- The downloaded installer is removed the next time you check for updates.
+
+**SHA-256** · `ebookshellextentions-setup.exe`
+
+`5393fc25e5ca3a4fc5c4fbffcaafdeb0c9e31586bcb5341730723bce37859976`
+
 ## [1.0.0.182](https://github.com/alexeydott/EbookShellExtentions/releases/tag/v1.0.0.182)
 
 ### Русский
