@@ -1,6 +1,6 @@
 # Changelog
 
-## [1.0.0.164](https://github.com/alexeydott/EbookShellExtentions/releases/tag/v1.0.0.164) · 2026-12-28
+## [1.0.0.164](https://github.com/alexeydott/EbookShellExtentions/releases/tag/v1.0.0.164)
 
 ### Русский
 
@@ -16,7 +16,7 @@
 
 `6af882b36ca1c99f9531a2ec76d03651044534cebf48956466e5ac7d2266a70d`
 
-## [1.0.0.163](https://github.com/alexeydott/EbookShellExtentions/releases/tag/v1.0.0.163) · 2026-12-28
+## [1.0.0.163](https://github.com/alexeydott/EbookShellExtentions/releases/tag/v1.0.0.163)
 
 ### Русский
 
@@ -36,7 +36,7 @@
 
 `e2d458c158cd0c6f7cd7b20449a85d194825e008b83723b42c866a11c15e69bd`
 
-## [1.0.0.159](https://github.com/alexeydott/EbookShellExtentions/releases/tag/v1.0.0.159) · 2026-12-28
+## [1.0.0.159](https://github.com/alexeydott/EbookShellExtentions/releases/tag/v1.0.0.159)
 
 ### Русский
 
@@ -52,7 +52,7 @@
 
 `b16a8869c189fbf4136b10b786d74c86911cd187b1611ccd47669f0e4668d79a`
 
-## [1.0.0.158](https://github.com/alexeydott/EbookShellExtentions/releases/tag/v1.0.0.158) · 2026-12-28
+## [1.0.0.158](https://github.com/alexeydott/EbookShellExtentions/releases/tag/v1.0.0.158)
 
 ### Русский
 
