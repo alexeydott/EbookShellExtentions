@@ -90,3 +90,4 @@ html[lang=ru] .links a{white-space:nowrap}
 .history summary{cursor:pointer;color:var(--aqua);font-size:1.4rem}
 .history summary h2{display:inline;margin:0 0 0 .35rem}
 .history details[open] summary{margin-bottom:1.25rem}
+.hero .vt-note{display:block;font-size:15px;line-height:1.48;color:#654838;margin-top:14px;border-left:2px solid #bc8a50;padding-left:12px;max-width:65ch}.vt-note b{color:#802438}

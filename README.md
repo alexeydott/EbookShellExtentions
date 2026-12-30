@@ -12,8 +12,13 @@
 
 **Windows 10 / 11 · x64 · FB2 · FBZ · FB2.ZIP · EPUB**
 
-[Скачать установщик](https://github.com/alexeydott/EbookShellExtentions/releases/latest/download/ebookshellextentions-setup.exe) · **Версия 1.0.0.190** · [Сайт](https://alexeydott.github.io/EbookShellExtentions/index.html) · [Справка](https://alexeydott.github.io/EbookShellExtentions/Help.ru.html) · [Сообщить об ошибке](https://github.com/alexeydott/EbookShellExtentions/issues)<br>
-[Отчёт VirusTotal](https://www.virustotal.com/gui/file/36b77e2f2f7544966ae7450d905935e6c047624a0007e22b6f62a23f31d0e63e)
+[Скачать установщик](https://github.com/alexeydott/EbookShellExtentions/releases/latest/download/ebookshellextentions-setup.exe) · **Версия 1.0.0.191** · [Сайт](https://alexeydott.github.io/EbookShellExtentions/index.html) · [Справка](https://alexeydott.github.io/EbookShellExtentions/Help.ru.html) · [Сообщить об ошибке](https://github.com/alexeydott/EbookShellExtentions/issues)<br>
+[Отчёт VirusTotal (\*\*)](https://www.virustotal.com/gui/file/109c64ce521b33dd750d4986c949ceed7a238de64739edb84e3cc70501bb11c9)
+<!-- vt-ru -->
+
+> \*\* Антивирусы отметили установщик версии 1.0.0.191 как потенциально опасный. Я не добавляю в плагин вредоносный код или скрытые функции и считаю срабатывание ложным. Если сомневаетесь, не устанавливайте плагин.
+
+<!-- /vt-ru -->
 
 <p><a href="docs/images/cover.jpg"><img width="31%" alt="Узнайте книгу по обложке" src="docs/images/cover.jpg"></a> <a href="docs/images/preview.jpg"><img width="31%" alt="Прочитайте аннотацию" src="docs/images/preview.jpg"></a> <a href="docs/images/book.jpg"><img width="31%" alt="Исправьте сведения" src="docs/images/book.jpg"></a> </p>
 
@@ -30,6 +35,7 @@
 | Проверить обновления | На вкладке «Книга» нажмите «Инфо..» или значок ⓘ и выберите **Проверить обновления**. В английском окне эта ссылка называется **Check for updates**. |
 | Настроить язык, жанры, запасную обложку и шаблоны | Щёлкните правой кнопкой по книге и выберите **EbookShellExtentions → [Настройки плагина…](https://alexeydott.github.io/EbookShellExtentions/Help.ru.html#settings)**. В Windows 11 полное меню открывается по <kbd>Shift + F10</kbd>. |
 | Читать главы в предпросмотре | В настройках откройте **[Предпросмотр](https://alexeydott.github.io/EbookShellExtentions/Help.ru.html#preview-settings)**, включите список глав и нажмите **Применить**. Кнопка «Оглавление и фрагменты» появится в Проводнике и в окне смыслового поиска. |
+| Найти текст в главе | Щёлкните в тексте и нажмите **Ctrl+F**. **F3** и **Shift+F3** переключают совпадения. Кнопка **ab** ищет слово целиком. **Esc** закрывает поиск. |
 
 ### Смысловой поиск по книгам
 
@@ -85,8 +91,13 @@ Browse covers, read descriptions and edit book details right in Windows File Exp
 
 **Windows 10 / 11 · x64 · FB2 · FBZ · FB2.ZIP · EPUB**
 
-[Download installer](https://github.com/alexeydott/EbookShellExtentions/releases/latest/download/ebookshellextentions-setup.exe) · **Version 1.0.0.190** · [Website](https://alexeydott.github.io/EbookShellExtentions/en.html) · [Help](https://alexeydott.github.io/EbookShellExtentions/Help.en.html) · [Report a bug](https://github.com/alexeydott/EbookShellExtentions/issues)<br>
-[VirusTotal report](https://www.virustotal.com/gui/file/36b77e2f2f7544966ae7450d905935e6c047624a0007e22b6f62a23f31d0e63e)
+[Download installer](https://github.com/alexeydott/EbookShellExtentions/releases/latest/download/ebookshellextentions-setup.exe) · **Version 1.0.0.191** · [Website](https://alexeydott.github.io/EbookShellExtentions/en.html) · [Help](https://alexeydott.github.io/EbookShellExtentions/Help.en.html) · [Report a bug](https://github.com/alexeydott/EbookShellExtentions/issues)<br>
+[VirusTotal report (\*\*)](https://www.virustotal.com/gui/file/109c64ce521b33dd750d4986c949ceed7a238de64739edb84e3cc70501bb11c9)
+<!-- vt-en -->
+
+> \*\* Antivirus software flagged the installer for version 1.0.0.191 as potentially unsafe. I don’t add malicious code or hidden features to the plugin, and I believe this is a false positive. If in doubt, don’t install the plugin.
+
+<!-- /vt-en -->
 
 <p><a href="docs/images/cover.jpg"><img width="31%" alt="See the cover" src="docs/images/cover.jpg"></a> <a href="docs/images/preview.jpg"><img width="31%" alt="Read the description" src="docs/images/preview.jpg"></a> <a href="docs/images/book.jpg"><img width="31%" alt="Edit the details" src="docs/images/book.jpg"></a> </p>
 
@@ -103,6 +114,7 @@ Browse covers, read descriptions and edit book details right in Windows File Exp
 | Check for updates | On the **Book** tab, click About.. or the ⓘ icon, then **Check for updates**. If a newer version is available, confirm the download and installation. |
 | Customize the language, genres, fallback cover and templates | Right-click a book and choose **EbookShellExtentions → [Plugin settings…](https://alexeydott.github.io/EbookShellExtentions/Help.en.html#settings)**. On Windows 11, press <kbd>Shift + F10</kbd> for the full menu. |
 | Read chapters in the preview pane | In **[Preview](https://alexeydott.github.io/EbookShellExtentions/Help.en.html#preview-settings)**, enable the chapter list and click **Apply**. The **Contents and excerpts** button appears in both File Explorer and the semantic search window. |
+| Find text in a chapter | Click the chapter text and press **Ctrl+F**. Use **F3** and **Shift+F3** to move between matches, **ab** to match whole words and **Esc** to close the search bar. |
 
 ### Semantic book search
 

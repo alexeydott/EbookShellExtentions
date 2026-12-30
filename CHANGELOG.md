@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.0.0.191](https://github.com/alexeydott/EbookShellExtentions/releases/tag/v1.0.0.191)
+
+### Русский
+
+- В предпросмотре главы нажмите Ctrl+F, чтобы найти слово или фразу. Совпадения подсвечиваются. F3 и Shift+F3 переключают их, Esc закрывает поиск.
+- Кнопка «ab» включает поиск целых слов. На узкой панели счётчик показывает только номер текущего совпадения.
+
+### English
+
+- Press Ctrl+F in a chapter preview to find a word or phrase. Matches are highlighted. Use F3 and Shift+F3 to move between them and Esc to close the search bar.
+- Click “ab” to match whole words. In narrow panes the counter shows only the current match number.
+
+**SHA-256** · `ebookshellextentions-setup.exe`
+
+`109c64ce521b33dd750d4986c949ceed7a238de64739edb84e3cc70501bb11c9`
+
 ## [1.0.0.190](https://github.com/alexeydott/EbookShellExtentions/releases/tag/v1.0.0.190)
 
 ### Русский
