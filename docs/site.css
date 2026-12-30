@@ -83,3 +83,7 @@ html[lang=ru] .links a{white-space:nowrap}
   html[lang=ru] .links{display:grid;grid-template-columns:auto auto auto;justify-content:space-between;width:100%;row-gap:.5rem}
   .links .support{grid-row:span 2}
 }
+
+.history summary{cursor:pointer;color:var(--aqua);font-size:1.4rem}
+.history summary h2{display:inline;margin:0 0 0 .35rem}
+.history details[open] summary{margin-bottom:1.25rem}

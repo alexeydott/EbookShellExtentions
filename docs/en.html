@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Books in File Explorer · EbookShellExtentions</title><meta name="description" content="Browse covers, read descriptions and edit book details right in Windows File Explorer.">
-<link rel="alternate" hreflang="ru" href="index.html"><link rel="stylesheet" href="site.css?v=9">
+<link rel="alternate" hreflang="ru" href="index.html"><link rel="stylesheet" href="site.css?v=10">
 <body><header><div class="wrap"><nav><div class="brand-group"><a class="brand" href="en.html"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span><span>EbookShellExtentions<sup>*</sup></span></a>
 <small class="brand-note"><strong>*</strong> Yeah, I know—you’re right. It’s EbookShellExten<strong>s</strong>ions.<br>Let’s just call the typo a feature.</small></div>
 <div class="links"><a href="Help.en.html">Help</a><a href="#changes">Changelog</a><a href="https://github.com/alexeydott/EbookShellExtentions">GitHub</a><a lang="ru" href="index.html">Русский</a></div></nav>
@@ -57,7 +57,7 @@
 <h4>Conversion templates</h4><p>Choose Conversion templates from the EbookShellExtentions menu. Create a B5 PDF, convert text to outlines or use larger type in HTML.</p><a href="Help.en.html#convert-profiles">Create a template →</a>
 </div>
 </div><p>On the Book tab, click About.. or the ⓘ icon, then Check for updates. If a new version is available, confirm the installation. On the last page, you can ask Windows to restart supported apps that are still using the previous version.</p></section>
-<section class="history" id="changes"><div class="wrap"><h2>Changelog</h2>
+<section class="history" id="changes"><div class="wrap"><details><summary><h2>Changelog</h2></summary>
 <!-- releases -->
 <article id="v1.0.0.188"><h3><a href="https://github.com/alexeydott/EbookShellExtentions/releases/tag/v1.0.0.188">1.0.0.188</a></h3><ul><li>The EbookShellExtentions menu now includes semantic book search. Describe a plot in your own words or pick a book to find similar titles in your library.</li><li>Search titles and descriptions, or include full chapters. Use quotes for an exact phrase, + to require a word and ! to exclude it.</li><li>Download a search model separately. Searches run on your computer, keeping your books and queries local.</li><li>Choose where to store the database and refresh the index when your PC is idle or at a set time each day. Both help pages include step-by-step instructions and examples.</li></ul></article>
 <article id="v1.0.0.187"><h3><a href="https://github.com/alexeydott/EbookShellExtentions/releases/tag/v1.0.0.187">1.0.0.187</a></h3><ul><li>The Book tab now has a high-contrast About button that is easier to see in both light and dark themes.</li><li>When space is limited, the button shows a larger ⓘ icon. Hover over it to see a tooltip in the extension’s language.</li><li>Updated the English and Russian help pages.</li></ul></article>
@@ -77,5 +77,17 @@
 <article id="v1.0.0.156"><h3>1.0.0.156</h3><ul><li>Edit multiple books on the Book tab. An asterisk marks differing values. If saving fails, the plugin attempts to restore the original files.</li><li>Group edits now keep author names in the same order across FB2 and EPUB files.</li><li>Fixed Windows-1251 FB2 support and the handling of nonbreaking spaces in EPUB metadata.</li><li>The Book tab shows a fallback image for EPUBs without a cover. The image is never saved to the book.</li><li>The About button moves to the Properties button row when space allows. The dialog opens over the Properties window.</li></ul></article>
 <article id="v1.0.0.149"><h3>1.0.0.149</h3><ul><li>Preview covers and descriptions for FB2, FB2.ZIP and EPUB books in File Explorer. Cover thumbnails for FB2 and EPUB.</li><li>Edit book details on the Book tab. Press F1 there to open the offline guide.</li><li>English and Russian interfaces, customizable genres and a fallback image for books without covers. Logging is off by default.</li><li>The installer introduces the extension and offers to open the guide after setup.</li></ul></article>
 <!-- /releases -->
-<a href="https://github.com/alexeydott/EbookShellExtentions/releases">All releases →</a></div></section></main>
+<a href="https://github.com/alexeydott/EbookShellExtentions/releases">All releases →</a></details></div></section></main>
+<script>
+{
+  const historyList = document.querySelector('#changes details');
+  function revealChanges() {
+    if (location.hash === '#changes' || [...historyList.querySelectorAll('article')].some(a => '#' + a.id === location.hash))
+      historyList.open = true;
+  }
+  document.querySelector('a[href="#changes"]').addEventListener('click', () => historyList.open = true);
+  window.addEventListener('hashchange', revealChanges);
+  revealChanges();
+}
+</script>
 <footer><div class="wrap"><a href="https://github.com/alexeydott/EbookShellExtentions/issues">Report a bug</a><a href="Help.en.html#diag">Collect diagnostic logs</a><a href="https://github.com/alexeydott">alexeydott</a></div></footer></body></html>
