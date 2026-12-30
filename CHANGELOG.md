@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.0.0.187](https://github.com/alexeydott/EbookShellExtentions/releases/tag/v1.0.0.187)
+
+### Русский
+
+- На вкладке «Книга» появилась контрастная кнопка «Инфо..». Она открывает окно «О плагине» и хорошо видна в светлой и тёмной темах.
+- Если места мало, остаётся крупный значок ⓘ. Наведите на него указатель, чтобы увидеть подсказку на языке плагина.
+- Обновлены русская и английская справки.
+
+### English
+
+- The Book tab now has a high-contrast About button that is easier to see in both light and dark themes.
+- When space is limited, the button shows a larger ⓘ icon. Hover over it to see a tooltip in the extension’s language.
+- Updated the English and Russian help pages.
+
+**SHA-256** · `ebookshellextentions-setup.exe`
+
+`0d0c1871199e30cee0f51b33bfc340978c069e8d54520ee55b697b9132d2554a`
+
 ## [1.0.0.186](https://github.com/alexeydott/EbookShellExtentions/releases/tag/v1.0.0.186)
 
 ### Русский

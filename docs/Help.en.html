@@ -58,6 +58,7 @@ summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 details[open]>summary{margin-bottom:.8em}
 details pre{margin:.6em 0;padding:.75em 1em}
 @media print{details::details-content{content-visibility:visible}summary{break-after:avoid}}
+.info-icon{display:inline-block;vertical-align:.04em;width:1.15em;border-radius:50%;text-align:center;background:var(--heading);color:var(--paper,#fff9ef);font:bold .86em/1.15 "Segoe UI",sans-serif}
 </style>
 <header><small>EBOOKSHELLEXTENTIONS · WINDOWS 10 / 11</small>
 <h1>Books in File Explorer</h1>Preview covers, edit book details and customize EbookShellExtentions.</header>
@@ -207,7 +208,8 @@ Strict=false</pre>
 <li>Enter a language code such as <code>en</code> or <code>ru</code> and a valid ISBN-10 or ISBN-13. Gray hints in empty fields are never saved.</li>
 <li>Double-click the cover on the right to replace it. Right-click to replace, paste or remove it. For EPUB, replacement requires an existing cover.</li>
 <li>Choose <b>Apply</b> to save and review your changes, or <b>OK</b> to save and close.</li></ol>
-<p>The 🧾 button near the bottom of the Properties window on the Book tab opens About. Check the loaded DLL version or report an issue on GitHub.</p>
+<p>On the <b>Book</b> tab, click <b>About..</b> at the bottom of the Properties window. If space is limited, only the <span class="info-icon" role="img" aria-label="information">i</span> icon appears. Hover over it to see the “About EbookShellExtentions” tooltip.</p>
+<p>Open About to check the extension version or report an issue on GitHub.</p>
 <p>Click <b>Check for updates</b> to check GitHub manually. There are no background checks. If a newer version is available, confirm the download. The download dialog shows progress. Click Cancel to stop the download. The installer skips the welcome page during upgrades. Once the file is verified, approve the Windows prompt and follow the installer instructions.</p>
 <p>If apps are still using the previous version, Setup can offer <b>Restart applications</b> on the last page. This option is off by default. Save your work, wait for file transfers to finish and check the list before confirming. Windows can restart only supported apps. Reopen any others manually if needed. Windows Search has a separate checkbox.</p>
 <h3>Edit several books at once</h3>
@@ -296,7 +298,7 @@ FallbackCover=My cover.jpg</pre>
 FallbackCover=C:\Books\default.png</pre>
 <p>Leave <code>FallbackCover=</code> empty to disable the substitute. Remove the line to restore the shared picture. Windows may cache older thumbnails for a while.</p>
 <h2 id="lang">Change the interface language</h2>
-<p>On first installation, Russian regional settings select Russian. Other regions use English. Both languages are installed and upgrades preserve customized settings. About stays in English.</p>
+<p>On first installation, Russian regional settings select Russian. Other regions use English. Both languages are installed and upgrades preserve customized settings. The button and its tooltip follow the extension language. The About dialog uses Russian when the Windows regional format is Russian and English otherwise.</p>
 <p>Under <code>[Localization]</code>, use <code>Language=en</code> or <code>Language=ru</code> for labels, hints, genres and F1 help. Windows controls system labels. Book titles and author names stay unchanged.</p>
 <p>To customize English labels, create <code>Languages\en.ini</code> inside your personal settings folder and save it as UTF-8. For example, change the title hint like this.</p>
 <pre>[Strings]
@@ -333,7 +335,7 @@ Sort by Date modified. Each process writes its own log. For book properties look
 <h3 id="report">Report a bug on GitHub</h3>
 <ol><li>Sign in to GitHub and open <a href="https://github.com/alexeydott/EbookShellExtentions/issues">EbookShellExtentions issues</a>. Search for the error code or field name. If someone has already reported the same problem, add your details in a comment.</li>
 <li>For a new problem, choose <a href="https://github.com/alexeydott/EbookShellExtentions/issues/new">New issue</a>. Include the file format and symptom in the title.</li>
-<li>Copy the example below into the description and replace the details with your own. Use the 🧾 button on the Book tab to check the extension version. Press <kbd>Win + R</kbd> and run <code>winver</code> to check your Windows version.</li></ol>
+<li>Copy the example below into the description and replace the details with your own. To check the extension version, click <b>About..</b> or the <span class="info-icon" role="img" aria-label="information">i</span> icon on the <b>Book</b> tab. Press <kbd>Win + R</kbd> and run <code>winver</code> to check your Windows version.</li></ol>
 <pre>Title — EPUB series name is not saved
 Extension — 1.0.0.149
 Windows and file manager — Windows 11 24H2, File Explorer

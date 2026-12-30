@@ -26,7 +26,7 @@
 | Прочитать аннотацию | Нажмите <kbd>Alt + P</kbd>, выберите книгу и дважды щёлкните по обложке в области просмотра. |
 | Исправить название, авторов, серию или обложку | Нажмите <kbd>Alt + Enter</kbd> и откройте вкладку «Книга». Кнопка «Применить» сохраняет изменения в файле. |
 | [Исправить сразу несколько книг](docs/images/batch.jpg) | Выделите книги и откройте вкладку «Книга» через <kbd>Alt + Enter</kbd>. Звёздочка отмечает разные значения. Измените только нужные поля и нажмите «Применить». Обложки сохранятся. |
-| Проверить обновления | На вкладке «Книга» нажмите 🧾 и выберите **Проверить обновления**. В английском окне эта ссылка называется **Check for updates**. |
+| Проверить обновления | На вкладке «Книга» нажмите «Инфо..» или значок ⓘ и выберите **Проверить обновления**. В английском окне эта ссылка называется **Check for updates**. |
 | Настроить язык, названия жанров и картинку для книг без обложки | Нажмите <kbd>F1</kbd> на вкладке «Книга», чтобы открыть инструкции. Запасная картинка в книгу не записывается. |
 
 ### Поиск, переименование и преобразование
@@ -52,7 +52,7 @@
 
 Если приложения ещё используют прежнюю версию, на последней странице установщика можно выбрать **Перезапустить приложения**. Сохраните работу и проверьте список перед подтверждением. По умолчанию флажок снят. Для Windows Search есть отдельный флажок.
 
-Если Проводник остался на прежней версии, дождитесь окончания копирования файлов и перезапустите его через Диспетчер задач. Версию загруженного плагина можно посмотреть по кнопке 🧾. Язык этого окна зависит от региональных настроек Windows.
+Если Проводник остался на прежней версии, дождитесь окончания копирования файлов и перезапустите его через Диспетчер задач. Версию загруженного плагина можно посмотреть по кнопке «Инфо..» (ⓘ). Язык этого окна зависит от региональных настроек Windows.
 
 Для файлов `.fb2.zip` используйте вкладку «Книга». Обычные ZIP-архивы открываются как прежде.
 
@@ -82,7 +82,7 @@ Browse covers, read descriptions and edit book details right in Windows File Exp
 | Read the description | Press <kbd>Alt + P</kbd>, select a book and double-click its cover in the preview pane. |
 | Edit the title, authors, series or cover | Press <kbd>Alt + Enter</kbd> and open the **Book** tab. **Apply** saves changes to the file. |
 | [Edit several books at once](docs/images/batch.jpg) | Select the books and press <kbd>Alt + Enter</kbd> to open **Book**. An asterisk marks differing values. Edit only the fields you want to change, then click **Apply**. Covers stay unchanged. |
-| Check for updates | On the **Book** tab, click 🧾, then **Check for updates**. If a newer version is available, confirm the download and installation. |
+| Check for updates | On the **Book** tab, click About.. or the ⓘ icon, then **Check for updates**. If a newer version is available, confirm the download and installation. |
 | Customize the language, genre names and default cover | Press <kbd>F1</kbd> on the **Book** tab for instructions. The fallback image is never embedded in the book. |
 
 ### Search, rename and convert
@@ -108,7 +108,7 @@ Select one or more FB2 and EPUB books, press <kbd>Alt + Enter</kbd> and open the
 
 If apps are still using the previous version, Setup may offer **Restart applications** on the last page. Save your work and review the list before confirming. This option is off by default. Windows Search has a separate checkbox.
 
-If File Explorer still shows the old version, wait for file transfers to finish and restart Windows Explorer in Task Manager. Click 🧾 to see the version currently loaded. The language of this window follows your Windows regional settings.
+If File Explorer still shows the old version, wait for file transfers to finish and restart Windows Explorer in Task Manager. Click About.. or the ⓘ icon to see the version currently loaded. The language of this window follows your Windows regional settings.
 
 For `.fb2.zip` files, use the **Book** tab. Ordinary ZIP archives work as usual.
 
