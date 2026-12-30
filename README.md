@@ -29,7 +29,20 @@
 | Проверить обновления | На вкладке «Книга» нажмите «Инфо..» или значок ⓘ и выберите **Проверить обновления**. В английском окне эта ссылка называется **Check for updates**. |
 | Настроить язык, названия жанров и картинку для книг без обложки | Нажмите <kbd>F1</kbd> на вкладке «Книга», чтобы открыть инструкции. Запасная картинка в книгу не записывается. |
 
-### Поиск, переименование и преобразование
+### Смысловой поиск по книгам
+
+Помните сюжет, но забыли название? Опишите его своими словами, например *школьники расследуют кражу в музее*.
+
+1. Щёлкните правой кнопкой по книге и выберите **EbookShellExtentions → Смысловой поиск по книгам**. Если меню не видно, нажмите <kbd>Shift + F10</kbd>.
+2. Для книг на русском языке выберите **rubert-tiny2** и нажмите **Скачать / обновить**. Модель скачивается отдельно. Книги и запросы остаются на компьютере.
+3. Через **Обзор…** выберите папку с книгами и нажмите **Обновить индекс**. Для начала достаточно названий и аннотаций. Чтобы искать и в главах, включите **Весь текст** перед обновлением.
+4. Введите запрос и нажмите **Найти**. Поиск охватывает все папки, добавленные для этой модели.
+
+Чтобы найти что-то похожее на любимую книгу, щёлкните по ней правой кнопкой в добавленной папке и выберите **EbookShellExtentions → Найти похожие книги**.
+
+[Первый поиск и примеры запросов](https://alexeydott.github.io/EbookShellExtentions/Help.ru.html#semantic) · [Папка базы](https://alexeydott.github.io/EbookShellExtentions/Help.ru.html#semantic-database) · [Обновление по расписанию](https://alexeydott.github.io/EbookShellExtentions/Help.ru.html#semantic-schedule)
+
+### Поиск Windows, переименование и преобразование
 
 В индексируемой папке введите в поиск Проводника фразу из книги. [Windows Search](https://alexeydott.github.io/EbookShellExtentions/Help.ru.html#search) ищет по тексту FB2, FBZ и EPUB.
 
@@ -85,7 +98,20 @@ Browse covers, read descriptions and edit book details right in Windows File Exp
 | Check for updates | On the **Book** tab, click About.. or the ⓘ icon, then **Check for updates**. If a newer version is available, confirm the download and installation. |
 | Customize the language, genre names and default cover | Press <kbd>F1</kbd> on the **Book** tab for instructions. The fallback image is never embedded in the book. |
 
-### Search, rename and convert
+### Semantic book search
+
+Remember the plot but forgot the title? Describe it in your own words, such as *schoolchildren investigate a theft at a museum*.
+
+1. Right-click a book and choose **EbookShellExtentions → Search books by meaning**. If you don’t see the menu, press <kbd>Shift + F10</kbd>.
+2. For books in English, select **all-MiniLM-L6-v2** and click **Download / update**. The model is a separate download. Your books and queries stay on your computer.
+3. Click **Browse…**, choose a folder of books and click **Refresh index**. Start with titles and descriptions. To search chapters too, select **Full text** before refreshing.
+4. Type your query and click **Search**. The search covers all folders indexed with this model.
+
+To find books like a favorite, right-click it in a folder you’ve indexed and choose **EbookShellExtentions → Find similar books**.
+
+[First search and examples](https://alexeydott.github.io/EbookShellExtentions/Help.en.html#semantic) · [Database location](https://alexeydott.github.io/EbookShellExtentions/Help.en.html#semantic-database) · [Scheduled updates](https://alexeydott.github.io/EbookShellExtentions/Help.en.html#semantic-schedule)
+
+### Windows Search, renaming and conversion
 
 In an indexed folder, type a phrase from a book into File Explorer’s search box. [Windows Search](https://alexeydott.github.io/EbookShellExtentions/Help.en.html#search) searches the text of FB2, FBZ and EPUB books.
 

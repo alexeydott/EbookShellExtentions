@@ -1,5 +1,25 @@
 # Changelog
 
+## [1.0.0.188](https://github.com/alexeydott/EbookShellExtentions/releases/tag/v1.0.0.188)
+
+### Русский
+
+- В меню EbookShellExtentions появился смысловой поиск по книгам. Опишите сюжет своими словами или выберите книгу, чтобы найти похожие в своей библиотеке.
+- Можно искать по названиям и аннотациям или включить поиск по главам. Кавычки задают точную фразу, знак + требует слово, а ! исключает его.
+- Модель скачивается отдельно. Поиск работает на вашем компьютере. Книги и запросы остаются у вас.
+- Выберите папку для базы и настройте обновление индекса при простое или каждый день в удобное время. В обеих справках есть пошаговые инструкции и примеры.
+
+### English
+
+- The EbookShellExtentions menu now includes semantic book search. Describe a plot in your own words or pick a book to find similar titles in your library.
+- Search titles and descriptions, or include full chapters. Use quotes for an exact phrase, + to require a word and ! to exclude it.
+- Download a search model separately. Searches run on your computer, keeping your books and queries local.
+- Choose where to store the database and refresh the index when your PC is idle or at a set time each day. Both help pages include step-by-step instructions and examples.
+
+**SHA-256** · `ebookshellextentions-setup.exe`
+
+`eda8e1c9988ff3528248a60f8ce5cd9af66cf4feb03f199ff711f7c6edbcd3d0`
+
 ## [1.0.0.187](https://github.com/alexeydott/EbookShellExtentions/releases/tag/v1.0.0.187)
 
 ### Русский

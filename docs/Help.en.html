@@ -62,7 +62,7 @@ details pre{margin:.6em 0;padding:.75em 1em}
 </style>
 <header><small>EBOOKSHELLEXTENTIONS · WINDOWS 10 / 11</small>
 <h1>Books in File Explorer</h1>Preview covers, edit book details and customize EbookShellExtentions.</header>
-<nav><a href="Help.ru.html" lang="ru" hreflang="ru">Русский</a><a href="#view">Preview</a><a href="#actions">Actions</a><a href="#export">PDF and HTML</a><a href="#search">Search</a><a href="#edit">Edit</a><a href="#propstore">Windows fields</a><a href="#settings">Settings</a><a href="#cover">Covers</a><a href="#lang">Language</a><a href="#genres">Genres</a><a href="#diag">Diagnostics</a><a href="#faq">Troubleshooting</a></nav>
+<nav><a href="Help.ru.html" lang="ru" hreflang="ru">Русский</a><a href="#view">Preview</a><a href="#actions">Actions</a><a href="#export">PDF and HTML</a><a href="#search">Search</a><a href="#semantic">Semantic search</a><a href="#edit">Edit</a><a href="#propstore">Windows fields</a><a href="#settings">Settings</a><a href="#cover">Covers</a><a href="#lang">Language</a><a href="#genres">Genres</a><a href="#diag">Diagnostics</a><a href="#faq">Troubleshooting</a></nav>
 <h2 id="view">Preview a book</h2>
 <p>Open a folder of books in File Explorer. The extension runs automatically for FB2, FBZ, EPUB and zipped books named like <code>Novel.fb2.zip</code>.</p>
 <ol><li>Choose <b>View → Large icons</b> to see cover thumbnails.</li>
@@ -199,7 +199,120 @@ Strict=false</pre>
 <p>If an archive contains a single FB2 book, you can rename <code>Novel.fb2.zip</code> to <code>Novel.fbz</code> without extracting it. Show file name extensions first and check that your reader supports FBZ. Leave ordinary ZIP archives unchanged.</p>
 <p>To search by author or title, specify the field in File Explorer, for example <code>author:Chekhov</code>. Put a phrase in quotes to search for it in the text. After editing book details, allow time for Windows to update the results.</p>
 <p>The plugin sends the book text to Windows Search without markup. It supplies the language, title, authors, series and description as separate fields. The plugin cannot extract text from scanned pages without a text layer.</p>
-<p>Windows handles indexing and search. Whether you can search by meaning depends on your Windows version and settings, hardware and the language of the book.</p>
+<p>Windows manages the File Explorer search box. The plugin also offers <a href="#semantic">semantic book search</a> in a separate window. You can use it without configuring Windows indexing.</p>
+<h2 id="semantic">Semantic book search</h2>
+<p>Suppose you remember that a group of schoolchildren investigated a theft at a museum, but you’ve forgotten the title and author. Type what you remember into the search window. The app compares your description with the books in your library and shows the closest matches, even when the wording differs.</p>
+<aside><b>What you’ll need</b><br>Setup includes the search app. The first time you use it, download a model, a file that helps the app compare texts by meaning. You can then search offline. Your books and queries stay on your computer.</aside>
+<h3 id="semantic-start">Your first search</h3>
+<ol>
+<li><b>Open search.</b> In File Explorer, right-click an FB2, FBZ, FB2.ZIP or EPUB book and choose <b>EbookShellExtentions → Search books by meaning</b>. If the menu is missing, select the book and press <kbd>Shift</kbd> + <kbd>F10</kbd>. The search window opens near the pointer. Invoking the command again brings the same window to the front.</li>
+<li><b>Choose a model for your books.</b> In the <b>Model</b> list, select <b>all-MiniLM-L6-v2</b> for English or <b>rubert-tiny2</b> for Russian. Click <b>Download / update</b> and wait for the app to check the files. You only need to download the model once.</li>
+<li><b>Add books.</b> Click <b>Browse…</b> and choose a small folder of books. The app includes subfolders automatically. Leave <b>Full text</b> unchecked for now.</li>
+<li><b>Click Refresh index.</b> An index is a catalog the app uses to find books quickly. It starts with titles, authors, series, keywords and descriptions. Wait for the progress bar to finish. Your book files stay unchanged.</li>
+<li><b>Describe what you remember.</b> Choose <b>Hybrid</b> and <b>Everywhere</b>. Type a description such as <i>schoolchildren investigate a theft at a museum</i> without quotes and click <b>Search</b>. Select a result to read the excerpt, then click <b>Open book</b> or <b>Show in folder</b>.</li>
+</ol>
+<p>Next time, you can go straight to the search box. The app searches every folder indexed with this model in the current database. To add another folder, repeat steps 3 and 4.</p>
+<p><a href="#semantic-similar">Similar books</a> · <a href="#semantic-scope">Search chapters</a> · <a href="#semantic-faq">Missing results</a> · <a href="#semantic-database">Database location</a> · <a href="#semantic-schedule">Schedule</a></p>
+<h3 id="semantic-similar">Find similar books</h3>
+<p>Right-click one book from a folder you’ve indexed and choose <b>EbookShellExtentions → Find similar books</b>. If the book is already in your results, select it and click <b>Find similar books</b>. The app compares its details with those of other books in the index. If you just added the book, refresh its folder first.</p>
+<h3 id="semantic-scope">Search inside chapters</h3>
+<p>If you remember a line of dialogue or a scene missing from the description, select the book’s folder, check <b>Full text</b> and click <b>Refresh index</b> again. Processing chapters takes longer and uses more disk space.</p>
+<p>When the refresh finishes, choose where to search. <b>Book text</b> searches chapters, <b>Book details</b> searches titles, descriptions and other information, and <b>Everywhere</b> covers both. To change the scope, select another option and click <b>Search</b>.</p>
+<h3>Refine your search</h3>
+<p>Choose <b>Hybrid</b> for a topic or a plot. Higher scores suggest closer matches. The score is not a percentage. Choose <b>Words (FTS5)</b> to look up an exact word form or a quotation. This mode looks up words in the existing index. Compare scores only within the same set of results.</p>
+<details id="semantic-words">
+<summary>Word search examples</summary>
+<ul>
+<li><code>space station</code> finds both words in one passage, in any order. Use exact word forms. Capitalization does not matter.</li>
+<li><code>"space station"</code> requires these words in sequence.</li>
+<li><code>+station +planet</code> requires both words in one book within the selected scope. They can occur in different chapters.</li>
+<li><code>station !pirate</code> finds books with “station” and excludes books with “pirate” in the selected scope.</li>
+</ul>
+<p>Use up to 48 plain words and a combined maximum of 16 requirements and exclusions.</p>
+</details>
+<details id="semantic-examples">
+<summary>Examples of required words, exclusions and exact phrases</summary>
+<ul>
+<li><code>giant robots</code> looks for books about this topic. Related word forms may match.</li>
+<li><code>+robots</code> requires the word “robots”. The singular “robot” does not count.</li>
+<li><code>+robots +lasers</code> requires both words in the book, even in different chapters.</li>
+<li><code>+robots !magic</code> or <code>+robots -magic</code> excludes books containing the word “magic”.</li>
+<li><code>"giant robots"</code> requires these words in order in one passage. If the phrase is missing, the list stays empty.</li>
+<li><code>+robots !"steam robots"</code> requires a word and excludes a phrase. Curly double quotes also work.</li>
+</ul>
+<p>Put the operator before the word or phrase. Include at least one positive search term. Matching ignores case and punctuation. All conditions apply within the selected scope. In Book details mode, an excluded word in a chapter has no effect. A phrase that spans two passages may be missed.</p>
+</details>
+<h3 id="semantic-faq">If you can’t find a book</h3>
+<dl>
+<dt>A book is missing or the list is empty</dt>
+<dd>Choose <b>Everywhere</b> and try the book’s title. Check that you’re using the same model and database as before. If you moved or renamed the book, refresh the folder where it is now.</dd>
+<dt>The title comes up, but a line from a chapter doesn’t</dt>
+<dd>Make sure you <a href="#semantic-scope">refreshed the index with Full text checked</a>. Try just two or three distinctive words from the line. The app can’t read words in scanned images without a text layer.</dd>
+<dt>Too many unrelated books come up</dt>
+<dd>Add the setting or a character’s occupation to your description. For a plot search, try <b>Book details</b>. Put <code>+</code> before a word to require it. For example, <code>+museum</code> requires “museum” in that exact form.</dd>
+</dl>
+<h3>Keeping your library up to date</h3>
+<p>A refresh starts by listing files, then shows progress. For a large book, watch the passage count. You can click <b>Cancel</b> and resume later. The next refresh skips completed books with unchanged size and modification time if the index already covers the requested level of detail.</p>
+<p>Each model has its own index. After switching models, refresh the folders you want to search. Identical copies share an entry with multiple paths. If a file disappears, you can open another copy. <b>Rebuild index…</b> creates a new database for the selected and saved folders. Allow room for a second database.</p>
+<h3>Book card and file actions</h3>
+<p>Select a result. <b>Cover on right</b> shows an interactive Windows preview if a handler is available and there is room for it. <b>Card below</b> leaves the full width for the list. <b>With description</b> shows the cover, title, author and description on the right. When a description is missing, the app asks Windows for the publisher, release date, language and ISBN where available. Choose <b>Hide card</b> for more room for results.</p>
+<p>Compact cards use Windows thumbnails. For <b>FB2.ZIP</b>, a thumbnail may be unavailable. Choose <b>Cover on right</b> and widen the window to make room for the interactive preview toolbar. You can still read indexed details without a cover.</p>
+<p>Click <b>Open book</b> to read the book or <b>Show in folder</b> to locate the file. Right-click the path in the status bar to open the File Explorer menu. From the keyboard, select a result and press <kbd>Shift</kbd> + <kbd>F10</kbd>. Refresh the index after moving or renaming files.</p>
+<h3>Search settings</h3>
+<p>Right-click the selected books and choose <b>EbookShellExtentions → Search settings…</b>, or click <b>Settings…</b> in the search window. The defaults are a good starting point. Choose a card layout and enter whole numbers in the fields you want to change. Click <b>Save</b> and repeat your search. To restore the original values, click <b>Use defaults</b>, then <b>Save</b>. Changing relevance or performance settings does not require rebuilding the index.</p>
+<details id="semantic-tuning"><summary>Relevance</summary>
+<p>Start with Book details for plot searches. For dialogue or a rare name, choose Book text. If a quoted phrase gives no results, try removing the quotes. Change one setting at a time and compare the results of the same <b>Hybrid</b> query.</p>
+<ul>
+<li><b>Word weight</b> (<code>WordWeight</code>, 0–90, default 72). Increase it to favor closer wording or decrease it for paraphrases.</li>
+<li><b>Title weight</b> (<code>TitleWeight</code>, 0–30, default 12). Adds weight to matches in the title. Zero disables this bonus.</li>
+<li><b>Chapter penalty</b> (<code>BodyPenalty</code>, 0–40, default 14). In Everywhere, this lowers the score of a passage in a chapter by the specified number of hundredths. Increase it if incidental mentions outrank books about your topic.</li>
+<li><b>Threshold in hundredths</b> (<code>MinScore</code>, −100 to 100, default −100). Hides weak results for queries without required words or phrases. A value of 50 sets a threshold of 0.50. A value of −100 disables filtering. A high threshold may hide useful matches.</li>
+</ul></details>
+<details id="semantic-performance"><summary>Performance and settings files</summary>
+<p>All performance fields default to <code>auto</code>. The app chooses values when it connects to the database and limits resource use according to available memory and processor count.</p>
+<ul>
+<li><b>Cache, MiB</b> (<code>CacheMiB</code>, 8–512). Memory for SQLite pages per connection. Automatic sizing uses about 1/32 of available memory, up to 256 MiB.</li>
+<li><b>Memory mapping, MiB</b> (<code>MapMiB</code>, 0–2048). How much of the database file SQLite can read through memory mapping. Zero disables mapping. Automatic sizing uses 1/8 of available memory, up to 1024 MiB.</li>
+<li><b>SQLite workers</b> (<code>Workers</code>, 0–8). Auxiliary threads for certain database operations. Zero disables them. The automatic setting allows one worker per four logical processors, up to four workers.</li>
+<li><b>WAL checkpoint pages</b> (<code>CheckpointPages</code>, 256–8192). When the write-ahead log reaches this many pages, SQLite attempts to copy changes to the main file. The automatic setting uses 16 pages per MiB of cache within the stated range.</li>
+<li><b>Busy timeout, ms</b> (<code>BusyMs</code>, 100–30000). How long to wait for a busy database. The automatic setting is 5000 ms.</li>
+</ul>
+<p>The app saves changes in the data folder. Relevance settings are in the <code>[Ranking]</code> section of <code>ranking.ini</code>. Performance settings are in <code>[SQLite]</code> in <code>performance.ini</code>. Close the search app before editing these files by hand. If a file is missing, copy <code>ranking.example.ini</code> or <code>performance.example.ini</code> from the folder containing <code>EbookSearchHost.exe</code> to the data folder and remove <code>.example</code> from the copy’s name. Edit the values and reopen the app.</p></details>
+<details id="semantic-vector-cache"><summary>Speed up repeated searches</summary>
+<p>The app can keep passage vectors in memory during a session. The first query may therefore take longer. When you switch models or update the database, the app rebuilds the cache as needed. If the index is too large, searches run directly through SQLite and vec0.</p>
+<p>Two additional settings are available under <code>[SQLite]</code> in <code>performance.ini</code>. <code>VectorCacheMiB</code> limits the cache in MiB (0–2048, zero disables it). With <code>auto</code>, the limit is 1/12 of available memory, up to 768 MiB. <code>VectorWorkers</code> splits the calculation into 1–8 parts. With <code>auto</code>, the app uses half the logical processor count, from one to four parts. Fewer than 8192 vectors are processed in a single part.</p></details>
+<details id="semantic-import"><summary>Adding a Hugging Face model</summary>
+<p>In <b>Search settings</b>, paste a public model card URL such as <code>https://huggingface.co/sentence-transformers/paraphrase-MiniLM-L3-v2</code>. Choose a publisher you trust. <strong>You download and run third-party models at your own risk.</strong> A checksum verifies file integrity but cannot guarantee safety. Acknowledge the warning and click <b>Download and add</b>. Downloads use HTTPS from huggingface.co and may use the hf.co content delivery network.</p>
+<p>The app supports BERT text encoders with WordPiece tokenization. It checks compatibility before adding a model. Imports require the following files.</p>
+<ul>
+<li>A self-contained ONNX file up to 1 GiB with no external weights. The app checks these paths in order — <code>onnx/model.onnx</code>, <code>model.onnx</code>, <code>model_optimized.onnx</code>, <code>onnx/model_quantized.onnx</code>, <code>model_quantized.onnx</code>.</li>
+<li>A UTF-8 <code>vocab.txt</code> vocabulary up to 16 MiB and 500,000 entries, <code>config.json</code> with <code>model_type=bert</code> and <code>tokenizer_config.json</code> with <code>do_lower_case</code>. BertTokenizer and BertTokenizerFast with standard special tokens are supported.</li>
+<li><code>1_Pooling/config.json</code> specifying a single pooling method, mean or CLS. If present, <code>modules.json</code> must describe Transformer → Pooling with optional Normalize.</li>
+</ul>
+<p>Vector dimensions range from 16 to 2048. The app uses a token limit of 16–256, subject to the model’s limits. The ONNX inputs are int64 <code>input_ids</code>, <code>attention_mask</code> and optional <code>token_type_ids</code>. Output must be a float32 sentence vector or sequence of token vectors. For multiple outputs the app uses <code>last_hidden_state</code> or <code>sentence_embedding</code>. It does not convert other model formats.</p>
+<p>After verification, choose a folder and click <b>Refresh index</b>. Paste the same link again to check for a new revision. Earlier versions remain in the list.</p></details>
+<h3 id="semantic-database">Where the index is stored and how to switch databases</h3>
+<p>Your database and preferences default to <code>%LOCALAPPDATA%\EbookShellExtentions\Search</code>. Paste this path into the File Explorer address bar. You can choose a different database folder in Setup. Leave the field blank during an upgrade to keep the current location.</p>
+<p>Open <b>Settings… → Database and schedule…</b>. Click <b>Browse…</b>, select a folder containing an existing database or an empty folder and save. For a new database, choose a book folder and click <b>Refresh index</b>. To switch back, select your previous folder or click <b>Use default</b>. Switching databases keeps the files in place.</p>
+<p>Use a private folder on a local drive. Network folders are not supported. The database contains book paths and excerpts. Anyone with access to the folder may be able to read them.</p>
+<details><summary>Database, settings and model files</summary>
+<ul>
+<li>The selected folder holds <code>books.sqlite</code> and the list of indexed folders in <code>folders.ini</code>. After a rebuild, <code>active.txt</code> identifies the active <code>books.{GUID}.sqlite</code> file. Leave the database and its <code>-wal</code> and <code>-shm</code> files in place while searches or scans are running.</li>
+<li>The original profile folder keeps <code>storage.ini</code> with your database path, <code>search.ini</code> with window preferences, <code>ranking.ini</code>, <code>performance.ini</code>, downloaded files in <code>models</code> and imported profiles in <code>imported.ini</code>.</li>
+<li>If the index becomes damaged or incompatible, click <b>Rebuild index…</b>. Rebuilding needs room for a second database and keeps the previous one.</li>
+</ul></details>
+<h3 id="semantic-schedule">Set up scheduled updates</h3>
+<p>First click <b>Refresh index</b> once for each folder you want to include. Automatic updates check only the folders you’ve added to the selected database. The app remembers the model and <b>Full text</b> setting for each folder and skips unchanged books.</p>
+<ol>
+<li>Right-click a book in File Explorer and choose <b>EbookShellExtentions → Search settings… → Database and schedule…</b>. If the search window is already open, click <b>Settings… → Database and schedule…</b>.</li>
+<li>By default, the index updates while your PC is idle. To set a time, check <b>Refresh the index every day at</b> and choose a local time. To refresh manually only, clear both index update options.</li>
+<li>Click <b>Save</b>. Tasks run while you are signed in to Windows and your computer is plugged in. You can close the search window.</li>
+</ol>
+<p><b>Model update checks</b> have a separate checkbox. By default, the app checks Hugging Face for new versions on Sundays at 18:00. The site receives model repository names. Your books and queries stay on your computer. The app does not download new versions automatically.</p>
+<details><summary>Check task results or remove a model</summary>
+<p>The search profile folder contains <code>last-idle.txt</code>, <code>last-daily.txt</code> and <code>last-weekly.txt</code> with the last run time and status. A successful run shows <code>ok</code>. New revisions appear in <code>available-models.txt</code>. To update an imported model, import its link again.</p>
+<p>Select a model in the main window, open <b>Settings… → Database and schedule… → Remove model…</b> and confirm. This removes its index and associated scan entries from the current database and unused model files from your private cache. You can download a built-in profile again or import a custom model again. Books and other databases are kept. If another database used the same model, you will need it again for semantic searches.</p>
+</details>
 <h2 id="edit">Edit book details</h2>
 <aside><b>Saving changes updates the book file.</b> Try a copy first. Choose Cancel before applying changes to discard them.</aside>
 <h3>Use the Book tab</h3>
