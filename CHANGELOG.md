@@ -1,5 +1,25 @@
 # Changelog
 
+## [1.0.0.190](https://github.com/alexeydott/EbookShellExtentions/releases/tag/v1.0.0.190)
+
+### Русский
+
+- Щёлкните правой кнопкой по книге и выберите «EbookShellExtentions → Настройки плагина…». В одном окне можно выбрать язык и запасную обложку, настроить жанры, создать шаблоны переименования и профили преобразования.
+- В разделе «Предпросмотр» можно включить список глав, выбрать шрифт, масштаб и длину отрывка. По умолчанию список скрыт. Настройка действует в Проводнике и в окне смыслового поиска.
+- Исправлена случайная подмена шрифта в предпросмотре. Улучшена повторная установка, когда файлы плагина заняты другими приложениями.
+- В справке появились инструкции по настройке плагина и выбору языковой модели для смыслового поиска.
+
+### English
+
+- Right-click a book and choose EbookShellExtentions → Plugin settings… to change the language, pick a fallback cover, edit genres, and create renaming templates and conversion profiles in one place.
+- In Preview, you can show the chapter list and set the font, zoom and excerpt length. The list is hidden by default. The setting applies to both File Explorer and the semantic search window.
+- Fixed an intermittent font issue in the preview pane and improved reinstallation when other apps are using plugin files.
+- Help now explains how to customize the plugin and choose a language model for semantic search.
+
+**SHA-256** · `ebookshellextentions-setup.exe`
+
+`36b77e2f2f7544966ae7450d905935e6c047624a0007e22b6f62a23f31d0e63e`
+
 ## [1.0.0.188](https://github.com/alexeydott/EbookShellExtentions/releases/tag/v1.0.0.188)
 
 ### Русский

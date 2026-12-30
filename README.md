@@ -12,7 +12,7 @@
 
 **Windows 10 / 11 · x64 · FB2 · FBZ · FB2.ZIP · EPUB**
 
-[Скачать установщик](https://github.com/alexeydott/EbookShellExtentions/releases/latest/download/ebookshellextentions-setup.exe) · **Версия 1.0.0.188** · [Сайт](https://alexeydott.github.io/EbookShellExtentions/index.html) · [Справка](https://alexeydott.github.io/EbookShellExtentions/Help.ru.html) · [Сообщить об ошибке](https://github.com/alexeydott/EbookShellExtentions/issues)
+[Скачать установщик](https://github.com/alexeydott/EbookShellExtentions/releases/latest/download/ebookshellextentions-setup.exe) · **Версия 1.0.0.190** · [Сайт](https://alexeydott.github.io/EbookShellExtentions/index.html) · [Справка](https://alexeydott.github.io/EbookShellExtentions/Help.ru.html) · [Сообщить об ошибке](https://github.com/alexeydott/EbookShellExtentions/issues)
 
 <p><a href="docs/images/cover.jpg"><img width="31%" alt="Узнайте книгу по обложке" src="docs/images/cover.jpg"></a> <a href="docs/images/preview.jpg"><img width="31%" alt="Прочитайте аннотацию" src="docs/images/preview.jpg"></a> <a href="docs/images/book.jpg"><img width="31%" alt="Исправьте сведения" src="docs/images/book.jpg"></a> </p>
 
@@ -27,7 +27,8 @@
 | Исправить название, авторов, серию или обложку | Нажмите <kbd>Alt + Enter</kbd> и откройте вкладку «Книга». Кнопка «Применить» сохраняет изменения в файле. |
 | [Исправить сразу несколько книг](docs/images/batch.jpg) | Выделите книги и откройте вкладку «Книга» через <kbd>Alt + Enter</kbd>. Звёздочка отмечает разные значения. Измените только нужные поля и нажмите «Применить». Обложки сохранятся. |
 | Проверить обновления | На вкладке «Книга» нажмите «Инфо..» или значок ⓘ и выберите **Проверить обновления**. В английском окне эта ссылка называется **Check for updates**. |
-| Настроить язык, названия жанров и картинку для книг без обложки | Нажмите <kbd>F1</kbd> на вкладке «Книга», чтобы открыть инструкции. Запасная картинка в книгу не записывается. |
+| Настроить язык, жанры, запасную обложку и шаблоны | Щёлкните правой кнопкой по книге и выберите **EbookShellExtentions → [Настройки плагина…](https://alexeydott.github.io/EbookShellExtentions/Help.ru.html#settings)**. В Windows 11 полное меню открывается по <kbd>Shift + F10</kbd>. |
+| Читать главы в предпросмотре | В настройках откройте **[Предпросмотр](https://alexeydott.github.io/EbookShellExtentions/Help.ru.html#preview-settings)**, включите список глав и нажмите **Применить**. Кнопка «Оглавление и фрагменты» появится в Проводнике и в окне смыслового поиска. |
 
 ### Смысловой поиск по книгам
 
@@ -65,7 +66,7 @@
 1. Скачайте файл `ebookshellextentions-setup.exe` по ссылке «Скачать установщик» выше.
 2. Запустите установщик и следуйте подсказкам. После установки откройте папку с книгами в Проводнике.
 
-Если приложения ещё используют прежнюю версию, на последней странице установщика можно выбрать **Перезапустить приложения**. Сохраните работу и проверьте список перед подтверждением. По умолчанию флажок снят. Для Windows Search есть отдельный флажок.
+Если приложения ещё используют прежнюю версию, установщик покажет их список. Сохраните работу и при необходимости выберите **Перезапустить приложения**. Для Windows Search есть отдельный флажок.
 
 Если Проводник остался на прежней версии, дождитесь окончания копирования файлов и перезапустите его через Диспетчер задач. Версию загруженного плагина можно посмотреть по кнопке «Инфо..» (ⓘ). Язык этого окна зависит от региональных настроек Windows.
 
@@ -83,7 +84,7 @@ Browse covers, read descriptions and edit book details right in Windows File Exp
 
 **Windows 10 / 11 · x64 · FB2 · FBZ · FB2.ZIP · EPUB**
 
-[Download installer](https://github.com/alexeydott/EbookShellExtentions/releases/latest/download/ebookshellextentions-setup.exe) · **Version 1.0.0.188** · [Website](https://alexeydott.github.io/EbookShellExtentions/en.html) · [Help](https://alexeydott.github.io/EbookShellExtentions/Help.en.html) · [Report a bug](https://github.com/alexeydott/EbookShellExtentions/issues)
+[Download installer](https://github.com/alexeydott/EbookShellExtentions/releases/latest/download/ebookshellextentions-setup.exe) · **Version 1.0.0.190** · [Website](https://alexeydott.github.io/EbookShellExtentions/en.html) · [Help](https://alexeydott.github.io/EbookShellExtentions/Help.en.html) · [Report a bug](https://github.com/alexeydott/EbookShellExtentions/issues)
 
 <p><a href="docs/images/cover.jpg"><img width="31%" alt="See the cover" src="docs/images/cover.jpg"></a> <a href="docs/images/preview.jpg"><img width="31%" alt="Read the description" src="docs/images/preview.jpg"></a> <a href="docs/images/book.jpg"><img width="31%" alt="Edit the details" src="docs/images/book.jpg"></a> </p>
 
@@ -98,7 +99,8 @@ Browse covers, read descriptions and edit book details right in Windows File Exp
 | Edit the title, authors, series or cover | Press <kbd>Alt + Enter</kbd> and open the **Book** tab. **Apply** saves changes to the file. |
 | [Edit several books at once](docs/images/batch.jpg) | Select the books and press <kbd>Alt + Enter</kbd> to open **Book**. An asterisk marks differing values. Edit only the fields you want to change, then click **Apply**. Covers stay unchanged. |
 | Check for updates | On the **Book** tab, click About.. or the ⓘ icon, then **Check for updates**. If a newer version is available, confirm the download and installation. |
-| Customize the language, genre names and default cover | Press <kbd>F1</kbd> on the **Book** tab for instructions. The fallback image is never embedded in the book. |
+| Customize the language, genres, fallback cover and templates | Right-click a book and choose **EbookShellExtentions → [Plugin settings…](https://alexeydott.github.io/EbookShellExtentions/Help.en.html#settings)**. On Windows 11, press <kbd>Shift + F10</kbd> for the full menu. |
+| Read chapters in the preview pane | In **[Preview](https://alexeydott.github.io/EbookShellExtentions/Help.en.html#preview-settings)**, enable the chapter list and click **Apply**. The **Contents and excerpts** button appears in both File Explorer and the semantic search window. |
 
 ### Semantic book search
 
@@ -136,7 +138,7 @@ Select one or more FB2 and EPUB books, press <kbd>Alt + Enter</kbd> and open the
 1. Use the **Download installer** link above to get `ebookshellextentions-setup.exe`.
 2. Run the installer and follow the prompts. Open your books folder in File Explorer.
 
-If apps are still using the previous version, Setup may offer **Restart applications** on the last page. Save your work and review the list before confirming. This option is off by default. Windows Search has a separate checkbox.
+If apps are still using the previous version, Setup lists them. Save your work and choose **Restart applications** if needed. Windows Search has a separate checkbox.
 
 If File Explorer still shows the old version, wait for file transfers to finish and restart Windows Explorer in Task Manager. Click About.. or the ⓘ icon to see the version currently loaded. The language of this window follows your Windows regional settings.
 

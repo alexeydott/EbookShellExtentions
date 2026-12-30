@@ -69,12 +69,23 @@ details pre{margin:.6em 0;padding:.75em 1em}
 <li>Press <kbd>Alt + P</kbd> to toggle the preview pane. Select a book to see a larger cover.</li>
 <li>Double-click the preview image to show book details and the description. Double-click again to hide them. Open the book in your reader to read the full text.</li></ol>
 <p>For <code>.fb2.zip</code> files use the Book tab. Windows may display an archive icon. Regular ZIP files keep their usual behavior.</p>
-<p>Press <kbd>Alt + P</kbd>, click “Contents and excerpts” and choose a section. You can read up to 1,500 characters from each of the first 100 sections. Click “Back to book details” to see the cover again.</p>
+<p>The chapter list is hidden by default. To enable it, open <a href="#settings">Plugin settings</a>, choose <b>Preview</b>, select <b>Show the chapter list in preview panes</b> and click <b>Apply</b>.</p>
+<p>In the preview pane, click <b>Contents and excerpts</b> and choose a section. By default, the pane shows up to 1,500 characters from each of the first 100 sections. If the excerpt ends early, click <b>Show full chapter</b>. A very long chapter may still exceed the preview limit. Click <b>Back to book details</b> to see the cover again.</p>
+<p><a href="#preview-settings">Adjust the font, zoom and excerpt length</a></p>
 <h2 id="actions">Rename or convert books</h2>
 <p>Select one or more books and right-click. In Windows 11, choose “Show more options” or press <kbd>Shift + F10</kbd>. Then open the <b>EbookShellExtentions</b> submenu.</p>
-<p><b>Rename by tags</b> builds file names from the details stored in each book. Use “Rename templates” to change the field order or organize books into folders. Extensions are preserved. When you select multiple books, review the names and folders in the Before / After preview. Click Rename to confirm or Cancel to leave all files unchanged. If a name is taken, a number in parentheses is added.</p>
+<p><b>Rename by tags</b> builds file names from the details stored in each book. Use “Rename templates” to change the field order or organize books into folders. Extensions are preserved. When you select multiple books, review the names and folders in the Before / After preview. Click Rename to confirm or Cancel to leave all files unchanged. By default, if a name is taken, a number in parentheses is added.</p>
+<h3 id="rename-settings">Create a file name template</h3>
+<ol><li>Open <a href="#settings">Plugin settings…</a> and choose <b>Renaming</b>. Select a similar template and click <b>New template…</b> to keep the original. Editing the pattern directly on the page changes the selected template.</li>
+<li>Enter a menu label such as “By year”. Select the old pattern and type <code>[{Year}\]{Title}[ - {Series}]</code>. The field buttons insert a value at the cursor. <b>More…</b> includes author initials, ISBN and language.</li>
+<li>Check the sample result, <code>2026\At the Station - Distant Roads.fb2</code>. A backslash creates a subfolder. A missing year drops the entire first bracketed part. The extension is added automatically.</li>
+<li>To use this template for <b>Rename by tags</b>, select <b>Use as default</b>. Click <b>Create</b>. For an existing template, click <b>Make default</b>. Browsing the list leaves your default unchanged.</li>
+<li>Enter the maximum number of authors or 0 for all. Choose what happens if a name is taken. You can add a number, skip the file or ask each time. Expand <b>If book details are missing</b> to specify substitutes for a missing author or title.</li>
+<li>Click <b>Apply</b>. If a pattern has an error, correct the indicated field and try again. Reopen the book’s menu. Files change only when you run a rename command.</li></ol>
+<details><summary>Edit rename.ini manually</summary>
 <p>Setup creates your personal <code>%LOCALAPPDATA%\EbookShellExtentions\rename.ini</code> from the templates in <code>%ProgramData%\EbookShellExtentions</code>. It uses <code>rename.ru.ini</code> for Russian Windows locales and <code>rename.en.ini</code> for all others. Setup keeps an existing personal file.</p>
 <p>Open <code>rename.ini</code> in Notepad. The comments explain the options and include examples. Save as UTF-16 LE with BOM and reopen the book's context menu. If another user installed the extension, copy the template you prefer to your own folder as <code>rename.ini</code>.</p>
+</details>
 <p>The extension checks the template and all new names before renaming any files. If the template is invalid or a name cannot be built, the entire selection stays unchanged. If Windows interrupts the operation, the extension tries to restore the original names and folders. If any files could not be restored, check the paths in the message. The list shows the new path on the left and the original path on the right. Close any apps using these files and check whether the original names are available.</p>
 <details id="rename-syntax">
 <summary>Rename template syntax</summary>
@@ -114,10 +125,16 @@ details pre{margin:.6em 0;padding:.75em 1em}
 <li>Look next to each original for the new file. For example, <code>Novel.fb2.zip</code> becomes <code>Novel.pdf</code>. If that name is taken, the next copy is <code>Novel (2).pdf</code>. The converter keeps the originals and leaves the copies closed.</li></ol>
 <p>HTML saves text in UTF-8 with embedded images. You can select the text in your browser. For PDF, the default <code>FontMode=Embed</code> keeps text searchable and copyable wherever possible.</p>
 <h3>Change the export settings</h3>
+<ol><li>Open <a href="#settings">Plugin settings…</a> and choose <b>Conversion</b>. Select PDF or HTML, then choose a profile. Each format remembers its own selection. The default profile shares its font, text size, cover and table of contents settings across both formats.</li>
+<li>To keep a separate version, click <b>New profile…</b>. Enter a name such as <code>reading</code>. The format prefix is added automatically. Check the file name and click <b>Create</b>.</li>
+<li>Choose a font and set the text size to 6–96 pixels. Decide whether to include a cover and table of contents. For PDF, choose the page size and font mode. Use embedding for searchable, selectable text. If all text must remain searchable, enable the option to stop when outlines are needed. The converter will skip the PDF if any text requires outlines.</li>
+<li>Click <b>Apply</b>. Reopen the Conversion templates menu to see the new profile. These changes affect future exports. To make a new copy, convert the original again. <a href="#preview-settings">Preview appearance</a> is independent.</li></ol>
+<details><summary>Edit convert.ini manually</summary>
 <p>For the Default settings profile, open this file in Notepad, edit the existing lines and save as UTF-8. Your changes apply the next time you export to PDF or HTML. Conversion between FB2 and EPUB ignores these settings.</p>
 <pre>%LOCALAPPDATA%\EbookShellExtentions\convert.ini</pre>
 <p>Setup copies a commented example here and preserves any existing personal file. If you need a new copy, open <code>%ProgramData%\EbookShellExtentions</code> and copy <code>convert.en.ini</code> or <code>convert.ru.ini</code> to your <a href="#settings">personal folder</a> as <code>convert.ini</code>.</p>
 <p>Without a personal file, the converter reads the same example Setup would choose. A Russian Windows user locale selects <code>convert.ru.ini</code>. All others select <code>convert.en.ini</code>, regardless of the menu language. If that example is missing, built-in defaults apply. The converter reads just one file and uses built-in defaults for omitted keys. Export leaves <code>convert.ini</code> untouched. Template choices are saved separately in <code>selected-pdf.txt</code> or <code>selected-html.txt</code> in the same folder.</p>
+</details>
 <h3 id="convert-profiles">Profiles in the Conversion templates menu</h3>
 <p>Select your books and open EbookShellExtentions → Conversion templates. Choosing a template immediately creates copies of all selected books. After a successful conversion, a dot marks the template. Convert to PDF and Convert to HTML remember your choices separately. Choose PDF — Default settings or HTML — Default settings to use <code>convert.ini</code> again.</p>
 <p>The built-in profiles are in <code>%ProgramData%\EbookShellExtentions\convert</code>.</p>
@@ -206,7 +223,7 @@ Strict=false</pre>
 <h3 id="semantic-start">Your first search</h3>
 <ol>
 <li><b>Open search.</b> In File Explorer, right-click an FB2, FBZ, FB2.ZIP or EPUB book and choose <b>EbookShellExtentions → Search books by meaning</b>. If the menu is missing, select the book and press <kbd>Shift</kbd> + <kbd>F10</kbd>. The search window opens near the pointer. Invoking the command again brings the same window to the front.</li>
-<li><b>Choose a model for your books.</b> In the <b>Model</b> list, select <b>all-MiniLM-L6-v2</b> for English or <b>rubert-tiny2</b> for Russian. Click <b>Download / update</b> and wait for the app to check the files. You only need to download the model once.</li>
+<li><b>Choose a model for your books.</b> In the <b>Model</b> list, select <b>all-MiniLM-L6-v2</b> for English or <b>rubert-tiny2</b> for Russian. For other languages, <a href="#semantic-import-url">add a model that supports them using its Hugging Face link</a>. Click <b>Download / update</b> and wait for the app to check the files. You only need to download the model once.</li>
 <li><b>Add books.</b> Click <b>Browse…</b> and choose a small folder of books. The app includes subfolders automatically. Leave <b>Full text</b> unchecked for now.</li>
 <li><b>Click Refresh index.</b> An index is a catalog the app uses to find books quickly. It starts with titles, authors, series, keywords and descriptions. Wait for the progress bar to finish. Your book files stay unchanged.</li>
 <li><b>Describe what you remember.</b> Choose <b>Hybrid</b> and <b>Everywhere</b>. Type a description such as <i>schoolchildren investigate a theft at a museum</i> without quotes and click <b>Search</b>. Select a result to read the excerpt, then click <b>Open book</b> or <b>Show in folder</b>.</li>
@@ -282,7 +299,7 @@ Strict=false</pre>
 <p>The app can keep passage vectors in memory during a session. The first query may therefore take longer. When you switch models or update the database, the app rebuilds the cache as needed. If the index is too large, searches run directly through SQLite and vec0.</p>
 <p>Two additional settings are available under <code>[SQLite]</code> in <code>performance.ini</code>. <code>VectorCacheMiB</code> limits the cache in MiB (0–2048, zero disables it). With <code>auto</code>, the limit is 1/12 of available memory, up to 768 MiB. <code>VectorWorkers</code> splits the calculation into 1–8 parts. With <code>auto</code>, the app uses half the logical processor count, from one to four parts. Fewer than 8192 vectors are processed in a single part.</p></details>
 <details id="semantic-import"><summary>Adding a Hugging Face model</summary>
-<p>In <b>Search settings</b>, paste a public model card URL such as <code>https://huggingface.co/sentence-transformers/paraphrase-MiniLM-L3-v2</code>. Choose a publisher you trust. <strong>You download and run third-party models at your own risk.</strong> A checksum verifies file integrity but cannot guarantee safety. Acknowledge the warning and click <b>Download and add</b>. Downloads use HTTPS from huggingface.co and may use the hf.co content delivery network.</p>
+<p id="semantic-import-url">In <b>Search settings</b>, paste a public model card URL such as <code>https://huggingface.co/sentence-transformers/paraphrase-MiniLM-L3-v2</code>. Choose a publisher you trust. <strong>You download and run third-party models at your own risk.</strong> A checksum verifies file integrity but cannot guarantee safety. Acknowledge the warning and click <b>Download and add</b>. Downloads use HTTPS from huggingface.co and may use the hf.co content delivery network.</p>
 <p>The app supports BERT text encoders with WordPiece tokenization. It checks compatibility before adding a model. Imports require the following files.</p>
 <ul>
 <li>A self-contained ONNX file up to 1 GiB with no external weights. The app checks these paths in order — <code>onnx/model.onnx</code>, <code>model.onnx</code>, <code>model_optimized.onnx</code>, <code>onnx/model_quantized.onnx</code>, <code>model_quantized.onnx</code>.</li>
@@ -292,7 +309,7 @@ Strict=false</pre>
 <p>Vector dimensions range from 16 to 2048. The app uses a token limit of 16–256, subject to the model’s limits. The ONNX inputs are int64 <code>input_ids</code>, <code>attention_mask</code> and optional <code>token_type_ids</code>. Output must be a float32 sentence vector or sequence of token vectors. For multiple outputs the app uses <code>last_hidden_state</code> or <code>sentence_embedding</code>. It does not convert other model formats.</p>
 <p>After verification, choose a folder and click <b>Refresh index</b>. Paste the same link again to check for a new revision. Earlier versions remain in the list.</p></details>
 <h3 id="semantic-database">Where the index is stored and how to switch databases</h3>
-<p>Your database and preferences default to <code>%LOCALAPPDATA%\EbookShellExtentions\Search</code>. Paste this path into the File Explorer address bar. You can choose a different database folder in Setup. Leave the field blank during an upgrade to keep the current location.</p>
+<p>Your database and preferences default to <code>%LOCALAPPDATA%\EbookShellExtentions\Search</code>. Paste this path into the File Explorer address bar. Upgrades keep your current database folder. To choose another folder during installation, run Setup with <code>/advanced</code>. Leave the field blank to keep the current location.</p>
 <p>Open <b>Settings… → Database and schedule…</b>. Click <b>Browse…</b>, select a folder containing an existing database or an empty folder and save. For a new database, choose a book folder and click <b>Refresh index</b>. To switch back, select your previous folder or click <b>Use default</b>. Switching databases keeps the files in place.</p>
 <p>Use a private folder on a local drive. Network folders are not supported. The database contains book paths and excerpts. Anyone with access to the folder may be able to read them.</p>
 <details><summary>Database, settings and model files</summary>
@@ -322,9 +339,9 @@ Strict=false</pre>
 <li>Double-click the cover on the right to replace it. Right-click to replace, paste or remove it. For EPUB, replacement requires an existing cover.</li>
 <li>Choose <b>Apply</b> to save and review your changes, or <b>OK</b> to save and close.</li></ol>
 <p>On the <b>Book</b> tab, click <b>About..</b> at the bottom of the Properties window. If space is limited, only the <span class="info-icon" role="img" aria-label="information">i</span> icon appears. Hover over it to see the “About EbookShellExtentions” tooltip.</p>
-<p>Open About to check the extension version or report an issue on GitHub.</p>
+<p>Open About to check the extension version or report an issue on GitHub. The dialog follows the Windows regional format. If it opens in Russian, choose <b>Проверить обновления</b> to check for updates.</p>
 <p>Click <b>Check for updates</b> to check GitHub manually. There are no background checks. If a newer version is available, confirm the download. The download dialog shows progress. Click Cancel to stop the download. The installer skips the welcome page during upgrades. Once the file is verified, approve the Windows prompt and follow the installer instructions.</p>
-<p>If apps are still using the previous version, Setup can offer <b>Restart applications</b> on the last page. This option is off by default. Save your work, wait for file transfers to finish and check the list before confirming. Windows can restart only supported apps. Reopen any others manually if needed. Windows Search has a separate checkbox.</p>
+<p>If apps are still using the previous version, Setup can offer <b>Restart applications</b> on the last page. This option is off by default. Save your work, wait for file transfers to finish and review the list below the checkbox. If selected, the apps restart when you click Finish. The checkbox is hidden when there are no apps to restart. Windows can restart only supported apps. Reopen any others manually if needed. Windows Search has a separate checkbox.</p>
 <h3>Edit several books at once</h3>
 <p>Select files with <kbd>Ctrl</kbd> or <kbd>Shift</kbd>, press <kbd>Alt + Enter</kbd> and open <b>Book</b>. The number of selected books appears in place of the cover. If the tab is missing, select only books or try one format at a time.</p>
 <p>Shared values appear in the fields. An asterisk (*) marks differing values. Leave that field blank to keep each book’s own value. The series name and volume number can be edited independently. For group edits, enter one author per line, surname first. For example, <code>Smith Jane</code>. Separate a multiword surname from the given name with a comma.</p>
@@ -393,7 +410,25 @@ Strict=false</pre>
 <tr><th scope="row"><em>No label</em></th><td>Book summary for the file tooltip</td><td data-field="FB2"><code>title-info</code> — <code>book-title, author, date, sequence, annotation</code></td><td data-field="EPUB"><code>dc:title, dc:creator, dc:date, dc:description</code> and series metadata</td><td data-field="API"><code>System.InfoTipText</code></td></tr>
 </tbody></table>
 </details>
-<h2 id="settings">Find your settings</h2>
+<h2 id="settings">Plugin settings</h2>
+<p>Right-click a book in File Explorer and choose <b>EbookShellExtentions → Plugin settings…</b> from the menu. In Windows 11, first choose <b>Show more options</b> or press <kbd>Shift + F10</kbd> for the full menu.</p>
+<p>File Explorer and Directory Opus share one settings window. Choosing the command again brings it to the front. Settings apply to your Windows account.</p>
+<h3>What you can change</h3>
+<ul>
+<li><a href="#lang">General</a> — choose the plugin language. Click <b>Open settings folder</b> to see your files in File Explorer.</li>
+<li><a href="#preview-settings">Preview</a> — enable the chapter list and choose a font, zoom level, excerpt length and chapter limit. The sample on the right updates as you make changes.</li>
+<li><a href="#cover">Cover</a> — choose a picture for books without a cover or turn it off.</li>
+<li><a href="#genres">Genres</a> — find a genre by name or code, change its display name or add a subgenre.</li>
+<li><a href="#rename-settings">Renaming</a> — create a template and check the sample file name.</li>
+<li><a href="#export">Conversion</a> — save separate profiles for PDF and HTML.</li>
+<li><a href="#diag">Diagnostics</a> — enable logging and open the log folder.</li>
+</ul>
+<p>To choose a model, database folder or indexing schedule, open <b>Settings…</b> in the <a href="#semantic">semantic search</a> window.</p>
+<h3>Save or discard changes</h3>
+<p>You can switch sections and return to your edits. <b>Apply</b> saves changes across all sections and keeps the window open. <b>OK</b> saves and closes it.</p>
+<p><b>Cancel</b> discards unsaved edits across all sections. If you had pending changes, the window stays open. Click <b>Cancel</b> again to close it. Settings you already applied stay in effect.</p>
+<p><b>Reset section</b> restores defaults on the current page only. Review the values before saving. For example, resetting Genres clears all your display name overrides for the selected language. To restore one genre label, use <b>Reset name</b>.</p>
+<details><summary>Find your files and edit settings.ini manually</summary>
 <p>Paste this path into File Explorer and press <kbd>Enter</kbd>.</p>
 <pre>%LOCALAPPDATA%\EbookShellExtentions</pre>
 <p>If necessary, create the EbookShellExtentions folder under <code>%LOCALAPPDATA%</code>. Open or create <code>settings.ini</code> in Notepad. Save it as UTF-8 using “All files” so the name does not end in .txt.</p>
@@ -404,41 +439,78 @@ Language=en
 [Preview]
 FallbackCover=My cover.jpg</pre>
 <p>Save the file, close Properties, select another book and return to the first one. Personal settings override shared settings in <code>%ProgramData%\EbookShellExtentions</code>. Remove an individual setting to use the shared value again.</p>
+</details>
+<h3 id="preview-settings">Preview chapters</h3>
+<ol><li>In <b>Preview</b>, select <b>Show the chapter list in preview panes</b>. This option is off by default. It controls the Contents and excerpts button in File Explorer and semantic search. If you turn it off while reading, the preview returns to the cover or book details when you apply the change.</li>
+<li>Select the first sample chapter and try a default font. The preview uses it when a book specifies no font or its font is unavailable on your computer. The second sample chapter specifies its own font, so its appearance may stay the same.</li>
+<li>To enlarge text regardless of the font, move the zoom slider or choose a value from 75% to 200% in 5% steps.</li>
+<li>Choose 100 to 10,000 characters per chapter, including spaces, and 1 to 200 chapters. Try 250 characters for a short excerpt. Click <b>Show full chapter</b>, then return to the excerpt. Reduce the limits if large books open slowly.</li>
+<li>Click <b>Apply</b>, select the next file in File Explorer and return to your book. Open <b>Contents and excerpts</b>. These settings affect chapter text. Choose the font and size for <a href="#export">PDF and HTML</a> separately.</li></ol>
+<details><summary>Excerpt settings in settings.ini</summary>
+<p>Add these settings to the existing <code>[Preview]</code> section or create it. Leave <code>FontName=</code> empty for the system font.</p>
+<p>Use <code>ShowChapters=1</code> to show the button or <code>ShowChapters=0</code> to hide it. After editing the file manually, select the book again.</p>
+<pre>[Preview]
+ShowChapters=1
+FontName=Cambria
+Zoom=125
+ExcerptLength=1500
+MaxChapters=100</pre>
+</details>
 <h2 id="cover">Choose a picture for books without a cover</h2>
 <p>A book’s own cover takes priority. Otherwise the Book tab, the preview pane and FB2, FBZ and EPUB thumbnails use the “no cover” picture. Editing details never embeds this substitute in the book.</p>
+<p>In <b>Cover</b>, choose the standard cover, a picture from a file or no cover. To use your own picture, browse to a local JPG, PNG or BMP and check the sample. Keep the file in place so the plugin can read it.</p>
+<p>Click <b>Apply</b> and select another book without a cover. Windows may show cached thumbnails for a while.</p>
+<details><summary>Set a cover path in settings.ini</summary>
 <p>Choose a local JPG, PNG or BMP. Enter an absolute path without quotes or a path relative to settings.ini.</p>
 <pre>[Preview]
 FallbackCover=C:\Books\default.png</pre>
 <p>Leave <code>FallbackCover=</code> empty to disable the substitute. Remove the line to restore the shared picture. Windows may cache older thumbnails for a while.</p>
+</details>
 <h2 id="lang">Change the interface language</h2>
-<p>On first installation, Russian regional settings select Russian. Other regions use English. Both languages are installed and upgrades preserve customized settings. The button and its tooltip follow the extension language. The About dialog uses Russian when the Windows regional format is Russian and English otherwise.</p>
+<p>In <b>General</b>, set <b>Plugin language</b> to “English”, “Русский” or “Use installation default”. Click <b>OK</b> and reopen settings, the book menu or Properties. Press <kbd>F1</kbd> on the Book tab to open help in the selected language.</p>
+<p>Changing the language preserves book titles, author names and your template names. Custom genres and genre labels are stored separately for each language. Windows controls the language of system dialogs. About uses Russian when the Windows regional format is Russian and English otherwise.</p>
+<details><summary>Language files and manual translation settings</summary>
+<p>On first installation, Russian regional settings select Russian. Other regions use English. Both languages are installed and upgrades preserve customized settings.</p>
 <p>Under <code>[Localization]</code>, use <code>Language=en</code> or <code>Language=ru</code> for labels, hints, genres and F1 help. Windows controls system labels. Book titles and author names stay unchanged.</p>
 <p>To customize English labels, create <code>Languages\en.ini</code> inside your personal settings folder and save it as UTF-8. For example, change the title hint like this.</p>
 <pre>[Strings]
 Meta.TitleTextHint=Enter a title</pre>
-<p>For another language, copy <code>%ProgramData%\EbookShellExtentions\Languages\en.ini</code> to your personal Languages folder as <code>my.ini</code>. Translate the values after the equals signs and set <code>Language=my</code>. Missing translations and help default to English.</p>
+<p>For another language, copy <code>languages\en.ini</code> from the installed help folder to your personal Languages folder as <code>my.ini</code>. Translate the values after the equals signs and set <code>Language=my</code>. Missing translations and help default to English.</p>
+</details>
 <h2 id="genres">Customize genres</h2>
+<ol><li>In <b>Genres</b>, enter a name or FB2 code such as <code>sf_action</code>. Select the entry in the tree. Check its code and group on the right.</li>
+<li>To change a label, fill in <b>Display as</b>. Click <b>Reset name</b> to restore the dictionary label.</li>
+<li>If a genre is missing, click <b>Add genre…</b>. Choose a group or parent genre. Enter a name and a unique code using Latin letters, digits, hyphens and underscores. Check the location in the tree, click <b>Add</b>, then <b>Apply</b>.</li>
+<li>To remove a custom genre, remove its subgenres first. Select the genre, click <b>Delete…</b>, confirm and apply the change. Built-in genres cannot be deleted. Dictionary changes leave book files untouched.</li></ol>
 <p><b>For one book</b>, enter a genre name or FB2 code on the Book tab. Separate genres with commas, for example <code>sf_fantasy, sf_action</code>. Known genres are saved as codes. Editing other fields preserves the original genres.</p>
+<details><summary>Edit genre labels in a language file</summary>
 <p><b>For all books displayed in English</b>, add or edit these entries in your personal <code>Languages\en.ini</code>.</p>
 <pre>[Genres]
 0.1=Science Fiction and Fantasy
 sf_fantasy=Fantasy
 sf_action=Combat SF</pre>
-<p>The first entry renames a group in the Details pane. The others rename individual genres. Keep the codes on the left unchanged. See the shared <code>Languages\en.ini</code> for the full list. Renaming display labels leaves book files intact.</p>
+<p>The first entry renames a group in the Details pane. The others rename individual genres. Keep the codes on the left unchanged. For current codes, see <code>[Genres]</code> in <code>languages\en.ini</code> next to the installed help file. The shared copy in <code>%ProgramData%</code> may still contain an older list after an upgrade. Renaming display labels leaves book files intact.</p>
+</details>
 <h2 id="diag">Collect diagnostic logs</h2>
 <p>Logging is off by default. Turn it on temporarily to investigate preview or saving problems.</p>
+<ol><li>Open <b>Diagnostics</b>, select <b>Enable diagnostic logging</b> and click <b>Apply</b>.</li>
+<li>Repeat the action with the book and note the time of the error. If no entries appear, close Properties and the preview pane, restart the file manager and try again.</li>
+<li>Click <b>Open log folder</b>. Clear the logging checkbox and click <b>Apply</b> again. Existing logs remain available.</li>
+<li>Check the most recent files in this folder.
+<pre>%LOCALAPPDATA%\EbookShellExtentions\Diag</pre>
+Sort by Date modified. Each process writes its own log. For book properties look for a file like <code>explorer.1234.log</code>. For previews look for <code>prevhost.5678.log</code>. The numbers will vary.</li>
+<li>Note the time of the error. Copy all logs updated around that time to a separate folder. Open the copies in Notepad and remove personal information, full paths and private book details. If needed, put the reviewed copies in a ZIP archive.</li>
+</ol>
+<p>Attach the reviewed copies to your <a href="#report">GitHub issue</a>.</p>
+<details><summary>Enable logging in settings.ini and troubleshoot missing files</summary>
 <ol><li>Open your personal <a href="#settings">settings.ini</a> in Notepad.</li>
 <li>Add the following section or update its existing value.
 <pre>[Diagnostics]
 Enabled=1</pre></li>
 <li>Save, close Properties and the preview pane, restart the file manager and reproduce the problem. The extension checks the switch on its first logging attempt after loading. If Windows keeps the DLL loaded, sign out and back in.</li>
-<li>Check the most recent files in this folder.
-<pre>%LOCALAPPDATA%\EbookShellExtentions\Diag</pre>
-Sort by Date modified. Each process writes its own log. For book properties look for a file like <code>explorer.1234.log</code>. For previews look for <code>prevhost.5678.log</code>. The numbers will vary.</li>
-<li>Note the time of the error. Copy all logs updated around that time to a separate folder. Open the copies in Notepad and remove personal information, full paths and private book details. If needed, put the reviewed copies in a ZIP archive.</li>
 <li>Set <code>Enabled=0</code>, save and restart the file manager to stop logging. Existing logs remain until you remove them. Close the application before deleting them.</li></ol>
 <p><b>No log files?</b> Check that the file is named <code>settings.ini</code> without a trailing <code>.txt</code>. Reopen book properties or preview after restarting. If <code>LOCALAPPDATA</code> is unavailable, the extension uses <code>%TEMP%\EbookShellExtentions\Diag</code>.</p>
-<p>Attach the reviewed copies to your <a href="#report">GitHub issue</a>.</p>
+</details>
 <h2 id="faq">Troubleshooting</h2>
 <dl><dt>I see an app icon instead of a cover</dt><dd>Choose Large icons. In Folder Options → View, clear “Always show icons, never thumbnails”. Press F5 or try another folder.</dd>
 <dt>File Explorer still shows old details after an update</dt><dd>Select another book, then select the original book again. Check the fields before editing. Pressing <kbd>F5</kbd> can refresh the file list while the Details pane still shows old values.</dd>
