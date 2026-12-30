@@ -22,13 +22,13 @@
 
 ### Русский
 
-- В русской локали Windows обновлено окно «О плагине». В нём можно узнать версию, проверить обновления и поддержать автора по ссылке или QR-коду.
+- В русской локали Windows обновлено окно «О плагине».
 - После обновления можно перезапустить приложения, которые используют прежнюю версию плагина. Установщик покажет список и запросит подтверждение. Windows Search перезапускается отдельно.
 - Улучшена стабильность при закрытии нескольких окон свойств. Обновлена справка.
 
 ### English
 
-- The new About dialog for the Russian Windows locale shows the loaded version, checks for updates and includes a support link and QR code.
+- Updated the About dialog for users with Russian regional settings in Windows.
 - After an update, you can review and restart supported apps that still use the previous version. Windows Search has its own restart option.
 - Improved stability when closing multiple property windows. Updated the help pages.
 
