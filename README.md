@@ -26,7 +26,7 @@
 | Прочитать аннотацию | Нажмите <kbd>Alt + P</kbd>, выберите книгу и дважды щёлкните по обложке в области просмотра. |
 | Исправить название, авторов, серию или обложку | Нажмите <kbd>Alt + Enter</kbd> и откройте вкладку «Книга». Кнопка «Применить» сохраняет изменения в файле. |
 | [Исправить сразу несколько книг](docs/images/batch.jpg) | Выделите книги и откройте вкладку «Книга» через <kbd>Alt + Enter</kbd>. Звёздочка отмечает разные значения. Измените только нужные поля и нажмите «Применить». Обложки сохранятся. |
-| Проверить обновления | На вкладке «Книга» нажмите 🧾, затем **Check for updates**. Если доступна новая версия, подтвердите скачивание и установку. |
+| Проверить обновления | На вкладке «Книга» нажмите 🧾 и выберите **Проверить обновления**. В английском окне эта ссылка называется **Check for updates**. |
 | Настроить язык, названия жанров и картинку для книг без обложки | Нажмите <kbd>F1</kbd> на вкладке «Книга», чтобы открыть инструкции. Запасная картинка в книгу не записывается. |
 
 ### Поиск, переименование и преобразование
@@ -50,7 +50,9 @@
 1. Скачайте файл `ebookshellextentions-setup.exe` по ссылке «Скачать установщик» выше.
 2. Запустите установщик и следуйте подсказкам. После установки откройте папку с книгами в Проводнике.
 
-Если после обновления в области сведений остались старые данные, выберите другую книгу и вернитесь к нужной. Чтобы полностью выгрузить прежнюю версию плагина, сохраните работу и перезапустите Проводник через Диспетчер задач или выйдите из Windows и войдите снова.
+Если приложения ещё используют прежнюю версию, на последней странице установщика можно выбрать **Перезапустить приложения**. Сохраните работу и проверьте список перед подтверждением. По умолчанию флажок снят. Для Windows Search есть отдельный флажок.
+
+Если Проводник остался на прежней версии, дождитесь окончания копирования файлов и перезапустите его через Диспетчер задач. Версию загруженного плагина можно посмотреть по кнопке 🧾. Язык этого окна зависит от региональных настроек Windows.
 
 Для файлов `.fb2.zip` используйте вкладку «Книга». Обычные ZIP-архивы открываются как прежде.
 
@@ -104,7 +106,9 @@ Select one or more FB2 and EPUB books, press <kbd>Alt + Enter</kbd> and open the
 1. Use the **Download installer** link above to get `ebookshellextentions-setup.exe`.
 2. Run the installer and follow the prompts. Open your books folder in File Explorer.
 
-If the Details pane still shows old information after an update, select another book and then return to the original one. To fully unload the previous version, save your work and restart Windows Explorer in Task Manager, or sign out of Windows and sign back in.
+If apps are still using the previous version, Setup may offer **Restart applications** on the last page. Save your work and review the list before confirming. This option is off by default. Windows Search has a separate checkbox.
+
+If File Explorer still shows the old version, wait for file transfers to finish and restart Windows Explorer in Task Manager. Click 🧾 to see the version currently loaded. The language of this window follows your Windows regional settings.
 
 For `.fb2.zip` files, use the **Book** tab. Ordinary ZIP archives work as usual.
 

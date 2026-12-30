@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.0.0.186](https://github.com/alexeydott/EbookShellExtentions/releases/tag/v1.0.0.186)
+
+### Русский
+
+- В русской локали Windows обновлено окно «О плагине». В нём можно узнать версию, проверить обновления и поддержать автора по ссылке или QR-коду.
+- После обновления можно перезапустить приложения, которые используют прежнюю версию плагина. Установщик покажет список и запросит подтверждение. Windows Search перезапускается отдельно.
+- Улучшена стабильность при закрытии нескольких окон свойств. Обновлена справка.
+
+### English
+
+- The new About dialog for the Russian Windows locale shows the loaded version, checks for updates and includes a support link and QR code.
+- After an update, you can review and restart supported apps that still use the previous version. Windows Search has its own restart option.
+- Improved stability when closing multiple property windows. Updated the help pages.
+
+**SHA-256** · `ebookshellextentions-setup.exe`
+
+`e6113b71271c62d5c75e1a9aaa56530fb71585211ea5d55f07e88ccecc5194d0`
+
 ## [1.0.0.184](https://github.com/alexeydott/EbookShellExtentions/releases/tag/v1.0.0.184)
 
 ### Русский
