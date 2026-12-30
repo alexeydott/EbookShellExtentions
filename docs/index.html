@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Книги в Проводнике · EbookShellExtentions</title><meta name="description" content="Просматривайте обложки, читайте аннотации, изменяйте сведения о книгах прямо в Проводнике.">
-<link rel="alternate" hreflang="en" href="en.html"><link rel="stylesheet" href="site.css?v=8">
+<link rel="alternate" hreflang="en" href="en.html"><link rel="stylesheet" href="site.css?v=9">
 <body><header><div class="wrap"><nav><div class="brand-group"><a class="brand" href="index.html"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span><span>EbookShellExtentions<sup>*</sup></span></a>
 <small class="brand-note"><strong>*</strong> Да, я знаю, что правильно — EbookShellExten<strong>s</strong>ions.<br>Но пусть опечатка будет фишкой.</small></div>
 <div class="links"><a class="support" href="https://pay.cloudtips.ru/p/b0744b12" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 21C8 18 2 13 2 8a5.4 5.4 0 0 1 10-2.7A5.4 5.4 0 0 1 22 8c0 5-6 10-10 13Z"/></svg>Поддержать</a>
@@ -25,11 +25,29 @@
 </figure></div>
 <div class="tips"><div><h3>Быстрый просмотр</h3><p>Наведите указатель на файл книги для всплывающей подсказки. Нажмите <kbd>Alt + Shift + P</kbd>, чтобы увидеть область сведений — доступная информация о книге отобразится там.</p></div><div><h3>Ваши жанры и обложки</h3><p>В settings.ini можно выбрать язык и картинку для книг без обложки. Картинка не записывается в книгу. Названия жанров можно перевести в языковом файле.</p></div></div>
 <figure id="book-search">
+<a href="images/semantic-search.png"><img src="images/semantic-search.png" width="1402" height="881" loading="lazy" alt="Запрос «школьники расследуют кражу в музее» нашёл 25 книг. Справа обложка и аннотация книги Ирины Кайрос «Тайна старинной миниатюры»."></a>
 <figcaption>
 <h3>Смысловой поиск по книгам</h3><p>Помните сюжет? Опишите его своими словами или выберите любимую книгу, чтобы найти похожие. Поиск работает на вашем компьютере. Модель скачивается отдельно.</p><a href="Help.ru.html#semantic">Как найти первую книгу →</a>
 </figcaption>
-<a href="images/semantic-search.png"><img src="images/semantic-search.png" width="1402" height="881" loading="lazy" alt="Запрос «школьники расследуют кражу в музее» нашёл 25 книг. Справа обложка и аннотация книги Ирины Кайрос «Тайна старинной миниатюры»."></a>
 </figure>
+<dialog id="search-shot" aria-label="Снимок окна смыслового поиска"><button type="button" aria-label="Закрыть">×</button><img alt=""></dialog>
+<script>
+{
+  const link = document.querySelector('#book-search > a');
+  const viewer = document.getElementById('search-shot');
+  if (viewer.showModal) {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.shiftKey || event.altKey || event.metaKey) return;
+      event.preventDefault();
+      viewer.querySelector('img').src = link.href;
+      viewer.showModal();
+      viewer.scrollTo(0, 0);
+    });
+    viewer.addEventListener('click', () => viewer.close());
+  }
+}
+</script>
 <div class="tips" id="book-tools">
 <div>
 <h3>Поиск по тексту в Проводнике</h3><p>Помните фразу из книги? Введите её в строку поиска Проводника. Windows найдёт совпадения в проиндексированных книгах FB2, FBZ и EPUB.</p><a href="Help.ru.html#search">Настроить Windows Search →</a>

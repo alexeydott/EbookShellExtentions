@@ -39,11 +39,16 @@ figure img{display:block;max-width:100%;width:auto;height:clamp(200px,24vw,310px
 h3{font-size:1.25rem;margin:1.25rem 0 .7rem}p{margin:.6rem 0 1rem}
 kbd{display:inline-block;font:600 .88em "Segoe UI",sans-serif;background:white;border:1px solid #d9c4a5;border-bottom-width:3px;padding:1px 6px;border-radius:5px;white-space:nowrap}
 .tips{grid-template-columns:repeat(2,1fr);border-top:1px solid #d9c4a5;padding-top:1rem;margin-top:1.5rem}
-#book-search{border-top:1px solid #d9c4a5;padding-top:1rem;margin-top:1.5rem}
-#book-search figcaption{margin-bottom:1.25rem}
+#book-search{display:grid;grid-template-columns:25% minmax(0,1fr);align-items:center;gap:clamp(1rem,3vw,2.5rem);border-top:1px solid #d9c4a5;padding-top:1.6rem;margin-top:1.5rem}
+#book-search h3{margin-top:0}
 #book-search figcaption a{display:inline}
-#book-search>a{padding:clamp(.4rem,1.8vw,1.5rem);background:#ecdfcd;border-radius:15px;cursor:zoom-in}
+#book-search>a{cursor:zoom-in}
 #book-search img{width:100%;height:auto}
+#search-shot{border:0;padding:0;max-width:96vw;max-height:94vh;background:var(--paper);overflow:auto}
+#search-shot::backdrop{background:#241710cf}
+#search-shot img{display:block;max-width:none;cursor:zoom-out}
+#search-shot button{position:sticky;top:.5rem;float:right;right:.5rem;margin-bottom:-3rem;background:var(--aqua);color:white;border:2px solid white;border-radius:50%;width:2.5rem;height:2.5rem;font:1.6rem/1 sans-serif;cursor:pointer}
+@media(max-width:620px){#book-search{grid-template-columns:1fr}#book-search>a{width:min(100%,280px);justify-self:center}}
 .history{background:#f4e9d6}.history article{border-top:1px solid #d9c4a5;padding:1.35rem 0}
 .history h3{margin-top:0}.history ul{padding-left:1.3em}.history li{margin:.45em 0}
 code{overflow-wrap:anywhere;font-size:.88em}footer{padding:.8rem 0}
