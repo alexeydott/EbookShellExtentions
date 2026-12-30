@@ -16,7 +16,7 @@
 [Отчёт VirusTotal (\*\*)](https://www.virustotal.com/gui/file/109c64ce521b33dd750d4986c949ceed7a238de64739edb84e3cc70501bb11c9)
 <!-- vt-ru -->
 
-> \*\* Антивирусы отметили установщик версии 1.0.0.191 как потенциально опасный. Я не добавляю в плагин вредоносный код или скрытые функции и считаю срабатывание ложным. Если сомневаетесь, не устанавливайте плагин.
+> \*\* Антивирусы иногда отмечают установщик как потенциально опасный. Я не добавляю в плагин вредоносный код или скрытые функции и считаю такие срабатывания ложными.<br>Если сомневаетесь, не устанавливайте плагин.
 
 <!-- /vt-ru -->
 
@@ -95,7 +95,7 @@ Browse covers, read descriptions and edit book details right in Windows File Exp
 [VirusTotal report (\*\*)](https://www.virustotal.com/gui/file/109c64ce521b33dd750d4986c949ceed7a238de64739edb84e3cc70501bb11c9)
 <!-- vt-en -->
 
-> \*\* Antivirus software flagged the installer for version 1.0.0.191 as potentially unsafe. I don’t add malicious code or hidden features to the plugin, and I believe this is a false positive. If in doubt, don’t install the plugin.
+> \*\* Antivirus software sometimes flags the installer as potentially unsafe. I don’t add malicious code or hidden features to the plugin, and I believe these alerts are false positives.<br>If in doubt, don’t install the plugin.
 
 <!-- /vt-en -->
 
