@@ -66,3 +66,10 @@ h1,h2{color:#54232a}h1{line-height:1.12;text-wrap:pretty}.hero{border-bottom:1px
 /* Only the logo determines the group's intrinsic width. */
 .brand-note{width:0;min-width:100%;font-size:clamp(.8125rem,3.7vw,.9rem);font-style:italic;line-height:1.4;color:#784518;text-align:right;text-wrap:balance}
 .brand-note strong{color:var(--aqua);font-weight:700}
+.links .support{display:inline-flex;align-items:center;gap:.35em;font-weight:600;color:#923f27}
+.support svg{width:1.1em;height:1.1em}
+html[lang=ru] .links a{white-space:nowrap}
+@media(max-width:460px){
+  html[lang=ru] .links{display:grid;grid-template-columns:auto auto auto;justify-content:space-between;width:100%;row-gap:.5rem}
+  .links .support{grid-row:span 2}
+}
