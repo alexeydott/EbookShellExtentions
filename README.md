@@ -40,6 +40,8 @@
 
 Чтобы найти что-то похожее на любимую книгу, щёлкните по ней правой кнопкой в добавленной папке и выберите **EbookShellExtentions → Найти похожие книги**.
 
+[![По запросу «школьники расследуют кражу в музее» найдено 25 книг. Справа обложка и аннотация первой книги.](docs/images/semantic-search.png)](docs/images/semantic-search.png)
+
 [Первый поиск и примеры запросов](https://alexeydott.github.io/EbookShellExtentions/Help.ru.html#semantic) · [Папка базы](https://alexeydott.github.io/EbookShellExtentions/Help.ru.html#semantic-database) · [Обновление по расписанию](https://alexeydott.github.io/EbookShellExtentions/Help.ru.html#semantic-schedule)
 
 ### Поиск Windows, переименование и преобразование
@@ -108,6 +110,8 @@ Remember the plot but forgot the title? Describe it in your own words, such as *
 4. Type your query and click **Search**. The search covers all folders indexed with this model.
 
 To find books like a favorite, right-click it in a folder you’ve indexed and choose **EbookShellExtentions → Find similar books**.
+
+[![The Russian query for schoolchildren investigating a museum theft returns 25 books, with a cover and description on the right.](docs/images/semantic-search.png)](docs/images/semantic-search.png)
 
 [First search and examples](https://alexeydott.github.io/EbookShellExtentions/Help.en.html#semantic) · [Database location](https://alexeydott.github.io/EbookShellExtentions/Help.en.html#semantic-database) · [Scheduled updates](https://alexeydott.github.io/EbookShellExtentions/Help.en.html#semantic-schedule)
 
